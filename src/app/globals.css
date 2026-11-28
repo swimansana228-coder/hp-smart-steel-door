@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-dark: #090a0c;
+    --surface-elevated: #111317;
+    --surface-light: #f8f9fb;
+    --surface-white: #ffffff;
+    --text-on-dark: #f8f9fb;
+    --text-muted-dark: #8e97a6;
+    --text-on-light: #090a0c;
+    --text-muted-light: #636c7b;
+    --accent-forge: #ea580c;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-carbon-950 text-steel-50 font-sans selection:bg-forge-500 selection:text-white;
+  }
+
+  /* High-visibility accessible keyboard focus ring */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forge-500;
+  }
+}
+
+@layer utilities {
+  /* Subtle architectural blueprint grid for dark sections */
+  .bg-architectural-grid-dark {
+    background-size: 64px 64px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  }
+
+  /* Subtle architectural blueprint grid for clean white sections */
+  .bg-architectural-grid-light {
+    background-size: 64px 64px;
+    background-image:
+      linear-gradient(to right, rgba(9, 10, 12, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(9, 10, 12, 0.045) 1px, transparent 1px);
+  }
+
+  /* Metallic silver headline sheen inspired by the company emblem */
+  .text-metallic {
+    background: linear-gradient(180deg, #ffffff 0%, #dce0e7 48%, #8e97a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
