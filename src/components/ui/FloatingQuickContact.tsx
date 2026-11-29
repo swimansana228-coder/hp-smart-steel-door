@@ -1,0 +1,79 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MessageCircle, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
+
+/**
+ * Context-aware floating quick-contact dock:
+ * Appears smoothly after scrolling past the opening hero and hides automatically
+ * when the Contact section enters view so it never overlaps or feels cluttered.
+ */
+export function FloatingQuickContact() {
+  const [isPastHero, setIsPastHero] = useState(false);
+  const [isContactVisible, setIsContactVisible] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsPastHero(window.scrollY > 520);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const contactEl = document.getElementById("contact");
+    if (!contactEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsContactVisible(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const isVisible = isPastHero && !isContactVisible;
+  const { telephoneHref, whatsappHref } = siteConfig.contact;
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          key="floating-quick-contact"
+          initial={
+            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
+          }
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
+          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-sm border border-white/15 bg-carbon-950/92 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-6 sm:right-6"
+        >
+          <a
+            href={telephoneHref}
+            aria-label="Call H.P. Smart Steel Door"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/10 bg-carbon-900 text-steel-100 transition-colors hover:border-forge-500 hover:text-white"
+          >
+            <Phone className="h-4 w-4 text-forge-400" aria-hidden="true" />
+          </a>
+
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-sm bg-forge-500 px-3.5 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-forge-400"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

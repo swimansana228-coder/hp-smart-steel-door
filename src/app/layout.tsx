@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingQuickContact } from "@/components/ui/FloatingQuickContact";
 import "./globals.css";
 
 const spaceGrotesk = localFont({
@@ -37,10 +38,9 @@ export const metadata: Metadata = {
   keywords: [
     "H.P. Smart Steel Door",
     "Door Manufacturers & Steel Bending",
-    "Custom Lorry Body Manufacturing Sri Lanka",
-    "Steel Door Manufacturing Sri Lanka",
-    "Aluminium Fabrication Sri Lanka",
-    "Bathroom Solutions Sri Lanka",
+    "Steel Lorry Bodies Sri Lanka",
+    "Aluminium Lorry Bodies Sri Lanka",
+    "Bathroom Doors Sri Lanka",
   ],
 };
 
@@ -58,9 +58,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-dvh flex-col bg-carbon-950 text-steel-50 antialiased">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-dvh flex-col bg-carbon-950 text-steel-50 antialiased"
+      >
         {/* Accessibility skip link */}
         <a
           href="#main-content"
@@ -74,6 +79,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <FloatingQuickContact />
       </body>
     </html>
   );

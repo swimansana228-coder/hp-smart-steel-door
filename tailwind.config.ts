@@ -8,6 +8,16 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        xs: "480px",
+      },
+      opacity: {
+        11: "0.11",
+        12: "0.12",
+        88: "0.88",
+        92: "0.92",
+        94: "0.94",
+      },
       colors: {
         carbon: {
           950: "#090A0C",

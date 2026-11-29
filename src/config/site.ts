@@ -1,11 +1,17 @@
+import { officialCategories } from "@/config/categories";
 import type { SiteConfig } from "@/types";
 
+const OFFICIAL_MAPS_DESTINATION =
+  "Smart Steel Door (Pvt) Ltd, Kurundugahahetekma, Batapola Road, Yakkatuwa 80360, Sri Lanka.";
+const WHATSAPP_PREFILLED_MESSAGE =
+  "Hello H.P. Smart Steel Door (Pvt) Ltd., I would like to enquire about your Steel Lorry Bodies, Aluminium Lorry Bodies, or Bathroom Doors.";
+
 /**
- * Authoritative brand & architectural configuration for H.P. Smart Steel Door (Pvt) Ltd.
+ * Authoritative customer-facing configuration for H.P. Smart Steel Door (Pvt) Ltd.
  *
- * IMPORTANT RULE:
- * Do NOT invent company history, addresses, phone numbers, certifications, or testimonials.
- * Unsupplied operational details are explicitly flagged via `pendingContactDetails`.
+ * PRIVACY RULE:
+ * Never include Business Registration Numbers or personal contact-person names
+ * anywhere in public configuration, content, metadata, or structured data.
  */
 export const siteConfig: SiteConfig = {
   companyName: "H.P. Smart Steel Door (Pvt) Ltd.",
@@ -14,7 +20,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Door Manufacturers & Steel Bending",
   country: "Sri Lanka",
   description:
-    "H.P. Smart Steel Door (Pvt) Ltd. — Precision Custom Lorry Body Manufacturing, Steel Door Manufacturing, Aluminium Fabrication, and Bathroom Solutions in Sri Lanka.",
+    "H.P. Smart Steel Door (Pvt) Ltd. manufactures custom steel lorry bodies, aluminium lorry bodies, and bathroom doors in Sri Lanka.",
   logo: {
     sourceAsset: "/images/logo-source.png",
     emblemPng: "/images/logo-emblem.png",
@@ -22,6 +28,25 @@ export const siteConfig: SiteConfig = {
     width: 597,
     height: 800,
     alt: "H.P. Smart Steel Door (Pvt) Ltd. official emblem",
+  },
+  hero: {
+    eyebrow: "H.P. Smart Steel Door (Pvt) Ltd. • Sri Lanka",
+    headline: "Steel & Aluminium Solutions Built for Real-World Needs.",
+    supportingText:
+      "Specializing in custom steel lorry bodies, aluminium lorry bodies, and bathroom doors, H.P. Smart Steel Door delivers practical manufacturing solutions.",
+    primaryCta: {
+      label: "Explore Our Services",
+      href: "/#services",
+    },
+    secondaryCta: {
+      label: "Contact Us",
+      href: "/#contact",
+    },
+    image: {
+      src: "/images/hero/hero-manufacturing.webp",
+      alt: "Precision industrial metal bending and fabrication machinery",
+      isTemporaryVisual: true,
+    },
   },
   navigation: [
     { index: "01", label: "Home", href: "/#home" },
@@ -31,65 +56,26 @@ export const siteConfig: SiteConfig = {
     { index: "05", label: "Why Choose Us", href: "/#why-choose-us" },
     { index: "06", label: "Contact Us", href: "/#contact" },
   ],
-  divisions: [
-    {
-      id: "lorry-body-manufacturing",
-      index: "01",
-      title: "Custom Lorry Body Manufacturing",
-      shortDescription:
-        "Heavy-duty custom commercial vehicle bodies engineered for structural strength and payload durability.",
-      href: "/#services",
-    },
-    {
-      id: "steel-door-manufacturing",
-      index: "02",
-      title: "Steel Door Manufacturing",
-      shortDescription:
-        "Precision-bent architectural and industrial steel doors crafted for security and refined aesthetics.",
-      href: "/#services",
-    },
-    {
-      id: "aluminium-fabrication",
-      index: "03",
-      title: "Aluminium Fabrication",
-      shortDescription:
-        "Bespoke architectural aluminium systems, partitions, windows, and precision structural glazing frames.",
-      href: "/#services",
-    },
-    {
-      id: "bathroom-solutions",
-      index: "04",
-      title: "Bathroom Solutions",
-      shortDescription:
-        "Modern fabricated enclosures, fittings, and durable architectural bathroom installations.",
-      href: "/#services",
-    },
-  ],
-  pendingContactDetails: {
-    address: {
-      label: "Factory & Office Location",
-      placeholderText: "[Placeholder: Official Factory & Showroom Address to be supplied]",
-      isSupplied: false,
-    },
-    phone: {
-      label: "Primary Telephone",
-      placeholderText: "[Placeholder: Official Telephone Number]",
-      isSupplied: false,
-    },
-    whatsapp: {
-      label: "Direct Enquiries / WhatsApp",
-      placeholderText: "[Placeholder: Official Mobile / WhatsApp Number]",
-      isSupplied: false,
-    },
-    email: {
-      label: "Corporate Email",
-      placeholderText: "[Placeholder: Official Email Address]",
-      isSupplied: false,
-    },
-    hours: {
-      label: "Operating Hours",
-      placeholderText: "[Placeholder: Official Business Days & Hours]",
-      isSupplied: false,
-    },
+  divisions: officialCategories,
+  contact: {
+    telephone: "+94 77 073 0877",
+    telephoneHref: "tel:+94770730877",
+    whatsapp: "+94 77 073 0877",
+    whatsappHref: `https://wa.me/94770730877?text=${encodeURIComponent(
+      WHATSAPP_PREFILLED_MESSAGE
+    )}`,
+    email: "lakmalph@gmail.com",
+    emailHref: "mailto:lakmalph@gmail.com",
+    factoryAddress: OFFICIAL_MAPS_DESTINATION,
+    mapDisplayName: "Smart Steel Door (Pvt) Ltd",
+    streetAddress: "Kurundugahahetekma, Batapola Road, Yakkatuwa 80360, Sri Lanka.",
+    // Official Google Maps embed supplied by the company. Use exactly as provided (no API key required).
+    mapsEmbedSrc:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.1075106115936!2d80.13384567447895!3d6.249561926287261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae17f223d67738d%3A0x30b08d4df991b972!2sSmart%20Steel%20Door%20(Pvt)%20Ltd!5e0!3m2!1sen!2skr!4v1795926248758!5m2!1sen!2skr",
+    shortLocation: "Kurundugahahetekma, Yakkatuwa",
+    mapsDirectionsHref:
+      "https://www.google.com/maps/dir/?api=1&destination=Smart+Steel+Door+Pvt+Ltd%2C+Kurundugahahetekma%2C+Batapola+Road%2C+Yakkatuwa+80360%2C+Sri+Lanka",
+    operatingHours: null,
+    isFormBackendActive: false,
   },
 };

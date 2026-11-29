@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -14,20 +17,28 @@ interface BrandLogoProps {
 }
 
 const emblemSizes: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "h-10 w-auto",
-  md: "h-12 sm:h-14 w-auto",
+  sm: "h-9 sm:h-10 w-auto",
+  md: "h-11 sm:h-12 w-auto",
   lg: "h-16 sm:h-20 w-auto",
 };
 
+const badgePadding: Record<NonNullable<BrandLogoProps["size"]>, string> = {
+  sm: "px-2 py-1.5",
+  md: "px-2.5 py-1.5 sm:px-3 sm:py-2",
+  lg: "px-3.5 py-2.5 sm:px-4 sm:py-3",
+};
+
 const titleSizes: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "text-sm sm:text-base",
-  md: "text-base sm:text-lg",
+  sm: "text-xs sm:text-sm",
+  md: "text-[13px] sm:text-base lg:text-[17px]",
   lg: "text-lg sm:text-xl",
 };
 
 /**
  * Renders the official H.P. Smart Steel Door (Pvt) Ltd. emblem with 100% geometric
- * and visual fidelity alongside separate architectural typography for the company name and tagline.
+ * and visual fidelity—never modified in shape or proportions—paired with a crisp
+ * brushed-platinum mounting plate on dark surfaces so the original black border
+ * and negative-space doorway cutouts stand out with maximum clarity.
  */
 export function BrandLogo({
   theme = "dark",
@@ -41,13 +52,25 @@ export function BrandLogo({
   const content = (
     <div
       className={cn(
-        "group inline-flex items-center",
-        layout === "stacked" ? "flex-col text-center gap-3.5" : "flex-row gap-3.5 sm:gap-4",
+        "group inline-flex min-w-0 items-center",
+        layout === "stacked"
+          ? "flex-col text-center gap-4"
+          : "flex-row gap-3 sm:gap-4",
         className
       )}
     >
-      {/* Official company emblem — exact aspect ratio preserved, never cropped or redesigned */}
-      <div className="relative shrink-0 flex items-center justify-center">
+      {/* Official company emblem — exact aspect ratio preserved, framed cleanly for contrast */}
+      <div
+        className={cn(
+          "relative shrink-0 flex items-center justify-center rounded-sm transition-all duration-300",
+          theme === "dark"
+            ? cn(
+                "bg-gradient-to-b from-white via-steel-50 to-steel-200 ring-1 ring-white/30 shadow-[0_4px_18px_rgba(0,0,0,0.45)] group-hover:ring-forge-400/70",
+                badgePadding[size]
+              )
+            : "p-0.5"
+        )}
+      >
         <Image
           src={siteConfig.logo.emblemPng}
           alt={siteConfig.logo.alt}
@@ -56,7 +79,6 @@ export function BrandLogo({
           priority={priority}
           className={cn(
             "object-contain select-none transition-transform duration-300 group-hover:scale-[1.02]",
-            theme === "dark" && "drop-shadow-[0_0_1px_rgba(255,255,255,0.22)]",
             emblemSizes[size]
           )}
         />
@@ -67,7 +89,7 @@ export function BrandLogo({
         <span
           aria-hidden="true"
           className={cn(
-            "hidden xs:block h-9 w-px shrink-0",
+            "hidden sm:block h-10 w-px shrink-0",
             theme === "dark" ? "bg-white/15" : "bg-carbon-950/15"
           )}
         />
@@ -76,21 +98,21 @@ export function BrandLogo({
       {/* Separate typographic lockup for company name & official tagline */}
       <div
         className={cn(
-          "flex flex-col justify-center",
+          "flex min-w-0 flex-col justify-center",
           layout === "stacked" ? "items-center" : "items-start"
         )}
       >
         <div
           className={cn(
-            "font-display font-bold uppercase tracking-tight leading-none",
-            theme === "dark" ? "text-steel-50" : "text-carbon-950",
+            "font-display font-bold uppercase tracking-tight leading-tight",
+            theme === "dark" ? "text-white" : "text-carbon-950",
             titleSizes[size]
           )}
         >
           <span>{siteConfig.shortBrandName}</span>{" "}
           <span
             className={cn(
-              "font-medium text-[0.78em]",
+              "inline-block font-semibold text-[0.78em]",
               theme === "dark" ? "text-steel-300" : "text-steel-500"
             )}
           >
@@ -101,8 +123,8 @@ export function BrandLogo({
         {showTagline && (
           <p
             className={cn(
-              "mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] leading-none",
-              theme === "dark" ? "text-steel-400" : "text-steel-500"
+              "mt-1 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.13em] leading-snug",
+              theme === "dark" ? "text-steel-300" : "text-steel-600"
             )}
           >
             <span
@@ -122,9 +144,10 @@ export function BrandLogo({
 
   return (
     <Link
-      href="/"
+      href="/#home"
+      onClick={(e) => handleSectionAnchorClick(e, "/#home")}
       aria-label={`${siteConfig.companyName} — Home`}
-      className="inline-flex rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forge-500"
+      className="inline-flex min-w-0 rounded-sm py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forge-500"
     >
       {content}
     </Link>

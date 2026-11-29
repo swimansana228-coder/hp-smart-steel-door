@@ -1,5 +1,9 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "metallic" | "outlineLight" | "ghost";
@@ -36,9 +40,9 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-4 py-2 text-xs tracking-wider uppercase",
+  sm: "min-h-10 px-4 py-2 text-xs tracking-wider uppercase",
   md: "min-h-11 px-5 py-2.5 text-xs tracking-wider uppercase",
-  lg: "min-h-12 px-7 py-3.5 text-sm tracking-wider uppercase",
+  lg: "min-h-12 px-6 sm:px-7 py-3.5 text-xs sm:text-sm tracking-wider uppercase",
 };
 
 export function Button(props: ButtonProps) {
@@ -57,8 +61,13 @@ export function Button(props: ButtonProps) {
   );
 
   if ("href" in props && props.href !== undefined) {
+    const { href, onClick } = props;
+    const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+      handleSectionAnchorClick(event, href, onClick);
+    };
+
     return (
-      <Link href={props.href} onClick={props.onClick} className={classes}>
+      <Link href={href} onClick={handleClick} className={classes}>
         {children}
       </Link>
     );
