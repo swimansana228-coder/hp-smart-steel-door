@@ -29,7 +29,7 @@ export const projectCategories: readonly ProjectCategoryOption[] = [
  *
  * IMPORTANT CLASSIFICATION RULE:
  * - Bathroom Doors (`bathroom-door-01`, `02`, `03`, `05`): 100% confirmed -> `"bathroom-doors"`.
- * - Lorry-body photographs (`/images/projects/lorry-bodies/07, 12, 13, 16`): Material (steel vs aluminium)
+ * - Lorry-body photographs (`/images/projects/lorry-bodies/07, 12, 16`): Material (steel vs aluminium)
  *   is NOT guessed from visual appearance. They are kept in `unclassifiedLorryPhotographs` (`category: null`)
  *   below until confirmed, and moving an item's `category` to `"steel-lorry-bodies"` or
  *   `"aluminium-lorry-bodies"` automatically replaces that category's placeholder in the gallery.
@@ -155,9 +155,10 @@ const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
 /**
  * UNCLASSIFIED REAL COMPANY LORRY-BODY & WORKSHOP PHOTOGRAPHS (`category: null`).
  *
- * The 4 remaining files in `/public/images/projects/lorry-bodies/` (07, 12, 13, 16) are kept here with
- * neutral, material-agnostic descriptions (no guessing between steel and aluminium). The other 13 were
- * duplicates of photographs in the confirmed Steel Lorry Bodies set and were removed.
+ * The 3 remaining files in `/public/images/projects/lorry-bodies/` (07, 12, 16) are kept here with
+ * neutral, material-agnostic descriptions (no guessing between steel and aluminium). 13 others were
+ * duplicates of the confirmed Steel Lorry Bodies set and were removed; 13 (readable registration plate)
+ * is held in the git-ignored archive `asset-sources/lorry-bodies/private/plate-originals/`.
  * Once confirmed by the client, set `category` to `"steel-lorry-bodies"` or
  * `"aluminium-lorry-bodies"` and move into `categoryGalleryCatalog` (or change `category` right here—
  * any entry with a non-null official `category` is automatically included in the live gallery!).
@@ -188,20 +189,6 @@ export const unclassifiedLorryPhotographs: readonly ProjectGallerySlot[] = [
     imageSrc: "/images/projects/lorry-bodies/12-workshop-interior.webp",
     imageAlt:
       "Main workshop aisle at H.P. Smart Steel Door with profile racks and active fabrication work",
-    width: 1600,
-    height: 1200,
-  },
-  {
-    id: "lorry-photo-13",
-    slotCode: "UNCONFIRMED • 13",
-    category: null,
-    categoryLabel: "Unclassified",
-    title: "Vehicle-Mounted Cargo Body with Canopy Frame",
-    summary:
-      "Completed drop-side cargo body with overhead canopy framing fitted onto a commercial vehicle.",
-    imageSrc: "/images/projects/lorry-bodies/13-red-body-on-vehicle.webp",
-    imageAlt:
-      "Completed drop-side cargo body with canopy frame mounted on a commercial vehicle",
     width: 1600,
     height: 1200,
   },
