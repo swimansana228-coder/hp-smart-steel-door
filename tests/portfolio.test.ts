@@ -72,10 +72,11 @@ describe("public gallery mapping", () => {
 });
 
 describe("admin access surface", () => {
-  it("only login, password recovery and email-link confirmation are public", () => {
+  it("only login, password recovery and email-link handling are public", () => {
     expect(isPublicAdminPath("/admin/login")).toBe(true);
     expect(isPublicAdminPath("/admin/forgot-password")).toBe(true);
     expect(isPublicAdminPath("/admin/auth/confirm")).toBe(true);
+    expect(isPublicAdminPath("/admin/auth/callback")).toBe(true);
     for (const p of ["/admin", "/admin/media", "/admin/team", "/admin/trash", "/admin/activity", "/admin/settings", "/admin/api/export", "/admin/reset-password", "/admin/loginx"]) {
       expect(isPublicAdminPath(p)).toBe(false);
     }

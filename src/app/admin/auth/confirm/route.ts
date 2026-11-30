@@ -16,10 +16,23 @@ export async function GET(request: NextRequest) {
   const type = url.searchParams.get("type") as EmailOtpType | null;
   const next = safeAdminPath(url.searchParams.get("next"), "/admin/reset-password");
 
+  const code = url.searchParams.get("code");
+
   if (isCmsConfigured() && tokenHash && type && ALLOWED_TYPES.includes(type)) {
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
     if (!error) return NextResponse.redirect(new URL(next, request.url));
+  } else if (isCmsConfigured() && code) {
+    // PKCE flow (password reset requested from this site).
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(new URL(next, request.url));
+  } else if (isCmsConfigured() && !url.searchParams.get("error")) {
+    // Default Supabase templates put the session in the URL fragment, which browsers keep
+    // across this redirect; the client callback page reads it.
+    const callback = new URL("/admin/auth/callback", request.url);
+    callback.searchParams.set("next", next);
+    return NextResponse.redirect(callback);
   }
   return NextResponse.redirect(new URL("/admin/login?error=link", request.url));
 }

@@ -1,5 +1,5 @@
 /** Admin paths reachable without a session (everything else under /admin requires one). */
-const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/auth/confirm"] as const;
+const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/auth/confirm", "/admin/auth/callback"] as const;
 
 export function isPublicAdminPath(pathname: string): boolean {
   return PUBLIC_ADMIN_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
