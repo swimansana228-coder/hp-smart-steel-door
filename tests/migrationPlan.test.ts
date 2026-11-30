@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { existsSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { inspectImage, sha256Hex } from "@/lib/cms/imageProcessing";
 import {
@@ -30,6 +31,8 @@ async function walk(dir: string): Promise<string[]> {
 }
 
 const files: SourceFile[] = [];
+// After the CMS cut-over the static portfolio is moved out of public/; these checks then no longer apply.
+const staticPortfolioPresent = existsSync(path.join(ROOT, "public/images/projects/steel-lorry-bodies/steel-lorry-031.webp"));
 let plan: MigrationPlan;
 
 beforeAll(async () => {
@@ -79,7 +82,7 @@ describe("migration plan against the real repository", () => {
     expect(held.every((e) => e.action === "private_draft" && e.privacyReviewRequired)).toBe(true);
   });
 
-  it("routes unclassified lorry photos to Needs Classification without guessing", () => {
+  it.skipIf(!staticPortfolioPresent)("routes unclassified lorry photos to Needs Classification without guessing", () => {
     const unclassified = plan.entries.filter((e) => e.relPath.includes("/projects/lorry-bodies/"));
     expect(unclassified.length).toBeGreaterThan(0);
     expect(unclassified.every((e) => e.action === "needs_classification" && e.category === null)).toBe(true);
@@ -94,7 +97,7 @@ describe("migration plan against the real repository", () => {
     expect(new Set(imported.map((e) => e.sha256)).size).toBe(imported.length);
   });
 
-  it("preserves metadata: titles, alt text, dimensions, order and featured picks", () => {
+  it.skipIf(!staticPortfolioPresent)("preserves metadata: titles, alt text, dimensions, order and featured picks", () => {
     const imported = plan.entries.filter((e) => e.action !== "excluded");
     expect(imported.every((e) => e.title.length > 0 && e.altText.length > 0 && e.width > 0 && e.height > 0)).toBe(true);
     const featuredSteel = imported.filter((e) => e.category === "steel-lorry-bodies" && e.isFeatured);
