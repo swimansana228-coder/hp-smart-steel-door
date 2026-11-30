@@ -233,7 +233,7 @@ export function HeroSection() {
                     <p className="mt-1 truncate font-display text-sm font-semibold text-white">
                       {activeDivision
                         ? activeDivision.title
-                        : "Lorry Bodies & Bathroom Doors"}
+                        : "Lorry Bodies, Doors & Windows"}
                     </p>
                   </div>
                   <span

@@ -35,9 +35,9 @@ type ConfirmedGallerySlot = ProjectGallerySlot & {
 
 /**
  * Dynamically driven category portfolio & lightbox:
- * - Displays ONLY the official categories ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors")
+ * - Displays all official categories ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors", "Room Doors & Windows")
  * - Renders confirmed real photographs in portrait studio grids or native-proportion masonry
- * - Renders clean architectural technical-elevation placeholders for categories awaiting material confirmation
+ * - Renders clean architectural technical-elevation placeholders for categories awaiting confirmed photography
  * - Zero JSX changes required when future categories or confirmed photos are added
  */
 export function ProjectsSection() {
@@ -391,13 +391,13 @@ export function ProjectsSection() {
             index="03"
             eyebrow="Our Projects & Portfolio"
             title="Official Category Portfolio."
-            description="Browse our confirmed Bathroom Doors portfolio alongside our Steel Lorry Bodies and Aluminium Lorry Bodies categories. Tap any photograph to inspect it full screen."
+            description="Browse our confirmed Bathroom Doors portfolio alongside our Steel Lorry Bodies, Aluminium Lorry Bodies, and Room Doors & Windows categories. Tap any photograph to inspect it full screen."
             theme="light"
             align="split"
           />
         </Reveal>
 
-        {/* Official 3-Category Filter Bar (All + Official Categories Only) */}
+        {/* Official Category Filter Bar */}
         <Reveal delay={0.06}>
           <div
             role="group"
@@ -557,14 +557,21 @@ export function ProjectsSection() {
               >
                 <div className="mb-7 border-l-2 border-carbon-950/35 pl-4">
                   <p className="font-mono text-[11px] uppercase tracking-industrial text-steel-600">
-                    Lorry Body Categories • Material Verification Pending
+                    Category Showcases • Awaiting Confirmed Photography
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-carbon-950">
-                    Steel Lorry Bodies &amp; Aluminium Lorry Bodies
+                    {categoriesAwaitingConfirmation
+                      .map((c) => c.title)
+                      .join(" • ")}
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div
+                  className={cn(
+                    "grid grid-cols-1 gap-6 md:grid-cols-2",
+                    categoriesAwaitingConfirmation.length >= 3 && "lg:grid-cols-3"
+                  )}
+                >
                   {categoriesAwaitingConfirmation.map((cat) => {
                     const placeholderSlot = projectGallerySlots.find(
                       (s) => s.category === cat.categoryKey

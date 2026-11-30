@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     "Steel Lorry Bodies Sri Lanka",
     "Aluminium Lorry Bodies Sri Lanka",
     "Bathroom Doors Sri Lanka",
+    "Room Doors and Windows Sri Lanka",
   ],
 };
 

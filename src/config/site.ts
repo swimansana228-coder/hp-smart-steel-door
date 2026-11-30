@@ -4,7 +4,7 @@ import type { SiteConfig } from "@/types";
 const OFFICIAL_MAPS_DESTINATION =
   "Smart Steel Door (Pvt) Ltd, Kurundugahahetekma, Batapola Road, Yakkatuwa 80360, Sri Lanka.";
 const WHATSAPP_PREFILLED_MESSAGE =
-  "Hello H.P. Smart Steel Door (Pvt) Ltd., I would like to enquire about your Steel Lorry Bodies, Aluminium Lorry Bodies, or Bathroom Doors.";
+  "Hello H.P. Smart Steel Door (Pvt) Ltd., I would like to enquire about your Steel Lorry Bodies, Aluminium Lorry Bodies, Bathroom Doors, or Room Doors & Windows.";
 
 /**
  * Authoritative customer-facing configuration for H.P. Smart Steel Door (Pvt) Ltd.
@@ -20,7 +20,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Door Manufacturers & Steel Bending",
   country: "Sri Lanka",
   description:
-    "H.P. Smart Steel Door (Pvt) Ltd. manufactures custom steel lorry bodies, aluminium lorry bodies, and bathroom doors in Sri Lanka.",
+    "H.P. Smart Steel Door (Pvt) Ltd. manufactures custom steel lorry bodies, aluminium lorry bodies, bathroom doors, and room doors & windows in Sri Lanka.",
   logo: {
     sourceAsset: "/images/logo-source.png",
     emblemPng: "/images/logo-emblem.png",
@@ -33,7 +33,7 @@ export const siteConfig: SiteConfig = {
     eyebrow: "H.P. Smart Steel Door (Pvt) Ltd. • Sri Lanka",
     headline: "Steel & Aluminium Solutions Built for Real-World Needs.",
     supportingText:
-      "Specializing in custom steel lorry bodies, aluminium lorry bodies, and bathroom doors, H.P. Smart Steel Door delivers practical manufacturing solutions.",
+      "Specializing in custom steel lorry bodies, aluminium lorry bodies, bathroom doors, and room doors & windows, H.P. Smart Steel Door delivers practical manufacturing solutions.",
     primaryCta: {
       label: "Explore Our Services",
       href: "/#services",

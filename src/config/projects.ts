@@ -11,9 +11,9 @@ export interface ProjectCategoryOption {
 }
 
 /**
- * Dynamically derived from `officialCategories` so only the official categories
- * ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors") are displayed,
- * and adding future categories in `src/config/categories.ts` updates filters automatically.
+ * Dynamically derived from `officialCategories` so all official categories
+ * ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors", "Room Doors & Windows")
+ * are displayed consistently and future additions update filters automatically.
  */
 export const projectCategories: readonly ProjectCategoryOption[] = [
   { key: "all", label: "All" },
@@ -130,6 +130,23 @@ const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
       "Bathroom door manufactured by H.P. Smart Steel Door featuring an eagle perched on a pine branch upper panel",
     width: 1200,
     height: 1600,
+  },
+
+  // ============================================================================
+  // 4. ROOM DOORS & WINDOWS — PLACEHOLDER UNTIL COMPANY PHOTOGRAPHS ARE SUPPLIED
+  // ============================================================================
+  {
+    id: "placeholder-room-doors-windows-01",
+    slotCode: "RDW • 01",
+    category: "room-doors-windows",
+    categoryLabel: "Room Doors & Windows",
+    schematicType: "room-doors-windows",
+    title: "Room Doors & Windows Portfolio",
+    summary:
+      "Prepared for official H.P. Smart Steel Door photographs of manufactured room doors and windows.",
+    imageSrc: null,
+    imageAlt: "Room doors and windows manufactured by H.P. Smart Steel Door",
+    isPlaceholder: true,
   },
 ];
 

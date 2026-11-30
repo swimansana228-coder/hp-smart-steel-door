@@ -169,6 +169,44 @@ export function ProjectPlaceholderVisual({
           </svg>
         )}
 
+        {schematicType === "room-doors-windows" && (
+          <svg
+            viewBox="0 0 300 150"
+            className="h-24 w-auto text-steel-300/80 transition-transform duration-500 group-hover:scale-[1.03] sm:h-28"
+            fill="none"
+          >
+            {/* Exterior framed room door elevation */}
+            <rect
+              x="38"
+              y="14"
+              width="78"
+              height="122"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              fill="rgba(255,255,255,0.02)"
+            />
+            <rect x="46" y="22" width="62" height="106" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.1" />
+            <rect x="54" y="30" width="46" height="40" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1" />
+            <rect x="54" y="78" width="46" height="42" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1" />
+            <line x1="98" y1="68" x2="98" y2="84" stroke="#EA580C" strokeWidth="2.2" />
+
+            {/* Multi-bay window frame elevation */}
+            <rect
+              x="142"
+              y="26"
+              width="120"
+              height="82"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              fill="rgba(255,255,255,0.02)"
+            />
+            <rect x="150" y="34" width="48" height="66" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />
+            <rect x="206" y="34" width="48" height="66" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />
+            <line x1="202" y1="26" x2="202" y2="108" stroke="#EA580C" strokeOpacity="0.8" strokeWidth="1.5" />
+            <line x1="136" y1="108" x2="268" y2="108" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.8" />
+          </svg>
+        )}
+
         {schematicType === "generic" && (
           <svg
             viewBox="0 0 280 140"

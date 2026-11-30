@@ -55,21 +55,21 @@ const workshopHotspots: readonly WorkshopHotspot[] = [
 const focusPillars = [
   {
     index: "01",
-    title: "Steel Lorry Bodies",
+    title: "Steel & Aluminium Lorry Bodies",
     description:
-      "Custom commercial steel lorry bodies built around durable framing, cargo access, and road reliability.",
+      "Custom commercial steel and aluminium lorry bodies built for durable chassis fitment and practical transport.",
   },
   {
     index: "02",
-    title: "Aluminium Lorry Bodies",
-    description:
-      "Custom commercial aluminium lorry bodies fabricated for clean cargo protection and practical transport.",
-  },
-  {
-    index: "03",
     title: "Bathroom Doors",
     description:
       "Neatly framed bathroom doors manufactured in-house with decorative upper artwork panels.",
+  },
+  {
+    index: "03",
+    title: "Room Doors & Windows",
+    description:
+      "Custom-sized interior room doors and window frames fabricated for residential and commercial openings.",
   },
   {
     index: "04",
@@ -125,13 +125,14 @@ export function AboutSection() {
 
               <p className="mt-7 font-display text-xl font-semibold leading-snug tracking-tight text-carbon-950 sm:text-2xl">
                 {siteConfig.companyName} is a Sri Lankan manufacturing company
-                focused on custom commercial lorry bodies and bathroom doors.
+                delivering custom commercial lorry bodies, bathroom doors, and
+                room doors &amp; windows.
               </p>
 
               <div className="mt-5 space-y-4 text-base leading-relaxed text-steel-600">
                 <p>
                   Operating from our workshop in Kurundugahahetekma, Yakkatuwa,
-                  we focus on three core product lines: custom{" "}
+                  we focus on four core product lines: custom{" "}
                   <strong className="font-semibold text-carbon-950">
                     Steel Lorry Bodies
                   </strong>
@@ -139,9 +140,13 @@ export function AboutSection() {
                   <strong className="font-semibold text-carbon-950">
                     Aluminium Lorry Bodies
                   </strong>
-                  , and manufactured{" "}
+                  , manufactured{" "}
                   <strong className="font-semibold text-carbon-950">
                     Bathroom Doors
+                  </strong>
+                  , and custom{" "}
+                  <strong className="font-semibold text-carbon-950">
+                    Room Doors &amp; Windows
                   </strong>
                   .
                 </p>
@@ -149,7 +154,7 @@ export function AboutSection() {
                   Backed by in-house metal bending, cutting, and assembly
                   equipment, our team builds practical products tailored to
                   commercial vehicle chassis and residential or commercial
-                  washroom openings.
+                  doorway and window openings.
                 </p>
               </div>
 

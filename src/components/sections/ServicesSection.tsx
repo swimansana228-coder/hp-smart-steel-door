@@ -22,10 +22,11 @@ import { cn } from "@/lib/utils";
 
 /**
  * Dynamically renders all official manufacturing categories from `siteConfig.divisions`
- * ("01 — Steel Lorry Bodies", "02 — Aluminium Lorry Bodies", "03 — Bathroom Doors"):
+ * ("01 — Steel Lorry Bodies", "02 — Aluminium Lorry Bodies", "03 — Bathroom Doors",
+ * "04 — Room Doors & Windows"):
  * - Quick-jump anchor pills for mobile & desktop
  * - Portrait studio triptych or live photo switcher when confirmed photos exist
- * - Architectural technical elevation placeholder when photos await material confirmation
+ * - Architectural technical elevation placeholder when photos await confirmation
  */
 export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -51,7 +52,7 @@ export function ServicesSection() {
               index="02"
               eyebrow="Our Services"
               title="Core Manufacturing Categories."
-              description="Custom steel lorry bodies, aluminium lorry bodies, and manufactured bathroom doors—built around practical everyday durability."
+              description="Custom steel lorry bodies, aluminium lorry bodies, bathroom doors, and room doors & windows—built around practical everyday durability."
               theme="dark"
               align="split"
             />

@@ -121,28 +121,28 @@ export function Navbar() {
     >
       {/* Architectural top utility bar (desktop) */}
       <div className="hidden lg:block border-b border-white/[0.06] bg-carbon-900/80">
-        <Container className="flex h-9 items-center justify-between text-[11px] font-mono tracking-[0.1em] text-steel-300">
-          <div className="flex items-center gap-3 uppercase">
+        <Container className="flex h-9 items-center justify-between gap-6 text-[11px] font-mono tracking-[0.1em] text-steel-300">
+          <div className="flex min-w-0 items-center gap-3 uppercase">
             <a
               href={mapsDirectionsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-steel-100 transition-colors hover:text-forge-400"
+              className="inline-flex shrink-0 items-center gap-1.5 text-steel-100 transition-colors hover:text-forge-400"
             >
               <span className="h-1.5 w-1.5 bg-forge-500" aria-hidden="true" />
               <span>
                 {shortLocation}, {siteConfig.country}
               </span>
             </a>
-            <span aria-hidden="true" className="hidden xl:inline text-white/20">
+            <span aria-hidden="true" className="hidden xl:inline shrink-0 text-white/20">
               /
             </span>
-            <span className="hidden xl:inline text-steel-400">
+            <span className="hidden xl:inline truncate text-steel-400">
               {siteConfig.divisions.map((d) => d.title).join(" • ")}
             </span>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-5">
             <a
               href={emailHref}
               className="inline-flex items-center gap-1.5 text-steel-300 transition-colors hover:text-white"

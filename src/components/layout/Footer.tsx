@@ -78,8 +78,8 @@ export function Footer() {
             <BrandLogo theme="dark" size="lg" />
             <p className="mt-6 text-sm leading-relaxed text-steel-300">
               {siteConfig.companyName} manufactures custom steel lorry bodies,
-              custom aluminium lorry bodies, and framed bathroom doors built for
-              practical everyday performance.
+              custom aluminium lorry bodies, framed bathroom doors, and custom
+              room doors &amp; windows built for practical everyday performance.
             </p>
             <a
               href={mapsDirectionsHref}
