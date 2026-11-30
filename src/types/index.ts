@@ -25,6 +25,9 @@ export type PlaceholderSchematicType =
 
 export type CategoryLayoutStyle = "landscape-masonry" | "portrait-grid";
 
+/** Distinguishes completed-body photographs from workshop / fabrication-process photographs. */
+export type SteelLorryPhotoStage = "completed" | "fabrication";
+
 export interface NavItem {
   readonly label: string;
   readonly href: string;
@@ -91,6 +94,8 @@ export interface ProjectGallerySlot {
   readonly imageAlt: string;
   readonly width?: number;
   readonly height?: number;
+  /** Completed body vs workshop / fabrication-process photograph (Steel Lorry Bodies). */
+  readonly stage?: SteelLorryPhotoStage;
   /** True for placeholder cards automatically hidden once confirmed photos exist */
   readonly isPlaceholder?: boolean;
 }

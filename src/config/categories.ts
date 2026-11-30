@@ -1,4 +1,5 @@
 import type { ServiceShowcase } from "@/types";
+import { steelLorryFeaturedPhotos } from "@/config/steelLorryPhotos";
 
 /**
  * Single authoritative registry of official H.P. Smart Steel Door categories.
@@ -40,7 +41,14 @@ export const officialCategories: readonly ServiceShowcase[] = [
       "Formed steel side panels, cab-protection frames & tailgate hardware",
     ],
     href: "/#service-steel-lorry-bodies",
-    image: null,
+    image: {
+      src: steelLorryFeaturedPhotos[0].src,
+      alt: steelLorryFeaturedPhotos[0].alt,
+      width: steelLorryFeaturedPhotos[0].width,
+      height: steelLorryFeaturedPhotos[0].height,
+      isTemporaryVisual: false,
+    },
+    featuredPhotos: steelLorryFeaturedPhotos,
     buildGuide: {
       tabLabel: "Steel Lorry Bodies",
       summary:

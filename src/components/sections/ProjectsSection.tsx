@@ -19,6 +19,7 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { SteelLorryGallery } from "@/components/sections/SteelLorryGallery";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import {
   dispatchEnquiryServiceSelect,
@@ -28,6 +29,7 @@ import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const INITIAL_MASONRY_PREVIEW_COUNT = 6;
+const STEEL_LORRY_KEY: OfficialCategoryKey = "steel-lorry-bodies";
 
 type ConfirmedGallerySlot = ProjectGallerySlot & {
   readonly category: OfficialCategoryKey;
@@ -103,6 +105,15 @@ export function ProjectsSection() {
       setLightboxState({ items, index: idx, enquiryService });
     }
   };
+
+  const renderSteelLorryGallery = (slots: readonly ConfirmedGallerySlot[]) => (
+    <SteelLorryGallery
+      slots={slots}
+      onOpen={(items, index) =>
+        setLightboxState({ items, index, enquiryService: STEEL_LORRY_KEY })
+      }
+    />
+  );
 
   /**
    * Portrait Studio Grid (used for vertical door photography such as Bathroom Doors)
@@ -391,7 +402,7 @@ export function ProjectsSection() {
             index="03"
             eyebrow="Our Projects & Portfolio"
             title="Official Category Portfolio."
-            description="Browse our confirmed Bathroom Doors portfolio alongside our Steel Lorry Bodies, Aluminium Lorry Bodies, and Room Doors & Windows categories. Tap any photograph to inspect it full screen."
+            description="Browse real H.P. Smart Steel Door work: completed steel lorry bodies, our workshop fabrication process, and our Bathroom Doors portfolio, alongside our Aluminium Lorry Bodies and Room Doors & Windows categories. Tap any photograph to inspect it full screen."
             theme="light"
             align="split"
           />
@@ -504,7 +515,9 @@ export function ProjectsSection() {
                     </Link>
                   </div>
 
-                  {cat.galleryLayout === "portrait-grid"
+                  {cat.categoryKey === STEEL_LORRY_KEY
+                    ? renderSteelLorryGallery(groupSlots)
+                    : cat.galleryLayout === "portrait-grid"
                     ? renderPortraitStudioGrid(groupSlots, cat.categoryKey)
                     : renderMasonryGrid(
                         visibleMasonrySlots,
@@ -513,6 +526,7 @@ export function ProjectsSection() {
                       )}
 
                   {cat.galleryLayout !== "portrait-grid" &&
+                    cat.categoryKey !== STEEL_LORRY_KEY &&
                     groupSlots.length > INITIAL_MASONRY_PREVIEW_COUNT && (
                       <div className="mt-6 flex justify-center">
                         <button
@@ -612,7 +626,9 @@ export function ProjectsSection() {
             {singleCategorySlots.some(
               (s) => Boolean(s.imageSrc) && !s.isPlaceholder
             ) ? (
-              activeCategoryMeta.galleryLayout === "portrait-grid" ? (
+              activeCategoryMeta.categoryKey === STEEL_LORRY_KEY ? (
+                renderSteelLorryGallery(singleCategorySlots)
+              ) : activeCategoryMeta.galleryLayout === "portrait-grid" ? (
                 renderPortraitStudioGrid(
                   singleCategorySlots,
                   activeCategoryMeta.categoryKey

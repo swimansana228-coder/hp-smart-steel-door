@@ -1,0 +1,634 @@
+[
+  {
+    "id": 1,
+    "file": "steel-lorry-001.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.32.59 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 216398
+  },
+  {
+    "id": 2,
+    "file": "steel-lorry-002.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.00 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 192518
+  },
+  {
+    "id": 3,
+    "file": "steel-lorry-003.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.17 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 140008
+  },
+  {
+    "id": 4,
+    "file": "steel-lorry-004.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.20 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 188460
+  },
+  {
+    "id": 5,
+    "file": "steel-lorry-005.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.34 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 163764
+  },
+  {
+    "id": 6,
+    "file": "steel-lorry-006.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.50 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 197902
+  },
+  {
+    "id": 7,
+    "file": "steel-lorry-007.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.50 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 175228
+  },
+  {
+    "id": 8,
+    "file": "steel-lorry-008.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.51 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 145680
+  },
+  {
+    "id": 9,
+    "file": "steel-lorry-009.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.51 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 212376
+  },
+  {
+    "id": 10,
+    "file": "steel-lorry-010.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 78028
+  },
+  {
+    "id": 11,
+    "file": "steel-lorry-011.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 95912
+  },
+  {
+    "id": 12,
+    "file": "steel-lorry-012.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 193554
+  },
+  {
+    "id": 13,
+    "file": "steel-lorry-013.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.53 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 78350
+  },
+  {
+    "id": 14,
+    "file": "steel-lorry-014.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.53 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 103558
+  },
+  {
+    "id": 15,
+    "file": "steel-lorry-015.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 109180
+  },
+  {
+    "id": 16,
+    "file": "steel-lorry-016.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 127038
+  },
+  {
+    "id": 17,
+    "file": "steel-lorry-017.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 172808
+  },
+  {
+    "id": 18,
+    "file": "steel-lorry-018.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 83478
+  },
+  {
+    "id": 19,
+    "file": "steel-lorry-019.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 114506
+  },
+  {
+    "id": 20,
+    "file": "steel-lorry-020.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 129682
+  },
+  {
+    "id": 21,
+    "file": "steel-lorry-021.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.56 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 124438
+  },
+  {
+    "id": 22,
+    "file": "steel-lorry-022.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.56 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 116292
+  },
+  {
+    "id": 23,
+    "file": "steel-lorry-023.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 66848
+  },
+  {
+    "id": 24,
+    "file": "steel-lorry-024.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 145290
+  },
+  {
+    "id": 25,
+    "file": "steel-lorry-025.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 174138
+  },
+  {
+    "id": 26,
+    "file": "steel-lorry-026.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.58 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 245570
+  },
+  {
+    "id": 27,
+    "file": "steel-lorry-027.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.58 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 141686
+  },
+  {
+    "id": 28,
+    "file": "steel-lorry-028.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 279198
+  },
+  {
+    "id": 29,
+    "file": "steel-lorry-029.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 177264
+  },
+  {
+    "id": 30,
+    "file": "steel-lorry-030.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 320594
+  },
+  {
+    "id": 31,
+    "file": "steel-lorry-031.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.00 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 168170
+  },
+  {
+    "id": 32,
+    "file": "steel-lorry-032.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.00 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 129412
+  },
+  {
+    "id": 33,
+    "file": "steel-lorry-033.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 160866
+  },
+  {
+    "id": 34,
+    "file": "steel-lorry-034.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 181374
+  },
+  {
+    "id": 35,
+    "file": "steel-lorry-035.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 129408
+  },
+  {
+    "id": 36,
+    "file": "steel-lorry-036.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 259200
+  },
+  {
+    "id": 37,
+    "file": "steel-lorry-037.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 149028
+  },
+  {
+    "id": 38,
+    "file": "steel-lorry-038.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 243728
+  },
+  {
+    "id": 39,
+    "file": "steel-lorry-039.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.03 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 199312
+  },
+  {
+    "id": 40,
+    "file": "steel-lorry-040.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.03 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 271540
+  },
+  {
+    "id": 41,
+    "file": "steel-lorry-041.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 118892
+  },
+  {
+    "id": 42,
+    "file": "steel-lorry-042.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 109054
+  },
+  {
+    "id": 43,
+    "file": "steel-lorry-043.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 215632
+  },
+  {
+    "id": 44,
+    "file": "steel-lorry-044.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 115018
+  },
+  {
+    "id": 45,
+    "file": "steel-lorry-045.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 114054
+  },
+  {
+    "id": 46,
+    "file": "steel-lorry-046.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 99658
+  },
+  {
+    "id": 47,
+    "file": "steel-lorry-047.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.06 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 175758
+  },
+  {
+    "id": 48,
+    "file": "steel-lorry-048.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.06 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 125726
+  },
+  {
+    "id": 49,
+    "file": "steel-lorry-049.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 112716
+  },
+  {
+    "id": 50,
+    "file": "steel-lorry-050.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 102084
+  },
+  {
+    "id": 51,
+    "file": "steel-lorry-051.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 131454
+  },
+  {
+    "id": 52,
+    "file": "steel-lorry-052.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.08 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 137288
+  },
+  {
+    "id": 53,
+    "file": "steel-lorry-053.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.08 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 153116
+  },
+  {
+    "id": 54,
+    "file": "steel-lorry-054.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 312010
+  },
+  {
+    "id": 55,
+    "file": "steel-lorry-055.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 140972
+  },
+  {
+    "id": 56,
+    "file": "steel-lorry-056.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 131606
+  },
+  {
+    "id": 57,
+    "file": "steel-lorry-057.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.10 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 152146
+  },
+  {
+    "id": 58,
+    "file": "steel-lorry-058.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.10 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 128682
+  },
+  {
+    "id": 59,
+    "file": "steel-lorry-059.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 184928
+  },
+  {
+    "id": 60,
+    "file": "steel-lorry-060.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 115420
+  },
+  {
+    "id": 61,
+    "file": "steel-lorry-061.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 138850
+  },
+  {
+    "id": 62,
+    "file": "steel-lorry-062.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 62924
+  },
+  {
+    "id": 63,
+    "file": "steel-lorry-063.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 211690
+  },
+  {
+    "id": 64,
+    "file": "steel-lorry-064.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 61836
+  },
+  {
+    "id": 65,
+    "file": "steel-lorry-065.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.13 PM (1).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 157384
+  },
+  {
+    "id": 66,
+    "file": "steel-lorry-066.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.13 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 34784
+  },
+  {
+    "id": 67,
+    "file": "steel-lorry-067.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 104524
+  },
+  {
+    "id": 68,
+    "file": "steel-lorry-068.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM (2).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 115752
+  },
+  {
+    "id": 69,
+    "file": "steel-lorry-069.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 105318
+  },
+  {
+    "id": 70,
+    "file": "steel-lorry-070.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.15 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 121554
+  },
+  {
+    "id": 71,
+    "file": "steel-lorry-071.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.15 PM.jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 167178
+  },
+  {
+    "id": 72,
+    "file": "steel-lorry-072.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 98994
+  },
+  {
+    "id": 73,
+    "file": "steel-lorry-073.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 166500
+  },
+  {
+    "id": 74,
+    "file": "steel-lorry-074.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 83842
+  },
+  {
+    "id": 75,
+    "file": "steel-lorry-075.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 176878
+  },
+  {
+    "id": 76,
+    "file": "steel-lorry-076.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM (2).jpeg",
+    "original_dimensions": "1600x1200",
+    "optimized_dimensions": "1600x1200",
+    "optimized_size_bytes": 148934
+  },
+  {
+    "id": 77,
+    "file": "steel-lorry-077.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 158350
+  },
+  {
+    "id": 78,
+    "file": "steel-lorry-078.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.18 PM (1).jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 137184
+  },
+  {
+    "id": 79,
+    "file": "steel-lorry-079.webp",
+    "original_name": "WhatsApp Image 2026-11-29 at 2.34.18 PM.jpeg",
+    "original_dimensions": "1200x1600",
+    "optimized_dimensions": "1200x1600",
+    "optimized_size_bytes": 152270
+  }
+]

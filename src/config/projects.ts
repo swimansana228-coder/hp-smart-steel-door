@@ -1,4 +1,5 @@
 import { officialCategories } from "@/config/categories";
+import { steelLorryGallerySlots } from "@/config/steelLorryPhotos";
 import type {
   OfficialCategoryKey,
   ProjectFilterKey,
@@ -35,7 +36,8 @@ export const projectCategories: readonly ProjectCategoryOption[] = [
  */
 const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
   // ============================================================================
-  // 1. STEEL LORRY BODIES — PLACEHOLDER UNTIL SPECIFIC PHOTOS ARE CONFIRMED STEEL
+  // 1. STEEL LORRY BODIES — confirmed company photographs live in
+  //    `src/config/steelLorryPhotos.ts`; this placeholder auto-hides while any are published.
   // ============================================================================
   {
     id: "placeholder-steel-lorry-01",
@@ -407,6 +409,7 @@ export const unclassifiedLorryPhotographs: readonly ProjectGallerySlot[] = [
  */
 const allCandidateSlots: readonly ProjectGallerySlot[] = [
   ...categoryGalleryCatalog,
+  ...steelLorryGallerySlots,
   ...unclassifiedLorryPhotographs,
 ];
 
