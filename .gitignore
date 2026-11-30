@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# Non-public photo archive (plate originals, held photos). Do not commit while the repo is public.
+/asset-sources/**/private/

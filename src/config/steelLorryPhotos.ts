@@ -8,13 +8,18 @@ import type {
  * STEEL LORRY BODIES — OFFICIAL PHOTOGRAPH MANIFEST
  *
  * 79 real H.P. Smart Steel Door photographs supplied by the company as Steel Lorry Bodies work.
- * Files: `/public/images/projects/steel-lorry-bodies/steel-lorry-001.webp` … `-079.webp`
- * (original-filename mapping: `manifest.json` in the same folder).
+ * Public files: `/public/images/projects/steel-lorry-bodies/steel-lorry-NNN.webp`.
+ * Internal source manifest (original filenames): `asset-sources/steel-lorry-bodies/manifest.json`
+ * (NOT served by the website).
  *
  * RULES
  * - Titles describe only what is visible. No customer names, dates, locations or specifications.
  * - `stage` keeps completed bodies apart from workshop / fabrication-process photographs.
- * - `publish: false` keeps a file in the assets but out of every public gallery until confirmed.
+ * - `publish: false` photographs are NOT in `/public` at all; they live in the git-ignored
+ *   archive `asset-sources/steel-lorry-bodies/private/held/` until the owner confirms them.
+ * - `PLATE_REDACTED` photographs show customer registration plates. Only plate-redacted copies
+ *   (`steel-lorry-NNN-plate-redacted.webp`) are public; originals are in
+ *   `asset-sources/steel-lorry-bodies/private/plate-originals/`. Keep them off the homepage.
  * - Array order = public display order (strongest completed bodies first).
  */
 
@@ -155,7 +160,11 @@ const stageSummaries: Record<SteelLorryPhotoStage, string> = {
 
 const pad = (n: number) => String(n).padStart(3, "0");
 
-export const steelLorryPhotoSrc = (n: number) => `${PHOTO_DIR}/steel-lorry-${pad(n)}.webp`;
+/** Photographs showing customer registration plates — only redacted copies are published. */
+const PLATE_REDACTED: ReadonlySet<number> = new Set([17, 26, 28, 29, 30]);
+
+export const steelLorryPhotoSrc = (n: number) =>
+  `${PHOTO_DIR}/steel-lorry-${pad(n)}${PLATE_REDACTED.has(n) ? "-plate-redacted" : ""}.webp`;
 
 /** Public gallery slots (held photographs excluded), in display order. */
 export const steelLorryGallerySlots: readonly ProjectGallerySlot[] = steelLorryPhotoManifest
@@ -175,13 +184,13 @@ export const steelLorryGallerySlots: readonly ProjectGallerySlot[] = steelLorryP
     height: p.o === "L" ? 1200 : 1600,
   }));
 
-/** Homepage showcase picks — strong, landscape, completed bodies. */
-const HOMEPAGE_FEATURED = [31, 30, 13, 26] as const;
+/** Homepage showcase picks — strong, landscape, completed bodies with no registration plates. */
+const HOMEPAGE_FEATURED = [31, 13, 33, 10] as const;
 
 export const steelLorryFeaturedPhotos: readonly LightboxImageItem[] = HOMEPAGE_FEATURED.map((n) => {
   const slot = steelLorryGallerySlots.find((s) => s.id === `steel-lorry-${pad(n)}`);
-  if (!slot || !slot.imageSrc) {
-    throw new Error(`Featured steel lorry photo ${n} is not published`);
+  if (!slot || !slot.imageSrc || PLATE_REDACTED.has(n)) {
+    throw new Error(`Featured steel lorry photo ${n} is not published or shows a registration plate`);
   }
   return {
     id: `service-steel-feat-${pad(n)}`,

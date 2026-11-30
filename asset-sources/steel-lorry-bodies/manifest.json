@@ -5,7 +5,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.32.59 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 216398
+    "optimized_size_bytes": 216398,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-001.webp"
   },
   {
     "id": 2,
@@ -13,7 +15,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.00 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 192518
+    "optimized_size_bytes": 192518,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-002.webp"
   },
   {
     "id": 3,
@@ -21,7 +25,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.17 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 140008
+    "optimized_size_bytes": 140008,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-003.webp"
   },
   {
     "id": 4,
@@ -29,7 +35,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.20 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 188460
+    "optimized_size_bytes": 188460,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-004.webp"
   },
   {
     "id": 5,
@@ -37,7 +45,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.34 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 163764
+    "optimized_size_bytes": 163764,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-005.webp"
   },
   {
     "id": 6,
@@ -45,7 +55,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.50 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 197902
+    "optimized_size_bytes": 197902,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-006.webp"
   },
   {
     "id": 7,
@@ -53,7 +65,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.50 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 175228
+    "optimized_size_bytes": 175228,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-007.webp"
   },
   {
     "id": 8,
@@ -61,7 +75,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.51 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 145680
+    "optimized_size_bytes": 145680,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-008.webp"
   },
   {
     "id": 9,
@@ -69,7 +85,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.51 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 212376
+    "optimized_size_bytes": 212376,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-009.webp"
   },
   {
     "id": 10,
@@ -77,7 +95,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 78028
+    "optimized_size_bytes": 78028,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-010.webp"
   },
   {
     "id": 11,
@@ -85,7 +105,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 95912
+    "optimized_size_bytes": 95912,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-011.webp"
   },
   {
     "id": 12,
@@ -93,7 +115,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.52 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 193554
+    "optimized_size_bytes": 193554,
+    "status": "held",
+    "public_file": null,
+    "archive_file": "private/held/steel-lorry-012.webp"
   },
   {
     "id": 13,
@@ -101,7 +126,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.53 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 78350
+    "optimized_size_bytes": 78350,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-013.webp"
   },
   {
     "id": 14,
@@ -109,7 +136,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.53 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 103558
+    "optimized_size_bytes": 103558,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-014.webp"
   },
   {
     "id": 15,
@@ -117,7 +146,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 109180
+    "optimized_size_bytes": 109180,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-015.webp"
   },
   {
     "id": 16,
@@ -125,7 +156,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 127038
+    "optimized_size_bytes": 127038,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-016.webp"
   },
   {
     "id": 17,
@@ -133,7 +166,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.54 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 172808
+    "optimized_size_bytes": 172808,
+    "status": "published-plate-redacted",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-017-plate-redacted.webp",
+    "archive_file": "private/plate-originals/steel-lorry-017.webp"
   },
   {
     "id": 18,
@@ -141,7 +177,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 83478
+    "optimized_size_bytes": 83478,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-018.webp"
   },
   {
     "id": 19,
@@ -149,7 +187,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 114506
+    "optimized_size_bytes": 114506,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-019.webp"
   },
   {
     "id": 20,
@@ -157,7 +197,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.55 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 129682
+    "optimized_size_bytes": 129682,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-020.webp"
   },
   {
     "id": 21,
@@ -165,7 +207,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.56 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 124438
+    "optimized_size_bytes": 124438,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-021.webp"
   },
   {
     "id": 22,
@@ -173,7 +217,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.56 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 116292
+    "optimized_size_bytes": 116292,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-022.webp"
   },
   {
     "id": 23,
@@ -181,7 +227,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 66848
+    "optimized_size_bytes": 66848,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-023.webp"
   },
   {
     "id": 24,
@@ -189,7 +237,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 145290
+    "optimized_size_bytes": 145290,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-024.webp"
   },
   {
     "id": 25,
@@ -197,7 +247,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.57 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 174138
+    "optimized_size_bytes": 174138,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-025.webp"
   },
   {
     "id": 26,
@@ -205,7 +257,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.58 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 245570
+    "optimized_size_bytes": 245570,
+    "status": "published-plate-redacted",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-026-plate-redacted.webp",
+    "archive_file": "private/plate-originals/steel-lorry-026.webp"
   },
   {
     "id": 27,
@@ -213,7 +268,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.58 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 141686
+    "optimized_size_bytes": 141686,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-027.webp"
   },
   {
     "id": 28,
@@ -221,7 +278,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 279198
+    "optimized_size_bytes": 279198,
+    "status": "published-plate-redacted",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-028-plate-redacted.webp",
+    "archive_file": "private/plate-originals/steel-lorry-028.webp"
   },
   {
     "id": 29,
@@ -229,7 +289,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 177264
+    "optimized_size_bytes": 177264,
+    "status": "published-plate-redacted",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-029-plate-redacted.webp",
+    "archive_file": "private/plate-originals/steel-lorry-029.webp"
   },
   {
     "id": 30,
@@ -237,7 +300,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.33.59 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 320594
+    "optimized_size_bytes": 320594,
+    "status": "published-plate-redacted",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-030-plate-redacted.webp",
+    "archive_file": "private/plate-originals/steel-lorry-030.webp"
   },
   {
     "id": 31,
@@ -245,7 +311,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.00 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 168170
+    "optimized_size_bytes": 168170,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-031.webp"
   },
   {
     "id": 32,
@@ -253,7 +321,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.00 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 129412
+    "optimized_size_bytes": 129412,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-032.webp"
   },
   {
     "id": 33,
@@ -261,7 +331,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 160866
+    "optimized_size_bytes": 160866,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-033.webp"
   },
   {
     "id": 34,
@@ -269,7 +341,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 181374
+    "optimized_size_bytes": 181374,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-034.webp"
   },
   {
     "id": 35,
@@ -277,7 +351,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.01 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 129408
+    "optimized_size_bytes": 129408,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-035.webp"
   },
   {
     "id": 36,
@@ -285,7 +361,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 259200
+    "optimized_size_bytes": 259200,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-036.webp"
   },
   {
     "id": 37,
@@ -293,7 +371,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 149028
+    "optimized_size_bytes": 149028,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-037.webp"
   },
   {
     "id": 38,
@@ -301,7 +381,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.02 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 243728
+    "optimized_size_bytes": 243728,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-038.webp"
   },
   {
     "id": 39,
@@ -309,7 +391,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.03 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 199312
+    "optimized_size_bytes": 199312,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-039.webp"
   },
   {
     "id": 40,
@@ -317,7 +401,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.03 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 271540
+    "optimized_size_bytes": 271540,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-040.webp"
   },
   {
     "id": 41,
@@ -325,7 +411,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 118892
+    "optimized_size_bytes": 118892,
+    "status": "held",
+    "public_file": null,
+    "archive_file": "private/held/steel-lorry-041.webp"
   },
   {
     "id": 42,
@@ -333,7 +422,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 109054
+    "optimized_size_bytes": 109054,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-042.webp"
   },
   {
     "id": 43,
@@ -341,7 +432,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.04 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 215632
+    "optimized_size_bytes": 215632,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-043.webp"
   },
   {
     "id": 44,
@@ -349,7 +442,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 115018
+    "optimized_size_bytes": 115018,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-044.webp"
   },
   {
     "id": 45,
@@ -357,7 +452,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 114054
+    "optimized_size_bytes": 114054,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-045.webp"
   },
   {
     "id": 46,
@@ -365,7 +462,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.05 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 99658
+    "optimized_size_bytes": 99658,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-046.webp"
   },
   {
     "id": 47,
@@ -373,7 +472,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.06 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 175758
+    "optimized_size_bytes": 175758,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-047.webp"
   },
   {
     "id": 48,
@@ -381,7 +482,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.06 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 125726
+    "optimized_size_bytes": 125726,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-048.webp"
   },
   {
     "id": 49,
@@ -389,7 +492,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 112716
+    "optimized_size_bytes": 112716,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-049.webp"
   },
   {
     "id": 50,
@@ -397,7 +502,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 102084
+    "optimized_size_bytes": 102084,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-050.webp"
   },
   {
     "id": 51,
@@ -405,7 +512,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.07 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 131454
+    "optimized_size_bytes": 131454,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-051.webp"
   },
   {
     "id": 52,
@@ -413,7 +522,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.08 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 137288
+    "optimized_size_bytes": 137288,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-052.webp"
   },
   {
     "id": 53,
@@ -421,7 +532,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.08 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 153116
+    "optimized_size_bytes": 153116,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-053.webp"
   },
   {
     "id": 54,
@@ -429,7 +542,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 312010
+    "optimized_size_bytes": 312010,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-054.webp"
   },
   {
     "id": 55,
@@ -437,7 +552,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 140972
+    "optimized_size_bytes": 140972,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-055.webp"
   },
   {
     "id": 56,
@@ -445,7 +562,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.09 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 131606
+    "optimized_size_bytes": 131606,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-056.webp"
   },
   {
     "id": 57,
@@ -453,7 +572,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.10 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 152146
+    "optimized_size_bytes": 152146,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-057.webp"
   },
   {
     "id": 58,
@@ -461,7 +582,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.10 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 128682
+    "optimized_size_bytes": 128682,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-058.webp"
   },
   {
     "id": 59,
@@ -469,7 +592,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 184928
+    "optimized_size_bytes": 184928,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-059.webp"
   },
   {
     "id": 60,
@@ -477,7 +602,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 115420
+    "optimized_size_bytes": 115420,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-060.webp"
   },
   {
     "id": 61,
@@ -485,7 +612,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.11 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 138850
+    "optimized_size_bytes": 138850,
+    "status": "held",
+    "public_file": null,
+    "archive_file": "private/held/steel-lorry-061.webp"
   },
   {
     "id": 62,
@@ -493,7 +623,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 62924
+    "optimized_size_bytes": 62924,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-062.webp"
   },
   {
     "id": 63,
@@ -501,7 +633,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 211690
+    "optimized_size_bytes": 211690,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-063.webp"
   },
   {
     "id": 64,
@@ -509,7 +643,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.12 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 61836
+    "optimized_size_bytes": 61836,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-064.webp"
   },
   {
     "id": 65,
@@ -517,7 +653,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.13 PM (1).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 157384
+    "optimized_size_bytes": 157384,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-065.webp"
   },
   {
     "id": 66,
@@ -525,7 +663,10 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.13 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 34784
+    "optimized_size_bytes": 34784,
+    "status": "held",
+    "public_file": null,
+    "archive_file": "private/held/steel-lorry-066.webp"
   },
   {
     "id": 67,
@@ -533,7 +674,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 104524
+    "optimized_size_bytes": 104524,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-067.webp"
   },
   {
     "id": 68,
@@ -541,7 +684,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM (2).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 115752
+    "optimized_size_bytes": 115752,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-068.webp"
   },
   {
     "id": 69,
@@ -549,7 +694,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.14 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 105318
+    "optimized_size_bytes": 105318,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-069.webp"
   },
   {
     "id": 70,
@@ -557,7 +704,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.15 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 121554
+    "optimized_size_bytes": 121554,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-070.webp"
   },
   {
     "id": 71,
@@ -565,7 +714,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.15 PM.jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 167178
+    "optimized_size_bytes": 167178,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-071.webp"
   },
   {
     "id": 72,
@@ -573,7 +724,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 98994
+    "optimized_size_bytes": 98994,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-072.webp"
   },
   {
     "id": 73,
@@ -581,7 +734,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 166500
+    "optimized_size_bytes": 166500,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-073.webp"
   },
   {
     "id": 74,
@@ -589,7 +744,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.16 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 83842
+    "optimized_size_bytes": 83842,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-074.webp"
   },
   {
     "id": 75,
@@ -597,7 +754,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 176878
+    "optimized_size_bytes": 176878,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-075.webp"
   },
   {
     "id": 76,
@@ -605,7 +764,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM (2).jpeg",
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
-    "optimized_size_bytes": 148934
+    "optimized_size_bytes": 148934,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-076.webp"
   },
   {
     "id": 77,
@@ -613,7 +774,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.17 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 158350
+    "optimized_size_bytes": 158350,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-077.webp"
   },
   {
     "id": 78,
@@ -621,7 +784,9 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.18 PM (1).jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 137184
+    "optimized_size_bytes": 137184,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-078.webp"
   },
   {
     "id": 79,
@@ -629,6 +794,8 @@
     "original_name": "WhatsApp Image 2026-11-29 at 2.34.18 PM.jpeg",
     "original_dimensions": "1200x1600",
     "optimized_dimensions": "1200x1600",
-    "optimized_size_bytes": 152270
+    "optimized_size_bytes": 152270,
+    "status": "published",
+    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-079.webp"
   }
 ]
