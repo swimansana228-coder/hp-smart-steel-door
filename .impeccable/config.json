@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-11-30T12:08:48.274Z",
+        "reason": "Existing .text-metallic brand headline sheen (mirrors the silver emblem); CLAUDE.md and the CMS brief require preserving the established visual identity; file not modified in this task"
+      }
+    ]
+  }
+}

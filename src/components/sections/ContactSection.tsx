@@ -169,7 +169,7 @@ export function ContactSection() {
                 index="05"
                 eyebrow="Contact Us"
                 title="Speak With H.P. Smart Steel Door."
-                description="Reach us directly by phone, WhatsApp, or email, or visit our workshop at Kurundugahahetekma, Batapola Road, Yakkatuwa to discuss your steel lorry body, aluminium lorry body, bathroom door, or room door & window requirement."
+                description="Reach us directly by phone, WhatsApp, or email, or visit our workshop at Kurundugahahetekma, Batapola Road, Yakkatuwa to discuss your steel lorry body, aluminium lorry body or bathroom door requirement."
                 theme="light"
               />
 
@@ -559,7 +559,7 @@ export function ContactSection() {
                           message: e.target.value,
                         }));
                       }}
-                      placeholder="Briefly describe your steel lorry body, aluminium lorry body, bathroom door, or room door & window requirement..."
+                      placeholder="Briefly describe your steel lorry body, aluminium lorry body or bathroom door requirement..."
                       className="mt-2 w-full resize-y rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                     />
                   </div>

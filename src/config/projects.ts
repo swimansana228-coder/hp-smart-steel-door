@@ -13,7 +13,7 @@ export interface ProjectCategoryOption {
 
 /**
  * Dynamically derived from `officialCategories` so all official categories
- * ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors", "Room Doors & Windows")
+ * ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors")
  * are displayed consistently and future additions update filters automatically.
  */
 export const projectCategories: readonly ProjectCategoryOption[] = [
@@ -134,22 +134,6 @@ const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
     height: 1600,
   },
 
-  // ============================================================================
-  // 4. ROOM DOORS & WINDOWS — PLACEHOLDER UNTIL COMPANY PHOTOGRAPHS ARE SUPPLIED
-  // ============================================================================
-  {
-    id: "placeholder-room-doors-windows-01",
-    slotCode: "RDW • 01",
-    category: "room-doors-windows",
-    categoryLabel: "Room Doors & Windows",
-    schematicType: "room-doors-windows",
-    title: "Room Doors & Windows Portfolio",
-    summary:
-      "Prepared for official H.P. Smart Steel Door photographs of manufactured room doors and windows.",
-    imageSrc: null,
-    imageAlt: "Room doors and windows manufactured by H.P. Smart Steel Door",
-    isPlaceholder: true,
-  },
 ];
 
 /**
@@ -218,6 +202,12 @@ const allCandidateSlots: readonly ProjectGallerySlot[] = [
   ...steelLorryGallerySlots,
   ...unclassifiedLorryPhotographs,
 ];
+
+/** Category placeholder cards (used by the CMS-driven gallery for categories with no published photos). */
+export const categoryPlaceholderSlots = categoryGalleryCatalog.filter(
+  (slot): slot is ProjectGallerySlot & { readonly category: OfficialCategoryKey } =>
+    Boolean(slot.isPlaceholder) && slot.category !== null
+);
 
 export const projectGallerySlots: readonly (ProjectGallerySlot & {
   readonly category: OfficialCategoryKey;

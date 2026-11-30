@@ -9,8 +9,7 @@
 export type OfficialCategoryKey =
   | "steel-lorry-bodies"
   | "aluminium-lorry-bodies"
-  | "bathroom-doors"
-  | "room-doors-windows";
+  | "bathroom-doors";
 
 export type ServiceCategoryKey = OfficialCategoryKey;
 export type GalleryCategoryKey = OfficialCategoryKey;
@@ -20,7 +19,6 @@ export type PlaceholderSchematicType =
   | "steel-lorry"
   | "aluminium-lorry"
   | "bathroom-door"
-  | "room-doors-windows"
   | "generic";
 
 export type CategoryLayoutStyle = "landscape-masonry" | "portrait-grid";

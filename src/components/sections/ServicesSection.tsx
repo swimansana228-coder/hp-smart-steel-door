@@ -19,16 +19,21 @@ import {
 } from "@/lib/events";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import type { ServiceShowcase } from "@/types";
 
 /**
- * Dynamically renders all official manufacturing categories from `siteConfig.divisions`
- * ("01 — Steel Lorry Bodies", "02 — Aluminium Lorry Bodies", "03 — Bathroom Doors",
- * "04 — Room Doors & Windows"):
+ * Dynamically renders all official manufacturing categories from `divisions`
+ * ("01 — Steel Lorry Bodies", "02 — Aluminium Lorry Bodies", "03 — Bathroom Doors"):
  * - Quick-jump anchor pills for mobile & desktop
  * - Portrait studio triptych or live photo switcher when confirmed photos exist
  * - Architectural technical elevation placeholder when photos await confirmation
  */
-export function ServicesSection() {
+export function ServicesSection({
+  divisions: divisionsProp,
+}: {
+  readonly divisions?: readonly ServiceShowcase[];
+} = {}) {
+  const divisions = divisionsProp ?? siteConfig.divisions;
   const prefersReducedMotion = useReducedMotion();
   const [activePhotoByService, setActivePhotoByService] = useState<
     Record<string, number>
@@ -52,7 +57,7 @@ export function ServicesSection() {
               index="02"
               eyebrow="Our Services"
               title="Core Manufacturing Categories."
-              description="Custom steel lorry bodies, aluminium lorry bodies, bathroom doors, and room doors & windows—built around practical everyday durability."
+              description="Custom steel lorry bodies, aluminium lorry bodies and bathroom doors—built around practical everyday durability."
               theme="dark"
               align="split"
             />
@@ -61,7 +66,7 @@ export function ServicesSection() {
           {/* Horizontal Quick-Jump Category Pills */}
           <Reveal delay={0.06}>
             <div className="no-scrollbar -mx-4 mt-10 flex items-center gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-              {siteConfig.divisions.map((division) => (
+              {divisions.map((division) => (
                 <Link
                   key={division.id}
                   href={division.href}
@@ -87,7 +92,7 @@ export function ServicesSection() {
 
       {/* Alternating Editorial Service Chapters */}
       <div className="divide-y divide-white/10">
-        {siteConfig.divisions.map((service, idx) => {
+        {divisions.map((service, idx) => {
           const isEven = idx % 2 === 1;
           const hasConfirmedRealImage = Boolean(
             service.image && !service.image.isTemporaryVisual

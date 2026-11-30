@@ -37,12 +37,17 @@ type ConfirmedGallerySlot = ProjectGallerySlot & {
 
 /**
  * Dynamically driven category portfolio & lightbox:
- * - Displays all official categories ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors", "Room Doors & Windows")
+ * - Displays all official categories ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors")
  * - Renders confirmed real photographs in portrait studio grids or native-proportion masonry
  * - Renders clean architectural technical-elevation placeholders for categories awaiting confirmed photography
  * - Zero JSX changes required when future categories or confirmed photos are added
  */
-export function ProjectsSection() {
+export function ProjectsSection({
+  slots,
+}: {
+  readonly slots?: readonly ConfirmedGallerySlot[];
+} = {}) {
+  const gallerySlots = slots ?? projectGallerySlots;
   const [activeCategory, setActiveCategory] = useState<ProjectFilterKey>("all");
   const [expandedCategories, setExpandedCategories] = useState<
     Record<string, boolean>
@@ -350,28 +355,28 @@ export function ProjectsSection() {
   const categoriesWithConfirmedPhotos = useMemo(
     () =>
       officialCategories.filter((cat) =>
-        projectGallerySlots.some(
+        gallerySlots.some(
           (slot) =>
             slot.category === cat.categoryKey &&
             Boolean(slot.imageSrc) &&
             !slot.isPlaceholder
         )
       ),
-    []
+    [gallerySlots]
   );
 
   const categoriesAwaitingConfirmation = useMemo(
     () =>
       officialCategories.filter(
         (cat) =>
-          !projectGallerySlots.some(
+          !gallerySlots.some(
             (slot) =>
               slot.category === cat.categoryKey &&
               Boolean(slot.imageSrc) &&
               !slot.isPlaceholder
           )
       ),
-    []
+    [gallerySlots]
   );
 
   const activeCategoryMeta = useMemo(
@@ -387,8 +392,8 @@ export function ProjectsSection() {
     () =>
       activeCategory === "all"
         ? []
-        : projectGallerySlots.filter((s) => s.category === activeCategory),
-    [activeCategory]
+        : gallerySlots.filter((s) => s.category === activeCategory),
+    [activeCategory, gallerySlots]
   );
 
   return (
@@ -402,7 +407,7 @@ export function ProjectsSection() {
             index="03"
             eyebrow="Our Projects & Portfolio"
             title="Official Category Portfolio."
-            description="Browse real H.P. Smart Steel Door work: completed steel lorry bodies, our workshop fabrication process, and our Bathroom Doors portfolio, alongside our Aluminium Lorry Bodies and Room Doors & Windows categories. Tap any photograph to inspect it full screen."
+            description="Browse real H.P. Smart Steel Door work: completed steel lorry bodies, our workshop fabrication process, and our Bathroom Doors portfolio, alongside our Aluminium Lorry Bodies category. Tap any photograph to inspect it full screen."
             theme="light"
             align="split"
           />
@@ -419,10 +424,10 @@ export function ProjectsSection() {
               const isActive = activeCategory === category.key;
               const confirmedCount =
                 category.key === "all"
-                  ? projectGallerySlots.filter(
+                  ? gallerySlots.filter(
                       (s) => Boolean(s.imageSrc) && !s.isPlaceholder
                     ).length
-                  : projectGallerySlots.filter(
+                  : gallerySlots.filter(
                       (s) =>
                         s.category === category.key &&
                         Boolean(s.imageSrc) &&
@@ -475,7 +480,7 @@ export function ProjectsSection() {
           <div className="mt-12 space-y-16 sm:space-y-20">
             {/* Official Categories with Confirmed Real Photographs */}
             {categoriesWithConfirmedPhotos.map((cat, groupIdx) => {
-              const groupSlots = projectGallerySlots.filter(
+              const groupSlots = gallerySlots.filter(
                 (s) => s.category === cat.categoryKey
               );
               const isExpanded = Boolean(expandedCategories[cat.categoryKey]);
@@ -587,7 +592,7 @@ export function ProjectsSection() {
                   )}
                 >
                   {categoriesAwaitingConfirmation.map((cat) => {
-                    const placeholderSlot = projectGallerySlots.find(
+                    const placeholderSlot = gallerySlots.find(
                       (s) => s.category === cat.categoryKey
                     );
                     if (!placeholderSlot) return null;

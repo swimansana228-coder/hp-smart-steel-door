@@ -9,7 +9,6 @@ import {
   DoorOpen,
   Hammer,
   Layers,
-  LayoutGrid,
   Ruler,
   ShieldCheck,
   Truck,
@@ -32,21 +31,21 @@ const coreStrengths = [
     icon: Hammer,
     title: "In-House Metal Forming",
     description:
-      "Dedicated bending, cutting, and welding equipment in our Kurundugahahetekma workshop for lorry body channels, window frames, and door assemblies.",
+      "Dedicated bending, cutting, and welding equipment in our Kurundugahahetekma workshop for lorry body channels, side panels, and door frames.",
   },
   {
     index: "02",
     icon: Ruler,
     title: "Built to Actual Fitment",
     description:
-      "Fabricated around your commercial vehicle chassis, room opening, window bay, or washroom doorway dimensions rather than rigid off-the-shelf sizes.",
+      "Fabricated around your commercial vehicle chassis or washroom doorway dimensions rather than rigid off-the-shelf sizes.",
   },
   {
     index: "03",
     icon: Layers,
     title: "Transport & Building Fabrication",
     description:
-      "Custom steel and aluminium lorry bodies manufactured alongside bathroom doors and custom room doors & windows under one roof.",
+      "Custom steel and aluminium lorry bodies manufactured alongside framed bathroom doors under one roof.",
   },
   {
     index: "04",
@@ -65,8 +64,6 @@ function getCategoryIcon(schematicType: PlaceholderSchematicType) {
       return Boxes;
     case "bathroom-door":
       return DoorOpen;
-    case "room-doors-windows":
-      return LayoutGrid;
     default:
       return Layers;
   }

@@ -57,3 +57,8 @@ next-env.d.ts
 
 # Non-public photo archive (plate originals, held photos). Do not commit while the repo is public.
 /asset-sources/**/private/
+
+# CMS migration reports, local backups
+/migration-reports/
+/asset-sources/backups/
+/cms-backups/

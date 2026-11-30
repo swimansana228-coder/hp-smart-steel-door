@@ -6,7 +6,6 @@ Official corporate website for **H.P. Smart Steel Door (Pvt) Ltd.** (*"Door Manu
 1. Steel Lorry Bodies
 2. Aluminium Lorry Bodies
 3. Bathroom Doors
-4. Room Doors & Windows
 
 Source of truth: `src/config/categories.ts` and `OfficialCategoryKey` in `src/types/index.ts`.
 

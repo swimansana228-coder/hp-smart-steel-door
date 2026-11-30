@@ -8,7 +8,6 @@ import { steelLorryFeaturedPhotos } from "@/config/steelLorryPhotos";
  * 1. Steel Lorry Bodies
  * 2. Aluminium Lorry Bodies
  * 3. Bathroom Doors
- * 4. Room Doors & Windows
  *
  * EXTENSIBILITY:
  * Adding a new entry here (plus its slug in `OfficialCategoryKey` in `src/types/index.ts`)
@@ -190,44 +189,6 @@ export const officialCategories: readonly ServiceShowcase[] = [
         "Washroom doorway width and height",
         "Preferred panel design from our Bathroom Doors gallery",
         "Quantity of doors required",
-      ],
-    },
-  },
-  {
-    id: "room-doors-windows",
-    index: "04",
-    categoryKey: "room-doors-windows",
-    title: "Room Doors & Windows",
-    shortLabel: "Room Doors & Windows",
-    placeholderCodePrefix: "RDW",
-    schematicType: "room-doors-windows",
-    galleryLayout: "landscape-masonry",
-    eyebrow: "Door & Window Manufacturing",
-    heading: "Custom Room Doors & Windows Built for Practical Spaces.",
-    shortDescription:
-      "Custom-manufactured interior room doors and window frames crafted for clean fitment in homes and buildings.",
-    description:
-      "We manufacture custom room doors and windows designed around actual building openings and practical everyday use. Built in-house with neat framing and dependable alignment, each assembly suits residential rooms, apartments, and commercial interiors.",
-    applications: [
-      "Custom-sized interior room doors and door frames",
-      "Residential & commercial window frame fabrication",
-      "Neat, hardware-ready assemblies tailored to building openings",
-    ],
-    href: "/#service-room-doors-windows",
-    image: null,
-    buildGuide: {
-      tabLabel: "Room Doors & Windows",
-      summary:
-        "For homeowners, contractors, and building projects needing custom-sized room doors and window frames fabricated for neat site installation.",
-      workflowSteps: [
-        "Confirm doorway and window opening dimensions and quantities",
-        "In-house forming, cutting, and welded frame fabrication at our workshop",
-        "Clean surface finishing and hardware preparation ready for fitment",
-      ],
-      helpfulToShare: [
-        "Opening width and height for each room door or window",
-        "Number of doors and windows required",
-        "Project location and approximate schedule",
       ],
     },
   },

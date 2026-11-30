@@ -11,15 +11,21 @@ import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlacehold
 import { Button } from "@/components/ui/Button";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import type { ServiceShowcase } from "@/types";
 
 /**
  * Cinematic Creative Industrial Luxury Hero with an interactive Live Category Stage:
  * Hovering or focusing any official category along the bottom architectural rail
  * previews that category on the hero stage, adapting automatically as categories grow.
  */
-export function HeroSection() {
+export function HeroSection({
+  divisions: divisionsProp,
+}: {
+  readonly divisions?: readonly ServiceShowcase[];
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
-  const { hero, divisions } = siteConfig;
+  const { hero } = siteConfig;
+  const divisions = divisionsProp ?? siteConfig.divisions;
 
   const [activeStageIndex, setActiveStageIndex] = useState<number | null>(null);
   const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
@@ -233,7 +239,7 @@ export function HeroSection() {
                     <p className="mt-1 truncate font-display text-sm font-semibold text-white">
                       {activeDivision
                         ? activeDivision.title
-                        : "Lorry Bodies, Doors & Windows"}
+                        : "Lorry Bodies & Bathroom Doors"}
                     </p>
                   </div>
                   <span

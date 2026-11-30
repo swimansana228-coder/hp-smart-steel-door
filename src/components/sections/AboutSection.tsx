@@ -67,12 +67,6 @@ const focusPillars = [
   },
   {
     index: "03",
-    title: "Room Doors & Windows",
-    description:
-      "Custom-sized interior room doors and window frames fabricated for residential and commercial openings.",
-  },
-  {
-    index: "04",
     title: "In-House Metal Bending",
     description:
       "Dedicated forming, cutting, and assembly equipment in our Kurundugahahetekma, Yakkatuwa workshop.",
@@ -125,14 +119,14 @@ export function AboutSection() {
 
               <p className="mt-7 font-display text-xl font-semibold leading-snug tracking-tight text-carbon-950 sm:text-2xl">
                 {siteConfig.companyName} is a Sri Lankan manufacturing company
-                delivering custom commercial lorry bodies, bathroom doors, and
-                room doors &amp; windows.
+                delivering custom commercial lorry bodies and framed bathroom
+                doors.
               </p>
 
               <div className="mt-5 space-y-4 text-base leading-relaxed text-steel-600">
                 <p>
                   Operating from our workshop in Kurundugahahetekma, Yakkatuwa,
-                  we focus on four core product lines: custom{" "}
+                  we focus on three core product lines: custom{" "}
                   <strong className="font-semibold text-carbon-950">
                     Steel Lorry Bodies
                   </strong>
@@ -140,13 +134,9 @@ export function AboutSection() {
                   <strong className="font-semibold text-carbon-950">
                     Aluminium Lorry Bodies
                   </strong>
-                  , manufactured{" "}
+                  , and manufactured{" "}
                   <strong className="font-semibold text-carbon-950">
                     Bathroom Doors
-                  </strong>
-                  , and custom{" "}
-                  <strong className="font-semibold text-carbon-950">
-                    Room Doors &amp; Windows
                   </strong>
                   .
                 </p>
@@ -154,7 +144,7 @@ export function AboutSection() {
                   Backed by in-house metal bending, cutting, and assembly
                   equipment, our team builds practical products tailored to
                   commercial vehicle chassis and residential or commercial
-                  doorway and window openings.
+                  washroom doorways.
                 </p>
               </div>
 
@@ -340,7 +330,7 @@ export function AboutSection() {
 
         {/* Bottom Row: 4 Clean Architectural Focus Pillars */}
         <Reveal delay={0.12}>
-          <div className="mt-16 grid grid-cols-1 border-l border-t border-carbon-950/12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          <div className="mt-16 grid grid-cols-1 border-l border-t border-carbon-950/12 md:grid-cols-3 lg:mt-20">
             {focusPillars.map((pillar) => (
               <div
                 key={pillar.index}
