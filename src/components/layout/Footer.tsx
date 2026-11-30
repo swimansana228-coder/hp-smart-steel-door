@@ -72,9 +72,9 @@ export function Footer() {
 
       {/* Main Architectural Footer Columns */}
       <Container className="py-14 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-y-12 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Official Emblem & Corporate Overview */}
-          <div className="lg:col-span-4 lg:pr-6">
+          <div className="col-span-2 md:col-span-1 lg:col-span-4 lg:pr-6">
             <BrandLogo theme="dark" size="lg" />
             <p className="mt-6 text-sm leading-relaxed text-steel-300">
               {siteConfig.companyName} manufactures custom steel lorry bodies,
@@ -85,7 +85,7 @@ export function Footer() {
               href={mapsDirectionsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 border border-white/10 bg-carbon-900 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-500 hover:text-white"
+              className="mt-6 inline-flex min-h-10 items-center gap-2 border border-white/10 bg-carbon-900 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-500 hover:text-white"
             >
               <span className="h-1.5 w-1.5 bg-forge-500" aria-hidden="true" />
               <span>
@@ -95,17 +95,17 @@ export function Footer() {
           </div>
 
           {/* Column 2: Website Sections */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="font-mono text-xs uppercase tracking-industrial text-steel-100">
               Navigation
             </h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3 space-y-0.5">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={(e) => handleSectionAnchorClick(e, item.href)}
-                    className="group inline-flex items-center gap-2 text-sm text-steel-300 transition-colors hover:text-white"
+                    className="group inline-flex min-h-10 items-center gap-2 text-sm text-steel-300 transition-colors hover:text-white"
                   >
                     <span className="font-mono text-[11px] text-steel-400 transition-colors group-hover:text-forge-400">
                       {item.index}
@@ -118,17 +118,17 @@ export function Footer() {
           </div>
 
           {/* Column 3: Core Manufacturing Divisions */}
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h3 className="font-mono text-xs uppercase tracking-industrial text-steel-100">
               Our Services
             </h3>
-            <ul className="mt-5 space-y-3.5">
+            <ul className="mt-3 space-y-0.5">
               {siteConfig.divisions.map((division) => (
                 <li key={division.id}>
                   <Link
                     href={division.href}
                     onClick={(e) => handleSectionAnchorClick(e, division.href)}
-                    className="group block text-sm text-steel-200 transition-colors hover:text-white"
+                    className="group flex min-h-10 items-center text-sm text-steel-200 transition-colors hover:text-white"
                   >
                     <span className="flex items-center gap-2 font-medium">
                       <span
@@ -144,7 +144,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Official Contact Details */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <h3 className="font-mono text-xs uppercase tracking-industrial text-steel-100">
               Contact Us
             </h3>
@@ -161,7 +161,7 @@ export function Footer() {
                     href={mapsDirectionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
+                    className="mt-1 inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
                   >
                     <Navigation className="h-3 w-3" aria-hidden="true" />
                     <span>Get Directions on Google Maps</span>
@@ -175,10 +175,10 @@ export function Footer() {
                   <Phone className="h-3.5 w-3.5 text-forge-500" aria-hidden="true" />
                   <span>Telephone &amp; WhatsApp</span>
                 </dt>
-                <dd className="mt-1 flex flex-col gap-1">
+                <dd className="flex flex-col items-start">
                   <a
                     href={telephoneHref}
-                    className="font-medium text-white transition-colors hover:text-forge-400"
+                    className="inline-flex min-h-10 items-center font-medium text-white transition-colors hover:text-forge-400"
                   >
                     {telephone}
                   </a>
@@ -186,7 +186,7 @@ export function Footer() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-steel-300 transition-colors hover:text-forge-400"
+                    className="inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-steel-300 transition-colors hover:text-forge-400"
                   >
                     <MessageCircle className="h-3 w-3 text-forge-500" aria-hidden="true" />
                     <span>Chat on WhatsApp</span>
@@ -199,10 +199,10 @@ export function Footer() {
                   <Mail className="h-3.5 w-3.5 text-forge-500" aria-hidden="true" />
                   <span>Email</span>
                 </dt>
-                <dd className="mt-1">
+                <dd>
                   <a
                     href={emailHref}
-                    className="break-all text-steel-200 transition-colors hover:text-forge-400"
+                    className="inline-flex min-h-10 items-center break-all text-steel-200 transition-colors hover:text-forge-400"
                   >
                     {email}
                   </a>
@@ -229,14 +229,14 @@ export function Footer() {
           <p>
             &copy; {currentYear} {siteConfig.companyName} All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <span className="font-mono uppercase tracking-wider text-steel-300">
               {siteConfig.tagline}
             </span>
             <a
               href="#home"
               onClick={(e) => handleSectionAnchorClick(e, "/#home")}
-              className="font-mono uppercase tracking-wider text-steel-200 transition-colors hover:text-forge-400"
+              className="inline-flex min-h-10 items-center font-mono uppercase tracking-wider text-steel-200 transition-colors hover:text-forge-400"
             >
               Back to Top &uarr;
             </a>

@@ -8,6 +8,8 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { LightboxImageItem, ServiceCategoryKey } from "@/types";
 import { dispatchEnquiryServiceSelect } from "@/lib/events";
 import { handleSectionAnchorClick } from "@/lib/navigation";
+import { useScrollLock } from "@/lib/useScrollLock";
+import { cn } from "@/lib/utils";
 
 interface ImageLightboxProps {
   readonly items: readonly LightboxImageItem[];
@@ -45,11 +47,10 @@ export function ImageLightbox({
     onChangeIndex((currentIndex + 1) % items.length);
   }, [currentIndex, items.length, onChangeIndex]);
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -62,10 +63,7 @@ export function ImageLightbox({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose, goPrevious, goNext]);
 
   return (
@@ -132,7 +130,7 @@ export function ImageLightbox({
                   goPrevious();
                 }}
                 aria-label="Previous photograph"
-                className="absolute left-0 sm:left-2 z-20 inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
+                className="absolute bottom-1 left-0 z-20 inline-flex sm:bottom-auto sm:left-2 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
               >
                 <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
               </button>
@@ -148,15 +146,18 @@ export function ImageLightbox({
               }
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-              className="relative flex max-h-full max-w-full items-center justify-center px-12 sm:px-16"
+              className={cn(
+                "relative flex max-h-full max-w-full items-center justify-center sm:px-16",
+                items.length > 1 && "mb-14 sm:mb-0"
+              )}
             >
               <Image
                 src={currentItem.src}
                 alt={currentItem.alt}
                 width={currentItem.width}
                 height={currentItem.height}
-                sizes="92vw"
-                className="max-h-[66dvh] sm:max-h-[72dvh] w-auto max-w-full rounded-sm border border-white/15 bg-carbon-950 object-contain shadow-[0_25px_70px_rgba(0,0,0,0.85)]"
+                sizes="(max-width: 640px) 100vw, 92vw"
+                className="max-h-[56dvh] sm:max-h-[72dvh] w-auto max-w-full rounded-sm border border-white/15 bg-carbon-950 object-contain shadow-[0_25px_70px_rgba(0,0,0,0.85)]"
               />
             </motion.div>
 
@@ -168,7 +169,7 @@ export function ImageLightbox({
                   goNext();
                 }}
                 aria-label="Next photograph"
-                className="absolute right-0 sm:right-2 z-20 inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
+                className="absolute bottom-1 right-0 z-20 inline-flex sm:bottom-auto sm:right-2 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
               >
                 <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
               </button>

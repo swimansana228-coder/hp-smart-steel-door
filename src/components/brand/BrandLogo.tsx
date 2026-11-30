@@ -123,7 +123,7 @@ export function BrandLogo({
         {showTagline && (
           <p
             className={cn(
-              "mt-1 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.13em] leading-snug",
+              "mt-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.13em] leading-snug",
               theme === "dark" ? "text-steel-300" : "text-steel-600"
             )}
           >

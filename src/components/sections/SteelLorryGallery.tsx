@@ -22,6 +22,12 @@ interface SteelLorryGalleryProps {
   readonly onOpen: (items: readonly LightboxImageItem[], index: number) => void;
 }
 
+/** Compact badge text for narrow phone tiles. */
+const shortStageLabels: Record<SteelLorryPhotoStage, string> = {
+  completed: "Completed",
+  fabrication: "Workshop",
+};
+
 const stageFilters: readonly { key: StageFilter; label: string }[] = [
   { key: "all", label: "All Photographs" },
   { key: "completed", label: "Completed Bodies" },
@@ -112,7 +118,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
       </div>
 
       {/* Justified rows */}
-      <ul className="flex flex-wrap gap-2 [--row-h:150px] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:240px]">
+      <ul className="flex flex-wrap gap-2 [--row-h:calc((100vw_-_2.5rem)_*_0.375_-_1px)] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:240px]">
         {visible.map((slot, idx) => {
           const w = slot.width ?? 1600;
           const h = slot.height ?? 1200;
@@ -155,18 +161,25 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
 
                 <span
                   className={cn(
-                    "pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-sm border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider backdrop-blur-sm sm:text-[10px]",
+                    "pointer-events-none absolute left-1.5 top-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-1.5 sm:left-2 sm:top-2 py-0.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm",
                     isCompleted
                       ? "border-forge-500/50 bg-forge-500/90 text-white"
                       : "border-white/15 bg-carbon-950/80 text-steel-100"
                   )}
                 >
-                  {slot.stage ? steelLorryStageLabels[slot.stage] : slot.slotCode}
+                  {slot.stage ? (
+                    <>
+                      <span className="sm:hidden">{shortStageLabels[slot.stage]}</span>
+                      <span className="hidden sm:inline">{steelLorryStageLabels[slot.stage]}</span>
+                    </>
+                  ) : (
+                    slot.slotCode
+                  )}
                 </span>
 
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-3">
                   <span className="min-w-0">
-                    <span className="block font-mono text-[9px] uppercase tracking-wider text-forge-400">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-forge-400">
                       {slot.slotCode}
                     </span>
                     <span className="mt-0.5 block font-display text-xs font-semibold leading-snug text-white sm:text-sm">

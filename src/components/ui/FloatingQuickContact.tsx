@@ -12,6 +12,7 @@ import { siteConfig } from "@/config/site";
  */
 export function FloatingQuickContact() {
   const [isPastHero, setIsPastHero] = useState(false);
+  /** True while the Contact section or the footer (which repeat these actions) is on screen. */
   const [isContactVisible, setIsContactVisible] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -25,17 +26,25 @@ export function FloatingQuickContact() {
   }, []);
 
   useEffect(() => {
-    const contactEl = document.getElementById("contact");
-    if (!contactEl) return;
+    const targets = [
+      document.getElementById("contact"),
+      document.querySelector("footer"),
+    ].filter((el): el is HTMLElement => el !== null);
+    if (targets.length === 0) return;
 
+    const visible = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
-        setIsContactVisible(Boolean(entries[0]?.isIntersecting));
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        setIsContactVisible(visible.size > 0);
       },
-      { threshold: 0.1 }
+      { threshold: 0 }
     );
 
-    observer.observe(contactEl);
+    targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -58,7 +67,7 @@ export function FloatingQuickContact() {
           <a
             href={telephoneHref}
             aria-label="Call H.P. Smart Steel Door"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/10 bg-carbon-900 text-steel-100 transition-colors hover:border-forge-500 hover:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-white/10 bg-carbon-900 text-steel-100 transition-colors hover:border-forge-500 hover:text-white"
           >
             <Phone className="h-4 w-4 text-forge-400" aria-hidden="true" />
           </a>
@@ -67,7 +76,7 @@ export function FloatingQuickContact() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-sm bg-forge-500 px-3.5 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-forge-400"
+            className="inline-flex h-11 items-center gap-2 rounded-sm bg-forge-500 px-4 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-forge-400"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>

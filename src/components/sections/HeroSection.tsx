@@ -62,7 +62,7 @@ export function HeroSection() {
       />
 
       <Container className="relative pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column (Cols 1-7) */}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
@@ -71,12 +71,12 @@ export function HeroSection() {
               duration: prefersReducedMotion ? 0 : 0.6,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             {/* Location & Company Eyebrow */}
             <div className="inline-flex max-w-full items-center gap-2.5 rounded-sm border border-white/15 bg-carbon-900/90 px-3.5 py-1.5 backdrop-blur-sm">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-forge-500" />
-              <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-steel-200 sm:text-[11px] sm:tracking-industrial">
+              <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-steel-200 sm:text-[11px] sm:tracking-industrial">
                 {hero.eyebrow}
               </span>
             </div>
@@ -122,7 +122,7 @@ export function HeroSection() {
                 href={siteConfig.contact.mapsDirectionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-steel-300 transition-colors hover:text-white"
+                className="inline-flex min-h-10 items-center gap-1.5 text-steel-300 transition-colors hover:text-white"
               >
                 <MapPin
                   className="h-3.5 w-3.5 shrink-0 text-forge-500"
@@ -144,7 +144,7 @@ export function HeroSection() {
               delay: prefersReducedMotion ? 0 : 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
             <div className="relative">
               <div
@@ -160,7 +160,7 @@ export function HeroSection() {
                 className="pointer-events-none absolute -bottom-2.5 -right-2.5 hidden h-5 w-5 border-b-2 border-r-2 border-steel-400/50 sm:block"
               />
 
-              <div className="group relative aspect-[16/11] w-full overflow-hidden rounded-sm bg-carbon-900 shadow-industrial-card ring-1 ring-white/15 sm:aspect-[16/10] lg:aspect-[4/5]">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-carbon-900 shadow-industrial-card ring-1 ring-white/15 sm:aspect-[16/10] lg:aspect-[4/5]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeDivision ? activeDivision.id : "hero-default"}
@@ -303,7 +303,7 @@ export function HeroSection() {
                     <span className="inline-flex items-center gap-2 font-mono text-xs text-forge-400">
                       <span>{division.index}</span>
                       {hasRealPhotos && (
-                        <span className="rounded-sm bg-forge-500/15 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-forge-400">
+                        <span className="rounded-sm bg-forge-500/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-forge-400">
                           Real Photos
                         </span>
                       )}

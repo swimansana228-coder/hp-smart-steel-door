@@ -15,6 +15,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { handleSectionAnchorClick } from "@/lib/navigation";
+import { useScrollLock } from "@/lib/useScrollLock";
 import { cn } from "@/lib/utils";
 
 const OBSERVED_SECTION_IDS = [
@@ -80,11 +81,21 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useScrollLock(isMobileMenuOpen);
+
+  // Close the drawer if the viewport grows into the desktop navigation breakpoint
   useEffect(() => {
     if (!isMobileMenuOpen) return;
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMobileMenuOpen(false);
+    };
+    desktopQuery.addEventListener("change", handleChange);
+    return () => desktopQuery.removeEventListener("change", handleChange);
+  }, [isMobileMenuOpen]);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -93,10 +104,7 @@ export function Navbar() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobileMenuOpen]);
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -233,7 +241,7 @@ export function Navbar() {
             <a
               href={telephoneHref}
               aria-label={`Call ${telephone}`}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-sm border border-white/15 bg-carbon-900 px-2.5 sm:px-3 font-mono text-xs font-medium text-steel-100 transition-colors hover:border-forge-500 hover:text-white lg:hidden"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm border border-white/15 bg-carbon-900 px-3 font-mono text-xs font-medium text-steel-100 transition-colors hover:border-forge-500 hover:text-white lg:hidden"
             >
               <Phone className="h-3.5 w-3.5 text-forge-500" aria-hidden="true" />
               <span className="hidden md:inline">{telephone}</span>
@@ -287,7 +295,7 @@ export function Navbar() {
               transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               onClick={closeMobileMenu}
               aria-hidden="true"
-              className="fixed inset-0 top-20 sm:top-[5.5rem] z-40 bg-black/75 backdrop-blur-sm xl:hidden"
+              className="fixed inset-x-0 top-20 z-40 h-[calc(100dvh-5rem)] bg-black/75 backdrop-blur-sm sm:top-[5.5rem] sm:h-[calc(100dvh-5.5rem)] xl:hidden"
             />
 
             <motion.div
@@ -306,7 +314,7 @@ export function Navbar() {
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }
               }
               transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: "easeOut" }}
-              className="fixed inset-x-0 top-20 sm:top-[5.5rem] z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-b border-white/15 bg-carbon-950 bg-architectural-grid-dark xl:hidden"
+              className="fixed inset-x-0 top-20 sm:top-[5.5rem] z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain sm:max-h-[calc(100dvh-5.5rem)] border-b border-white/15 bg-carbon-950 bg-architectural-grid-dark xl:hidden"
             >
               <Container className="py-6 sm:py-8">
                 <nav aria-label="Mobile navigation">

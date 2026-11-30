@@ -241,14 +241,14 @@ export function ContactSection() {
                     </p>
                     <a
                       href={telephoneHref}
-                      className="mt-1 inline-block font-display text-lg font-bold tracking-tight text-carbon-950 transition-colors hover:text-forge-600"
+                      className="inline-flex min-h-11 items-center font-display text-lg font-bold tracking-tight text-carbon-950 transition-colors hover:text-forge-600"
                     >
                       {telephone}
                     </a>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-x-3 text-xs">
                       <a
                         href={telephoneHref}
-                        className="font-mono uppercase tracking-wider text-steel-600 underline decoration-carbon-950/25 underline-offset-4 hover:text-forge-600"
+                        className="inline-flex min-h-10 items-center font-mono uppercase tracking-wider text-steel-600 underline decoration-carbon-950/25 underline-offset-4 hover:text-forge-600"
                       >
                         Tap to Call
                       </a>
@@ -259,9 +259,9 @@ export function ContactSection() {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono uppercase tracking-wider text-forge-600 underline decoration-forge-500/40 underline-offset-4 hover:text-carbon-950"
+                        className="inline-flex min-h-10 items-center font-mono uppercase tracking-wider text-forge-600 underline decoration-forge-500/40 underline-offset-4 hover:text-carbon-950"
                       >
-                        Message on WhatsApp ({whatsapp})
+                        Message on WhatsApp<span className="hidden sm:inline">&nbsp;({whatsapp})</span>
                       </a>
                     </div>
                   </div>
@@ -278,7 +278,7 @@ export function ContactSection() {
                     </p>
                     <a
                       href={emailHref}
-                      className="mt-1 block break-all font-display text-base font-bold text-carbon-950 transition-colors hover:text-forge-600"
+                      className="flex min-h-10 items-center break-all font-display text-base font-bold text-carbon-950 transition-colors hover:text-forge-600"
                     >
                       {email}
                     </a>
@@ -453,7 +453,7 @@ export function ContactSection() {
                           setForm((prev) => ({ ...prev, name: e.target.value }));
                         }}
                         placeholder="Full name or company"
-                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-sm text-white placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
+                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                       />
                     </div>
 
@@ -480,7 +480,7 @@ export function ContactSection() {
                           }));
                         }}
                         placeholder="Preferred callback number"
-                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-sm text-white placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
+                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -507,7 +507,7 @@ export function ContactSection() {
                           }));
                         }}
                         placeholder="Project or vehicle location"
-                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-sm text-white placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
+                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                       />
                     </div>
 
@@ -533,7 +533,7 @@ export function ContactSection() {
                           }));
                         }}
                         placeholder="Optional email for quotations"
-                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-sm text-white placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
+                        className="mt-2 w-full rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -560,7 +560,7 @@ export function ContactSection() {
                         }));
                       }}
                       placeholder="Briefly describe your steel lorry body, aluminium lorry body, bathroom door, or room door & window requirement..."
-                      className="mt-2 w-full resize-y rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-sm text-white placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
+                      className="mt-2 w-full resize-y rounded-sm border border-white/15 bg-carbon-900 px-4 py-3 text-base text-white sm:text-sm placeholder:text-steel-400/70 transition-colors focus:border-forge-500 focus:outline-none"
                     />
                   </div>
 

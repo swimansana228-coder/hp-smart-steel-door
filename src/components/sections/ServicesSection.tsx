@@ -66,7 +66,7 @@ export function ServicesSection() {
                   key={division.id}
                   href={division.href}
                   onClick={(e) => handleSectionAnchorClick(e, division.href)}
-                  className="group inline-flex shrink-0 items-center gap-2.5 rounded-sm border border-white/12 bg-carbon-900/90 px-4 py-2.5 text-xs transition-all hover:border-forge-500/60 hover:bg-carbon-850"
+                  className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-sm border border-white/12 bg-carbon-900/90 px-4 py-2.5 text-xs transition-all hover:border-forge-500/60 hover:bg-carbon-850"
                 >
                   <span className="font-mono text-[11px] font-semibold text-forge-400">
                     {division.index}
@@ -211,7 +211,7 @@ export function ServicesSection() {
                                   serviceKey: service.categoryKey,
                                 })
                               }
-                              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
+                              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
                             >
                               <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>

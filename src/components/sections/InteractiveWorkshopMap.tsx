@@ -68,10 +68,10 @@ export function InteractiveWorkshopMap() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4">
           <a
             href={telephoneHref}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-steel-200 transition-colors hover:text-forge-400"
+            className="inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] text-steel-200 transition-colors hover:text-forge-400"
           >
             <Phone className="h-3.5 w-3.5 text-forge-500" aria-hidden="true" />
             <span>{telephone}</span>
@@ -81,7 +81,7 @@ export function InteractiveWorkshopMap() {
           </span>
           <a
             href={emailHref}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-steel-200 transition-colors hover:text-forge-400"
+            className="inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] text-steel-200 transition-colors hover:text-forge-400"
           >
             <Mail className="h-3.5 w-3.5 text-forge-500" aria-hidden="true" />
             <span>{email}</span>
@@ -263,7 +263,7 @@ export function InteractiveWorkshopMap() {
           href={mapsDirectionsHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-400 transition-colors hover:text-forge-300"
         >
           <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Get Directions</span>

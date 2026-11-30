@@ -174,7 +174,7 @@ export function AboutSection() {
                     href={siteConfig.contact.mapsDirectionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-0.5 inline-block font-display text-xs font-semibold uppercase tracking-wider text-carbon-950 transition-colors hover:text-forge-600"
+                    className="inline-flex min-h-10 items-center font-display text-xs font-semibold uppercase tracking-wider text-carbon-950 transition-colors hover:text-forge-600"
                   >
                     {siteConfig.contact.shortLocation}, {siteConfig.country}
                   </a>
@@ -206,7 +206,7 @@ export function AboutSection() {
                         setActiveHotspotId(null);
                       }}
                       aria-pressed={showHotspots}
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-white/12 bg-carbon-900 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-400 hover:text-white"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-white/12 bg-carbon-900 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-400 hover:text-white"
                     >
                       <Sparkles
                         className="h-3 w-3 text-forge-400"
@@ -222,7 +222,7 @@ export function AboutSection() {
                     <button
                       type="button"
                       onClick={() => setIsLightboxOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-white/12 bg-carbon-900 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-400 hover:text-white"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-white/12 bg-carbon-900 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-steel-200 transition-colors hover:border-forge-400 hover:text-white"
                     >
                       <Expand
                         className="h-3 w-3 text-forge-400"
@@ -262,7 +262,7 @@ export function AboutSection() {
                             aria-expanded={isSelected}
                             aria-label={`Workshop point ${spot.index}: ${spot.title}`}
                             className={cn(
-                              "absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 font-mono text-xs font-bold shadow-lg transition-all duration-200 sm:h-9 sm:w-9",
+                              "absolute flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 font-mono text-xs font-bold shadow-lg transition-all duration-200 lg:h-9 lg:w-9",
                               isSelected
                                 ? "scale-110 border-white bg-forge-500 text-white ring-4 ring-forge-500/35"
                                 : "border-white/90 bg-carbon-950/90 text-white hover:scale-110 hover:border-forge-400 hover:bg-forge-500"
@@ -308,7 +308,7 @@ export function AboutSection() {
                           <button
                             type="button"
                             onClick={() => setActiveHotspotId(null)}
-                            className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-steel-400 hover:text-white"
+                            className="-mr-2 -mt-2 inline-flex min-h-10 shrink-0 items-center px-2 font-mono text-[10px] uppercase tracking-wider text-steel-400 hover:text-white"
                           >
                             Close
                           </button>

@@ -122,7 +122,7 @@ export function ProjectsSection() {
     slots: readonly ConfirmedGallerySlot[],
     categoryKey: OfficialCategoryKey
   ) => (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {slots.map((slot, idx) => {
         const hasValidPhoto =
           Boolean(slot.imageSrc) && !slot.isPlaceholder && !failedImages[slot.id];
@@ -190,8 +190,8 @@ export function ProjectsSection() {
               </div>
             )}
 
-            <div className="px-3 pb-3 pt-3.5">
-              <h4 className="font-display text-base font-bold leading-snug tracking-tight text-carbon-950">
+            <div className="px-1.5 pb-2 pt-3 sm:px-3 sm:pb-3 sm:pt-3.5">
+              <h4 className="font-display text-sm font-bold leading-snug tracking-tight text-carbon-950 sm:text-base">
                 {slot.title}
               </h4>
               <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-steel-600">
@@ -337,7 +337,7 @@ export function ProjectsSection() {
                 dispatchEnquiryServiceSelect(categoryMeta.categoryKey)
               )
             }
-            className="inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+            className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
           >
             <span>Enquire About {categoryMeta.title}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -508,7 +508,7 @@ export function ProjectsSection() {
                           dispatchEnquiryServiceSelect(cat.categoryKey)
                         )
                       }
-                      className="inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+                      className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
                     >
                       <span>Enquire About {cat.title}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -616,7 +616,7 @@ export function ProjectsSection() {
                     dispatchEnquiryServiceSelect(activeCategoryMeta.categoryKey)
                   )
                 }
-                className="inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+                className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
               >
                 <span>Enquire About {activeCategoryMeta.title}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
