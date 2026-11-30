@@ -21,6 +21,7 @@ import type {
  *   (`steel-lorry-NNN-plate-redacted.webp`) are public; originals are in
  *   `asset-sources/steel-lorry-bodies/private/plate-originals/`. Keep them off the homepage.
  * - Array order = public display order (strongest completed bodies first).
+ * - 002, 014 and 043 were deleted as duplicate frames of 001, 013 and 039 (numbers not reused).
  */
 
 const PHOTO_DIR = "/images/projects/steel-lorry-bodies";
@@ -75,7 +76,6 @@ export const steelLorryPhotoManifest: readonly SteelLorryPhotoEntry[] = [
   completed(35, "P", "Red Body with Headboard Rack — Three-Quarter View"),
   completed(29, "P", "White Body — Tailgate & Hinge Detail"),
   completed(11, "L", "Red Cargo Body on Pickup — Side Profile"),
-  completed(14, "L", "Red Cargo Body on Compact Truck — Alternate View"),
 
   // ── Workshop & fabrication process ──────────────────────────────────────────
   fabrication(36, "L", "Primed Body Floors Laid Out for Fabrication"),
@@ -103,7 +103,6 @@ export const steelLorryPhotoManifest: readonly SteelLorryPhotoEntry[] = [
   fabrication(8, "P", "Body Tub in the Workshop Aisle"),
   fabrication(57, "L", "Enclosed-Body Side Panel with Window Opening"),
   fabrication(59, "P", "Enclosed-Body Panel Frame"),
-  fabrication(43, "L", "Primed Underframe — Alternate View"),
   fabrication(60, "P", "Enclosed-Body Wall Assembly"),
   fabrication(21, "P", "Enclosed-Body Panel with Opening"),
   fabrication(7, "L", "Enclosed-Body Panels Staged"),
@@ -112,7 +111,6 @@ export const steelLorryPhotoManifest: readonly SteelLorryPhotoEntry[] = [
   fabrication(55, "L", "Enclosed-Body Sections in the Workshop"),
   fabrication(19, "P", "Corrugated Panel & Base Detail"),
   fabrication(20, "P", "Corrugated Wall — Corner Detail"),
-  fabrication(2, "L", "Primed Body Floor Assembly — Alternate View"),
   fabrication(22, "P", "Enclosed-Body Wall Opening Detail"),
   fabrication(18, "P", "Corrugated Panel Rivet Detail"),
   fabrication(4, "L", "Primed Floor Frames Stacked"),

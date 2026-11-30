@@ -16,8 +16,9 @@
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
     "optimized_size_bytes": 192518,
-    "status": "published",
-    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-002.webp"
+    "status": "deleted-duplicate",
+    "public_file": null,
+    "duplicate_of": "steel-lorry-001.webp"
   },
   {
     "id": 3,
@@ -137,8 +138,9 @@
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
     "optimized_size_bytes": 103558,
-    "status": "published",
-    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-014.webp"
+    "status": "deleted-duplicate",
+    "public_file": null,
+    "duplicate_of": "steel-lorry-013.webp"
   },
   {
     "id": 15,
@@ -433,8 +435,9 @@
     "original_dimensions": "1600x1200",
     "optimized_dimensions": "1600x1200",
     "optimized_size_bytes": 215632,
-    "status": "published",
-    "public_file": "public/images/projects/steel-lorry-bodies/steel-lorry-043.webp"
+    "status": "deleted-duplicate",
+    "public_file": null,
+    "duplicate_of": "steel-lorry-039.webp"
   },
   {
     "id": 44,
