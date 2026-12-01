@@ -35,7 +35,7 @@ export function Footer() {
   } = siteConfig.contact;
 
   return (
-    <footer className="relative border-t border-white/10 bg-carbon-950 text-steel-300">
+    <footer className="relative border-t border-white/10 bg-carbon-950 pb-20 text-steel-300 sm:pb-16">
       {/* Precision industrial accent hairline */}
       <div aria-hidden="true" className="flex h-[2px] w-full bg-white/[0.06]">
         <div className="h-full w-32 sm:w-56 bg-forge-500" />

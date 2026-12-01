@@ -405,11 +405,13 @@ export function ServicesSection({
                       </ul>
 
                       {/* Service Navigation Actions */}
-                      <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                      {/* Mobile: stacked, centred, equal width (~88%, max 24rem). sm+: original inline row. */}
+                      <div className="mt-8 mb-2 flex flex-col items-center gap-3 sm:mb-0 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                         <Button
                           href="/#contact"
                           variant="primary"
                           size="md"
+                          className="w-[88%] max-w-sm text-center sm:w-auto sm:max-w-none"
                           onClick={() =>
                             dispatchEnquiryServiceSelect(service.categoryKey)
                           }
@@ -422,6 +424,7 @@ export function ServicesSection({
                           href="/#projects"
                           variant="metallic"
                           size="md"
+                          className="w-[88%] max-w-sm text-center sm:w-auto sm:max-w-none"
                           onClick={() =>
                             dispatchProjectCategorySelect(service.categoryKey)
                           }
@@ -430,11 +433,17 @@ export function ServicesSection({
                             className="h-3.5 w-3.5 text-steel-300"
                             aria-hidden="true"
                           />
-                          <span>
-                            {hasConfirmedRealImage
-                              ? `View ${service.title} Portfolio`
-                              : "View in Gallery"}
-                          </span>
+                          {hasConfirmedRealImage ? (
+                            <>
+                              {/* Short label on phones keeps both buttons one line tall */}
+                              <span className="sm:hidden">View Portfolio</span>
+                              <span className="hidden sm:inline">
+                                {`View ${service.title} Portfolio`}
+                              </span>
+                            </>
+                          ) : (
+                            <span>View in Gallery</span>
+                          )}
                         </Button>
                       </div>
                     </div>

@@ -62,7 +62,7 @@ export function FloatingQuickContact() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-sm border border-white/15 bg-carbon-950/92 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-6 sm:right-6"
+          className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-sm border border-white/15 bg-carbon-950/92 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-20 sm:right-6"
         >
           <a
             href={telephoneHref}
