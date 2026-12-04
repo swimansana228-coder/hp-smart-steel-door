@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Expand } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { officialCategories } from "@/config/categories";
 import { projectCategories, projectGallerySlots } from "@/config/projects";
 import type {
@@ -16,7 +15,6 @@ import type {
   ServiceShowcase,
 } from "@/types";
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { SteelLorryGallery } from "@/components/sections/SteelLorryGallery";
@@ -36,11 +34,9 @@ type ConfirmedGallerySlot = ProjectGallerySlot & {
 };
 
 /**
- * Dynamically driven category portfolio & lightbox:
- * - Displays all official categories ("Steel Lorry Bodies", "Aluminium Lorry Bodies", "Bathroom Doors")
- * - Renders confirmed real photographs in portrait studio grids or native-proportion masonry
- * - Renders clean architectural technical-elevation placeholders for categories awaiting confirmed photography
- * - Zero JSX changes required when future categories or confirmed photos are added
+ * Editorial category portfolio and photo viewer driven directly by Supabase CMS
+ * slots across the three official categories (Steel Lorry Bodies, Aluminium
+ * Lorry Bodies, Bathroom Doors).
  */
 export function ProjectsSection({
   slots,
@@ -58,7 +54,6 @@ export function ProjectsSection({
     index: number;
     enquiryService?: ServiceCategoryKey;
   } | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleCategorySelect = (event: Event) => {
@@ -81,9 +76,9 @@ export function ProjectsSection({
   }, []);
 
   const toLightboxItems = (
-    slots: readonly ConfirmedGallerySlot[]
+    groupSlots: readonly ConfirmedGallerySlot[]
   ): LightboxImageItem[] =>
-    slots
+    groupSlots
       .filter(
         (s): s is ConfirmedGallerySlot & { imageSrc: string } =>
           Boolean(s.imageSrc) && !s.isPlaceholder && !failedImages[s.id]
@@ -111,9 +106,11 @@ export function ProjectsSection({
     }
   };
 
-  const renderSteelLorryGallery = (slots: readonly ConfirmedGallerySlot[]) => (
+  const renderSteelLorryGallery = (
+    groupSlots: readonly ConfirmedGallerySlot[]
+  ) => (
     <SteelLorryGallery
-      slots={slots}
+      slots={groupSlots}
       onOpen={(items, index) =>
         setLightboxState({ items, index, enquiryService: STEEL_LORRY_KEY })
       }
@@ -121,72 +118,45 @@ export function ProjectsSection({
   );
 
   /**
-   * Portrait Studio Grid (used for vertical door photography such as Bathroom Doors)
+   * Portrait Studio Grid (Bathroom Doors — uncropped 3:4 aspect display)
    */
   const renderPortraitStudioGrid = (
-    slots: readonly ConfirmedGallerySlot[],
+    groupSlots: readonly ConfirmedGallerySlot[],
     categoryKey: OfficialCategoryKey
   ) => (
-    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-      {slots.map((slot, idx) => {
+    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      {groupSlots.map((slot) => {
         const hasValidPhoto =
           Boolean(slot.imageSrc) && !slot.isPlaceholder && !failedImages[slot.id];
 
         return (
-          <motion.article
+          <article
             key={slot.id}
-            initial={
-              prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.35,
-              delay: prefersReducedMotion ? 0 : idx * 0.04,
-              ease: "easeOut",
-            }}
-            className="group flex flex-col overflow-hidden rounded-md border border-carbon-950/15 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-carbon-950/35 hover:shadow-md"
+            className="flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
                 type="button"
-                onClick={() => openSlotInLightbox(slots, slot.id, categoryKey)}
+                onClick={() => openSlotInLightbox(groupSlots, slot.id, categoryKey)}
                 aria-label={`View larger photograph: ${slot.title}`}
-                className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[4px] bg-carbon-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-forge-500"
+                className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg bg-charcoal-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-architectural-grid-dark opacity-50"
-                />
-
                 <Image
                   src={slot.imageSrc}
                   alt={slot.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw"
                   onError={() =>
                     setFailedImages((prev) => ({
                       ...prev,
                       [slot.id]: true,
                     }))
                   }
-                  className="object-contain p-1.5 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-contain p-1.5"
                 />
-
-                <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-sm border border-white/15 bg-carbon-950/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-steel-200 backdrop-blur-sm">
-                  {slot.slotCode}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-sm border border-white/20 bg-carbon-950/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-steel-100 backdrop-blur-sm transition-colors group-hover:border-forge-500 group-hover:text-white"
-                >
-                  <Expand className="h-3 w-3 text-forge-400" />
-                  <span>Inspect</span>
-                </span>
               </button>
             ) : (
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[4px] bg-carbon-950">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg">
                 <ProjectPlaceholderVisual
                   schematicType={slot.schematicType}
                   slotCode={slot.slotCode}
@@ -195,22 +165,22 @@ export function ProjectsSection({
               </div>
             )}
 
-            <div className="px-1.5 pb-2 pt-3 sm:px-3 sm:pb-3 sm:pt-3.5">
-              <h4 className="font-display text-sm font-bold leading-snug tracking-tight text-carbon-950 sm:text-base">
+            <div className="px-2 pt-3 pb-2">
+              <h4 className="font-display text-sm font-medium leading-snug text-ink-primary sm:text-base">
                 {slot.title}
               </h4>
-              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-steel-600">
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                 {slot.summary}
               </p>
             </div>
-          </motion.article>
+          </article>
         );
       })}
     </div>
   );
 
   /**
-   * Native-Proportion Masonry Grid (used for confirmed Steel / Aluminium Lorry Body photos)
+   * Native-Proportion Masonry Grid (used if Aluminium Lorry Bodies receives photos)
    */
   const renderMasonryGrid = (
     visibleSlots: readonly ConfirmedGallerySlot[],
@@ -223,18 +193,9 @@ export function ProjectsSection({
           Boolean(slot.imageSrc) && !slot.isPlaceholder && !failedImages[slot.id];
 
         return (
-          <motion.article
+          <article
             key={slot.id}
-            initial={
-              prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.32,
-              ease: "easeOut",
-            }}
-            className="group mb-5 break-inside-avoid overflow-hidden rounded-md border border-carbon-950/15 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-carbon-950/35 hover:shadow-md"
+            className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
@@ -243,7 +204,7 @@ export function ProjectsSection({
                   openSlotInLightbox(fullGroupSlots, slot.id, categoryKey)
                 }
                 aria-label={`View larger photograph: ${slot.title}`}
-                className="relative block w-full overflow-hidden rounded-[4px] bg-carbon-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-forge-500"
+                className="relative block w-full overflow-hidden rounded-lg bg-charcoal-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
               >
                 <Image
                   src={slot.imageSrc}
@@ -257,29 +218,11 @@ export function ProjectsSection({
                       [slot.id]: true,
                     }))
                   }
-                  className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="block h-auto w-full object-contain"
                 />
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-950/60 via-transparent to-transparent opacity-75 transition-opacity group-hover:opacity-95"
-                />
-
-                <span className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-carbon-950/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-steel-100 backdrop-blur-sm">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 bg-forge-500" />
-                  {slot.slotCode}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-sm border border-white/20 bg-carbon-950/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-steel-100 backdrop-blur-sm transition-colors group-hover:border-forge-500 group-hover:text-white"
-                >
-                  <Expand className="h-3 w-3 text-forge-400" />
-                  <span>Enlarge</span>
-                </span>
               </button>
             ) : (
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-carbon-950">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
                 <ProjectPlaceholderVisual
                   schematicType={slot.schematicType}
                   slotCode={slot.slotCode}
@@ -288,22 +231,22 @@ export function ProjectsSection({
               </div>
             )}
 
-            <div className="px-3 pb-3 pt-3.5">
-              <h4 className="font-display text-base font-bold leading-snug tracking-tight text-carbon-950 sm:text-lg">
+            <div className="px-2 pt-3 pb-2">
+              <h4 className="font-display text-base font-medium leading-snug text-ink-primary">
                 {slot.title}
               </h4>
-              <p className="mt-1 text-xs leading-relaxed text-steel-600 sm:text-sm">
+              <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                 {slot.summary}
               </p>
             </div>
-          </motion.article>
+          </article>
         );
       })}
     </div>
   );
 
   /**
-   * Clean Architectural Card for official categories currently awaiting confirmed photography
+   * Honest Architectural Card for categories not yet holding published photos
    */
   const renderPlaceholderCard = (
     slot: ConfirmedGallerySlot,
@@ -311,9 +254,9 @@ export function ProjectsSection({
   ) => (
     <article
       key={slot.id}
-      className="group flex flex-col overflow-hidden rounded-md border border-carbon-950/15 bg-white p-2 shadow-sm transition-all duration-300 hover:border-carbon-950/35 hover:shadow-md"
+      className="flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-carbon-950">
+      <div className="min-h-[220px] w-full overflow-hidden rounded-lg sm:aspect-[16/9]">
         <ProjectPlaceholderVisual
           schematicType={slot.schematicType ?? categoryMeta.schematicType}
           slotCode={slot.slotCode}
@@ -321,20 +264,17 @@ export function ProjectsSection({
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between px-4 pb-4 pt-4">
+      <div className="flex flex-1 flex-col justify-between px-3 pt-4 pb-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-industrial text-forge-600">
-            Category {categoryMeta.index} • {categoryMeta.title}
-          </p>
-          <h4 className="mt-1 font-display text-lg font-bold tracking-tight text-carbon-950">
-            {slot.title}
+          <h4 className="font-display text-lg font-medium text-ink-primary">
+            {categoryMeta.title}
           </h4>
-          <p className="mt-1.5 text-xs leading-relaxed text-steel-600 sm:text-sm">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
             {slot.summary}
           </p>
         </div>
 
-        <div className="mt-4 border-t border-carbon-950/10 pt-3.5">
+        <div className="mt-4 border-t border-workshop-rule pt-3">
           <Link
             href="/#contact"
             onClick={(e) =>
@@ -342,10 +282,10 @@ export function ProjectsSection({
                 dispatchEnquiryServiceSelect(categoryMeta.categoryKey)
               )
             }
-            className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
           >
-            <span>Enquire About {categoryMeta.title}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <span>Enquire about {categoryMeta.title}</span>
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -399,86 +339,70 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative border-b border-carbon-950/10 bg-steel-50 bg-architectural-grid-light py-20 text-carbon-950 sm:py-28 lg:py-32"
+      className="border-b border-workshop-rule bg-workshop-white py-20 text-ink-primary sm:py-24 lg:py-28"
     >
       <Container>
-        <Reveal>
-          <SectionHeader
-            index="03"
-            eyebrow="Our Projects & Portfolio"
-            title="Official Category Portfolio."
-            description="Browse real H.P. Smart Steel Door work: completed steel lorry bodies, our workshop fabrication process, and our Bathroom Doors portfolio, alongside our Aluminium Lorry Bodies category. Tap any photograph to inspect it full screen."
-            theme="light"
-            align="split"
-          />
-        </Reveal>
+        <SectionHeader
+          eyebrow="Projects & portfolio"
+          title="Completed work and workshop builds"
+          description="Browse real steel lorry bodies, fabrication work inside our workshop, and framed bathroom doors. Select any photograph to inspect it full screen."
+          theme="light"
+          align="split"
+        />
 
-        {/* Official Category Filter Bar */}
-        <Reveal delay={0.06}>
-          <div
-            role="group"
-            aria-label="Filter gallery by official category"
-            className="no-scrollbar -mx-4 mt-10 flex items-center gap-2 overflow-x-auto border-y border-carbon-950/10 px-4 py-3.5 sm:mx-0 sm:flex-wrap sm:px-0"
-          >
-            {projectCategories.map((category) => {
-              const isActive = activeCategory === category.key;
-              const confirmedCount =
-                category.key === "all"
-                  ? gallerySlots.filter(
-                      (s) => Boolean(s.imageSrc) && !s.isPlaceholder
-                    ).length
-                  : gallerySlots.filter(
-                      (s) =>
-                        s.category === category.key &&
-                        Boolean(s.imageSrc) &&
-                        !s.isPlaceholder
-                    ).length;
+        {/* Hairline Category Filter Tabs */}
+        <div
+          role="group"
+          aria-label="Filter gallery by category"
+          className="no-scrollbar -mx-4 mt-10 flex items-center gap-1 overflow-x-auto border-y border-workshop-rule px-4 sm:mx-0 sm:flex-wrap sm:px-0"
+        >
+          {projectCategories.map((category) => {
+            const isActive = activeCategory === category.key;
+            const confirmedCount =
+              category.key === "all"
+                ? gallerySlots.filter(
+                    (s) => Boolean(s.imageSrc) && !s.isPlaceholder
+                  ).length
+                : gallerySlots.filter(
+                    (s) =>
+                      s.category === category.key &&
+                      Boolean(s.imageSrc) &&
+                      !s.isPlaceholder
+                  ).length;
 
-              return (
-                <button
-                  key={category.key}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveCategory(category.key)}
-                  className={cn(
-                    "relative inline-flex min-h-10 shrink-0 items-center gap-2 rounded-sm px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider transition-colors",
-                    isActive
-                      ? "text-white"
-                      : "text-steel-600 hover:bg-carbon-950/[0.06] hover:text-carbon-950"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeProjectFilterPill"
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : 0.25,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="absolute inset-0 rounded-sm bg-carbon-950"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{category.label}</span>
-                  {confirmedCount > 0 && (
-                    <span
-                      className={cn(
-                        "relative z-10 font-mono text-[10px]",
-                        isActive ? "text-forge-400" : "text-steel-500"
-                      )}
-                    >
-                      {String(confirmedCount).padStart(2, "0")}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
+            return (
+              <button
+                key={category.key}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category.key)}
+                className={cn(
+                  "relative inline-flex min-h-12 shrink-0 items-center gap-2 px-4 py-3 text-sm font-medium transition-colors duration-150",
+                  isActive
+                    ? "text-ink-primary"
+                    : "text-ink-secondary hover:text-ink-primary"
+                )}
+              >
+                <span>{category.label}</span>
+                {confirmedCount > 0 && (
+                  <span className="font-mono text-xs tabular-nums text-ink-muted">
+                    {confirmedCount}
+                  </span>
+                )}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0 h-[2px] bg-forge-500"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Gallery Views */}
         {activeCategory === "all" ? (
           <div className="mt-12 space-y-16 sm:space-y-20">
-            {/* Official Categories with Confirmed Real Photographs */}
             {categoriesWithConfirmedPhotos.map((cat, groupIdx) => {
               const groupSlots = gallerySlots.filter(
                 (s) => s.category === cat.categoryKey
@@ -493,18 +417,17 @@ export function ProjectsSection({
                   key={cat.id}
                   id={`${cat.id}-portfolio`}
                   className={cn(
-                    groupIdx > 0 &&
-                      "border-t border-carbon-950/12 pt-14 sm:pt-16"
+                    groupIdx > 0 && "border-t border-workshop-rule pt-14 sm:pt-16"
                   )}
                 >
-                  <div className="mb-7 flex flex-col gap-3 border-l-2 border-forge-500 pl-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-industrial text-forge-600">
-                        Category {cat.index} • Verified Company Work
-                      </p>
-                      <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-carbon-950">
+                      <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
                         {cat.title}
                       </h3>
+                      <p className="mt-1 text-sm text-ink-secondary">
+                        {cat.shortDescription}
+                      </p>
                     </div>
                     <Link
                       href="/#contact"
@@ -513,22 +436,22 @@ export function ProjectsSection({
                           dispatchEnquiryServiceSelect(cat.categoryKey)
                         )
                       }
-                      className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
                     >
-                      <span>Enquire About {cat.title}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span>Enquire about {cat.title}</span>
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                     </Link>
                   </div>
 
                   {cat.categoryKey === STEEL_LORRY_KEY
                     ? renderSteelLorryGallery(groupSlots)
                     : cat.galleryLayout === "portrait-grid"
-                    ? renderPortraitStudioGrid(groupSlots, cat.categoryKey)
-                    : renderMasonryGrid(
-                        visibleMasonrySlots,
-                        groupSlots,
-                        cat.categoryKey
-                      )}
+                      ? renderPortraitStudioGrid(groupSlots, cat.categoryKey)
+                      : renderMasonryGrid(
+                          visibleMasonrySlots,
+                          groupSlots,
+                          cat.categoryKey
+                        )}
 
                   {cat.galleryLayout !== "portrait-grid" &&
                     cat.categoryKey !== STEEL_LORRY_KEY &&
@@ -542,21 +465,19 @@ export function ProjectsSection({
                               [cat.categoryKey]: !prev[cat.categoryKey],
                             }))
                           }
-                          className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-carbon-950/20 bg-white px-6 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-carbon-950 shadow-sm transition-colors hover:border-carbon-950 hover:bg-carbon-950 hover:text-white"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-charcoal-950 hover:bg-workshop-concrete"
                         >
                           <span>
                             {isExpanded
-                              ? "Show Curated Selection"
-                              : `View All ${groupSlots.length} ${cat.title} Photos (+${
-                                  groupSlots.length -
-                                  INITIAL_MASONRY_PREVIEW_COUNT
-                                })`}
+                              ? "Show fewer photographs"
+                              : `View all ${groupSlots.length} ${cat.title} photos`}
                           </span>
                           <ChevronDown
                             className={cn(
-                              "h-4 w-4 transition-transform",
+                              "h-4 w-4 text-ink-muted transition-transform duration-150",
                               isExpanded && "rotate-180"
                             )}
+                            strokeWidth={1.5}
                             aria-hidden="true"
                           />
                         </button>
@@ -566,23 +487,23 @@ export function ProjectsSection({
               );
             })}
 
-            {/* Official Categories Awaiting Confirmed Photo Assignment */}
+            {/* Categories currently awaiting published photography */}
             {categoriesAwaitingConfirmation.length > 0 && (
               <div
                 className={cn(
                   categoriesWithConfirmedPhotos.length > 0 &&
-                    "border-t border-carbon-950/12 pt-14 sm:pt-16"
+                    "border-t border-workshop-rule pt-14 sm:pt-16"
                 )}
               >
-                <div className="mb-7 border-l-2 border-carbon-950/35 pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-industrial text-steel-600">
-                    Category Showcases • Awaiting Confirmed Photography
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-carbon-950">
+                <div className="mb-6">
+                  <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
                     {categoriesAwaitingConfirmation
                       .map((c) => c.title)
-                      .join(" • ")}
+                      .join(" & ")}
                   </h3>
+                  <p className="mt-1 text-sm text-ink-secondary">
+                    Additional workshop builds manufactured to order
+                  </p>
                 </div>
 
                 <div
@@ -603,16 +524,16 @@ export function ProjectsSection({
             )}
           </div>
         ) : activeCategoryMeta ? (
-          /* Single Official Category Filtered View */
+          /* Single Category Filtered View */
           <div className="mt-12">
-            <div className="mb-7 flex flex-col gap-3 border-l-2 border-forge-500 pl-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-industrial text-forge-600">
-                  Category {activeCategoryMeta.index}
-                </p>
-                <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-carbon-950">
+                <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
                   {activeCategoryMeta.title}
                 </h3>
+                <p className="mt-1 text-sm text-ink-secondary">
+                  {activeCategoryMeta.shortDescription}
+                </p>
               </div>
               <Link
                 href="/#contact"
@@ -621,10 +542,10 @@ export function ProjectsSection({
                     dispatchEnquiryServiceSelect(activeCategoryMeta.categoryKey)
                   )
                 }
-                className="inline-flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-forge-600 transition-colors hover:text-carbon-950"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
               >
-                <span>Enquire About {activeCategoryMeta.title}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span>Enquire about {activeCategoryMeta.title}</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
 

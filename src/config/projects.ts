@@ -41,13 +41,13 @@ const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
   // ============================================================================
   {
     id: "placeholder-steel-lorry-01",
-    slotCode: "SLB • 01",
+    slotCode: "SLB-01",
     category: "steel-lorry-bodies",
     categoryLabel: "Steel Lorry Bodies",
     schematicType: "steel-lorry",
-    title: "Steel Lorry Bodies Portfolio",
+    title: "Steel Lorry Bodies",
     summary:
-      "Prepared for confirmed H.P. Smart Steel Door steel lorry-body photographs once material classification is verified.",
+      "Custom steel cargo bodies fabricated in-house. Contact our workshop directly for recent build examples.",
     imageSrc: null,
     imageAlt: "Steel lorry bodies manufactured by H.P. Smart Steel Door",
     isPlaceholder: true,
@@ -58,13 +58,13 @@ const categoryGalleryCatalog: readonly ProjectGallerySlot[] = [
   // ============================================================================
   {
     id: "placeholder-aluminium-lorry-01",
-    slotCode: "ALB • 01",
+    slotCode: "ALB-01",
     category: "aluminium-lorry-bodies",
     categoryLabel: "Aluminium Lorry Bodies",
     schematicType: "aluminium-lorry",
-    title: "Aluminium Lorry Bodies Portfolio",
+    title: "Aluminium Lorry Bodies",
     summary:
-      "Prepared for confirmed H.P. Smart Steel Door aluminium lorry-body photographs once material classification is verified.",
+      "Custom enclosed and commercial aluminium lorry bodies built to your vehicle chassis. Project photographs are being added — contact our workshop for current build details.",
     imageSrc: null,
     imageAlt: "Aluminium lorry bodies manufactured by H.P. Smart Steel Door",
     isPlaceholder: true,

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  readonly index: string;
+  readonly index?: string;
   readonly eyebrow: string;
   readonly title: string;
   readonly description?: string;
@@ -11,15 +11,14 @@ interface SectionHeaderProps {
 }
 
 /**
- * Reusable editorial section header establishing architectural hierarchy
- * across dark charcoal and clean white sections.
+ * Editorial section header pairing a 2px industrial-orange hairline rule
+ * with calm sentence-case typography on light or matte charcoal surfaces.
  */
 export function SectionHeader({
-  index,
   eyebrow,
   title,
   description,
-  theme = "dark",
+  theme = "light",
   align = "left",
   className,
 }: SectionHeaderProps) {
@@ -27,24 +26,20 @@ export function SectionHeader({
     <div
       className={cn(
         align === "split"
-          ? "grid gap-6 lg:grid-cols-12 lg:items-end"
+          ? "grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10"
           : "max-w-3xl",
         className
       )}
     >
       <div className={cn(align === "split" && "lg:col-span-7")}>
-        <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-industrial">
-          <span className="text-forge-500">{index}</span>
+        <div className="inline-flex items-center gap-3 text-sm font-medium">
           <span
             aria-hidden="true"
-            className={cn(
-              "h-px w-6",
-              theme === "dark" ? "bg-white/20" : "bg-carbon-950/20"
-            )}
+            className="h-[2px] w-6 shrink-0 bg-forge-500"
           />
           <span
             className={
-              theme === "dark" ? "text-steel-300" : "text-steel-600"
+              theme === "dark" ? "text-ink-dark-secondary" : "text-ink-secondary"
             }
           >
             {eyebrow}
@@ -53,8 +48,8 @@ export function SectionHeader({
 
         <h2
           className={cn(
-            "mt-3 font-display text-3xl font-bold tracking-editorial sm:text-4xl lg:text-5xl",
-            theme === "dark" ? "text-white" : "text-carbon-950"
+            "mt-3 font-display text-3xl font-medium leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.625rem]",
+            theme === "dark" ? "text-ink-dark-primary" : "text-ink-primary"
           )}
         >
           {title}
@@ -66,7 +61,7 @@ export function SectionHeader({
           className={cn(
             "text-base leading-relaxed",
             align === "split" ? "lg:col-span-5" : "mt-4",
-            theme === "dark" ? "text-steel-400" : "text-steel-500"
+            theme === "dark" ? "text-ink-dark-secondary" : "text-ink-secondary"
           )}
         >
           {description}

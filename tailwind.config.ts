@@ -26,6 +26,28 @@ const config: Config = {
           800: "#1F232B",
           700: "#2C323D",
         },
+        charcoal: {
+          950: "#141619",
+          900: "#1B1E23",
+          850: "#23272E",
+          800: "#2D323B",
+        },
+        workshop: {
+          white: "#FFFFFF",
+          concrete: "#F4F5F6",
+          plate: "#EBEEF1",
+          rule: "#DDE1E6",
+          "rule-subtle": "#E8EBEF",
+          "rule-strong": "#B8C0CC",
+        },
+        ink: {
+          primary: "#141619",
+          secondary: "#4A525D",
+          muted: "#66707D",
+          "dark-primary": "#F4F5F6",
+          "dark-secondary": "#B8C0CA",
+          "dark-muted": "#8B94A2",
+        },
         steel: {
           50: "#F8F9FB",
           100: "#EFF1F5",

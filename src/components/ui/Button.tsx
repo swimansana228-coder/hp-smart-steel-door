@@ -1,12 +1,17 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "metallic" | "outlineLight" | "ghost";
+type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "charcoal"
+  | "metallic"
+  | "outlineLight"
+  | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface BaseProps {
@@ -30,19 +35,23 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-forge-500 text-white border border-forge-400/50 hover:bg-forge-400 shadow-forge-accent",
+    "bg-forge-600 text-white border border-forge-600 hover:bg-forge-700 hover:border-forge-700",
+  secondary:
+    "bg-workshop-white text-ink-primary border border-workshop-rule-strong hover:bg-workshop-concrete hover:border-charcoal-950",
+  charcoal:
+    "bg-charcoal-950 text-white border border-charcoal-950 hover:bg-charcoal-850 hover:border-charcoal-850",
   metallic:
-    "bg-carbon-850 text-steel-50 border border-white/15 hover:border-steel-300/40 hover:bg-carbon-800",
+    "bg-charcoal-850 text-ink-dark-primary border border-white/15 hover:bg-charcoal-800 hover:border-white/30",
   outlineLight:
-    "bg-transparent text-carbon-950 border border-carbon-950/20 hover:bg-carbon-950 hover:text-white hover:border-carbon-950",
+    "bg-transparent text-ink-primary border border-workshop-rule-strong hover:bg-workshop-concrete hover:border-charcoal-950",
   ghost:
-    "bg-transparent text-steel-300 hover:text-white hover:bg-white/[0.05] border border-transparent",
+    "bg-transparent text-ink-secondary border border-transparent hover:bg-workshop-concrete hover:text-ink-primary",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-4 py-2 text-xs tracking-wider uppercase",
-  md: "min-h-11 px-5 py-2.5 text-xs tracking-wider uppercase",
-  lg: "min-h-12 px-6 sm:px-7 py-3.5 text-xs sm:text-sm tracking-wider uppercase",
+  sm: "min-h-10 px-4 py-2 text-sm",
+  md: "min-h-11 px-5 py-2.5 text-sm",
+  lg: "min-h-12 px-6 py-3 text-sm sm:text-[15px]",
 };
 
 export function Button(props: ButtonProps) {
@@ -54,7 +63,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-sm font-display font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 disabled:pointer-events-none disabled:opacity-50",
     variantStyles[variant],
     sizeStyles[size],
     className

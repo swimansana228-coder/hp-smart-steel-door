@@ -20,7 +20,7 @@ interface ImageLightboxProps {
 }
 
 /**
- * Accessible, touch-swipe & keyboard-navigable modal lightbox displaying
+ * Accessible, keyboard- and touch-navigable photo viewer displaying
  * photographs at true native proportions with direct contextual enquiry action.
  */
 export function ImageLightbox({
@@ -77,7 +77,7 @@ export function ImageLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
           onClick={onClose}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -93,19 +93,19 @@ export function ImageLightbox({
               else goNext();
             }
           }}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-black/94 p-3 sm:p-6 lg:p-8 backdrop-blur-md"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-charcoal-950/95 p-4 sm:p-6 lg:p-8"
         >
-          {/* Top Bar: Image Counter, Category Badge & Close Button */}
+          {/* Top Bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 border-b border-white/12 pb-3"
+            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 border-b border-white/10 pb-3"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="shrink-0 rounded-sm border border-forge-500/40 bg-forge-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-forge-400">
-                {String(currentIndex + 1).padStart(2, "0")} /{" "}
-                {String(items.length).padStart(2, "0")}
+              <span className="shrink-0 font-mono text-xs tabular-nums text-ink-dark-muted">
+                {currentIndex + 1} / {items.length}
               </span>
-              <span className="truncate font-mono text-[11px] uppercase tracking-industrial text-steel-200">
+              <span aria-hidden="true" className="h-3.5 w-px bg-white/15" />
+              <span className="truncate text-sm text-ink-dark-secondary">
                 {currentItem.categoryLabel}
               </span>
             </div>
@@ -114,14 +114,14 @@ export function ImageLightbox({
               type="button"
               onClick={onClose}
               aria-label="Close enlarged photograph"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-carbon-900 text-steel-100 transition-colors hover:border-forge-500 hover:text-white"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-charcoal-900 text-ink-dark-primary transition-colors duration-150 hover:border-white/30 hover:bg-charcoal-850"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Center Viewport: True Native Proportions (Zero Distortion) + Prev/Next Controls */}
-          <div className="relative my-auto flex min-h-0 flex-1 items-center justify-center py-3 sm:py-4">
+          {/* Center Viewport: True Native Proportions */}
+          <div className="relative my-auto flex min-h-0 flex-1 items-center justify-center py-4">
             {items.length > 1 && (
               <button
                 type="button"
@@ -130,22 +130,18 @@ export function ImageLightbox({
                   goPrevious();
                 }}
                 aria-label="Previous photograph"
-                className="absolute bottom-1 left-0 z-20 inline-flex sm:bottom-auto sm:left-2 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
+                className="absolute bottom-1 left-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-charcoal-900 text-ink-dark-primary transition-colors duration-150 hover:border-white/30 hover:bg-charcoal-850 sm:bottom-auto sm:left-2"
               >
-                <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
               </button>
             )}
 
             <motion.div
               key={currentItem.id}
               onClick={(e) => e.stopPropagation()}
-              initial={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, scale: 0.97 }
-              }
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
               className={cn(
                 "relative flex max-h-full max-w-full items-center justify-center sm:px-16",
                 items.length > 1 && "mb-14 sm:mb-0"
@@ -157,7 +153,7 @@ export function ImageLightbox({
                 width={currentItem.width}
                 height={currentItem.height}
                 sizes="(max-width: 640px) 100vw, 92vw"
-                className="max-h-[56dvh] sm:max-h-[72dvh] w-auto max-w-full rounded-sm border border-white/15 bg-carbon-950 object-contain shadow-[0_25px_70px_rgba(0,0,0,0.85)]"
+                className="max-h-[56dvh] w-auto max-w-full rounded-xl border border-white/10 bg-charcoal-900 object-contain sm:max-h-[72dvh]"
               />
             </motion.div>
 
@@ -169,9 +165,9 @@ export function ImageLightbox({
                   goNext();
                 }}
                 aria-label="Next photograph"
-                className="absolute bottom-1 right-0 z-20 inline-flex sm:bottom-auto sm:right-2 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-sm border border-white/15 bg-carbon-950/85 text-steel-100 shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:text-white"
+                className="absolute bottom-1 right-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-charcoal-900 text-ink-dark-primary transition-colors duration-150 hover:border-white/30 hover:bg-charcoal-850 sm:bottom-auto sm:right-2"
               >
-                <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -179,14 +175,14 @@ export function ImageLightbox({
           {/* Bottom Caption & Contextual Enquiry Bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto flex w-full max-w-5xl flex-col gap-3 rounded-sm border border-white/12 bg-carbon-950/95 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4"
+            className="mx-auto flex w-full max-w-5xl flex-col gap-3 rounded-xl border border-white/10 bg-charcoal-900 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
           >
             <div className="min-w-0">
-              <h3 className="font-display text-base font-bold text-white sm:text-lg">
+              <h3 className="font-display text-base font-medium text-ink-dark-primary sm:text-lg">
                 {currentItem.title}
               </h3>
               {currentItem.summary && (
-                <p className="mt-0.5 text-xs leading-relaxed text-steel-300 sm:text-sm">
+                <p className="mt-1 text-sm leading-relaxed text-ink-dark-secondary">
                   {currentItem.summary}
                 </p>
               )}
@@ -202,10 +198,10 @@ export function ImageLightbox({
                   onClose();
                 })
               }
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-forge-500 px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-forge-400"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-forge-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
             >
-              <span>Enquire About This</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span>Enquire about this</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
         </motion.div>

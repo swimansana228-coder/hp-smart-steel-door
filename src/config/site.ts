@@ -30,31 +30,31 @@ export const siteConfig: SiteConfig = {
     alt: "H.P. Smart Steel Door (Pvt) Ltd. official emblem",
   },
   hero: {
-    eyebrow: "H.P. Smart Steel Door (Pvt) Ltd. • Sri Lanka",
-    headline: "Steel & Aluminium Solutions Built for Real-World Needs.",
+    eyebrow: "Kurundugahahetekma, Yakkatuwa · Sri Lanka",
+    headline: "Custom lorry bodies and bathroom doors built in our workshop",
     supportingText:
-      "Specializing in custom steel lorry bodies, aluminium lorry bodies and bathroom doors, H.P. Smart Steel Door delivers practical manufacturing solutions.",
+      "H.P. Smart Steel Door (Pvt) Ltd. fabricates custom steel lorry bodies, aluminium lorry bodies, and framed bathroom doors with in-house metal bending and assembly.",
     primaryCta: {
-      label: "Explore Our Services",
+      label: "Explore services",
       href: "/#services",
     },
     secondaryCta: {
-      label: "Contact Us",
+      label: "Contact us",
       href: "/#contact",
     },
     image: {
-      src: "/images/hero/hero-manufacturing.webp",
-      alt: "Precision industrial metal bending and fabrication machinery",
-      isTemporaryVisual: true,
+      src: "/images/workshop-interior.png",
+      alt: "Interior of the H.P. Smart Steel Door manufacturing workshop in Yakkatuwa showing forming machinery, metal profile racks, and technicians at work",
+      isTemporaryVisual: false,
     },
   },
   navigation: [
     { index: "01", label: "Home", href: "/#home" },
-    { index: "02", label: "About Us", href: "/#about" },
+    { index: "02", label: "About", href: "/#about" },
     { index: "03", label: "Services", href: "/#services" },
-    { index: "04", label: "Our Projects", href: "/#projects" },
-    { index: "05", label: "Why Choose Us", href: "/#why-choose-us" },
-    { index: "06", label: "Contact Us", href: "/#contact" },
+    { index: "04", label: "Projects", href: "/#projects" },
+    { index: "05", label: "How we build", href: "/#why-choose-us" },
+    { index: "06", label: "Contact", href: "/#contact" },
   ],
   divisions: officialCategories,
   contact: {

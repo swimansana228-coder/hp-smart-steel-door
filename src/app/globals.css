@@ -4,20 +4,20 @@
 
 @layer base {
   :root {
-    --surface-dark: #090a0c;
-    --surface-elevated: #111317;
-    --surface-light: #f8f9fb;
+    --surface-dark: #141619;
+    --surface-elevated: #1b1e23;
+    --surface-light: #f4f5f6;
     --surface-white: #ffffff;
-    --text-on-dark: #f8f9fb;
-    --text-muted-dark: #8e97a6;
-    --text-on-light: #090a0c;
-    --text-muted-light: #636c7b;
+    --text-on-dark: #f4f5f6;
+    --text-muted-dark: #8b94a2;
+    --text-on-light: #141619;
+    --text-muted-light: #66707d;
     --accent-forge: #ea580c;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

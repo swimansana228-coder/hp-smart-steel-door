@@ -16,7 +16,6 @@ import {
 import { siteConfig } from "@/config/site";
 import type { PlaceholderSchematicType } from "@/types";
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import {
@@ -27,32 +26,28 @@ import { cn } from "@/lib/utils";
 
 const coreStrengths = [
   {
-    index: "01",
     icon: Hammer,
-    title: "In-House Metal Forming",
+    title: "In-house metal forming",
     description:
       "Dedicated bending, cutting, and welding equipment in our Kurundugahahetekma workshop for lorry body channels, side panels, and door frames.",
   },
   {
-    index: "02",
     icon: Ruler,
-    title: "Built to Actual Fitment",
+    title: "Built to actual fitment",
     description:
-      "Fabricated around your commercial vehicle chassis or washroom doorway dimensions rather than rigid off-the-shelf sizes.",
+      "Fabricated around your commercial vehicle chassis or washroom doorway measurements rather than rigid off-the-shelf sizes.",
   },
   {
-    index: "03",
     icon: Layers,
-    title: "Transport & Building Fabrication",
+    title: "Transport and building work",
     description:
       "Custom steel and aluminium lorry bodies manufactured alongside framed bathroom doors under one roof.",
   },
   {
-    index: "04",
     icon: ShieldCheck,
-    title: "Practical Everyday Durability",
+    title: "Practical everyday durability",
     description:
-      "Straightforward workmanship focused on working cargo payloads, clean finishing, and dependable daily operation.",
+      "Straightforward workmanship focused on working cargo payloads, neat finishing, and dependable daily use.",
   },
 ] as const;
 
@@ -70,8 +65,8 @@ function getCategoryIcon(schematicType: PlaceholderSchematicType) {
 }
 
 /**
- * Combines distilled core workshop strengths with an interactive
- * "What Are You Planning?" customer guide driven dynamically by `siteConfig.divisions`.
+ * Matte charcoal contrast section combining core workshop strengths with a
+ * calm interactive category requirement guide driven by `siteConfig.divisions`.
  */
 export function WhyChooseUsSection() {
   const { divisions } = siteConfig;
@@ -86,208 +81,211 @@ export function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative border-b border-white/10 bg-carbon-950 bg-architectural-grid-dark py-20 text-steel-50 sm:py-28 lg:py-32"
+      className="border-b border-white/10 bg-charcoal-950 py-20 text-ink-dark-primary sm:py-24 lg:py-28"
     >
       <Container>
-        <Reveal>
-          <SectionHeader
-            index="04"
-            eyebrow="Why Choose Us"
-            title="Practical Engineering & Interactive Project Guide."
-            description="Straightforward Sri Lankan workmanship backed by dedicated metal-bending equipment—select a category below to see how our workshop approaches your requirement."
-            theme="dark"
-            align="split"
-          />
-        </Reveal>
+        <SectionHeader
+          eyebrow="How we build"
+          title="Straightforward fabrication built around your fitment"
+          description="Our Yakkatuwa workshop handles forming, cutting, and assembly in-house. Select a product line below to see how we approach each build."
+          theme="dark"
+          align="split"
+        />
 
-        {/* Top 4-Column Distilled Strengths Strip */}
-        <Reveal delay={0.06}>
-          <div className="mt-12 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {coreStrengths.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.index}
-                  className="group border-b border-r border-white/10 bg-carbon-900/45 p-6 transition-colors hover:bg-carbon-900/85"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-forge-400">
-                      {item.index}
-                    </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/12 bg-carbon-950 text-steel-200 transition-colors group-hover:border-forge-500/50 group-hover:text-forge-400">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-steel-300 sm:text-sm">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
+        {/* Core Workshop Strengths Grid */}
+        <div className="mt-12 grid grid-cols-1 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-charcoal-900 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+          {coreStrengths.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className={cn(
+                  "p-6",
+                  idx % 2 === 1 && "sm:border-l sm:border-white/10",
+                  idx >= 2 && "sm:border-t sm:border-white/10 lg:border-t-0",
+                  idx > 0 && "lg:border-l lg:border-white/10"
+                )}
+              >
+                <Icon
+                  className="h-[18px] w-[18px] text-ink-dark-muted"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <h3 className="mt-4 font-display text-base font-medium text-ink-dark-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-dark-secondary">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
 
-        {/* Interactive "What Are You Planning?" Customer Build Guide */}
+        {/* Interactive Build Approach Panel */}
         {currentDivision && (
-          <Reveal delay={0.1}>
-            <div className="mt-14 overflow-hidden rounded-md border border-white/12 bg-carbon-900/75 shadow-industrial-card lg:mt-16">
-              <div className="grid lg:grid-cols-12">
-                {/* Left Category Selector Tabs (auto-populated from officialCategories) */}
-                <div className="border-b border-white/10 bg-carbon-950/75 p-5 sm:p-7 lg:col-span-4 lg:border-b-0 lg:border-r">
-                  <p className="font-mono text-[11px] uppercase tracking-industrial text-forge-400">
-                    Interactive Build Guide
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-white">
-                    What Are You Planning?
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-steel-400">
-                    Select one of our official categories to view our workshop
-                    approach and helpful enquiry details.
-                  </p>
+          <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-charcoal-900">
+            <div className="grid lg:grid-cols-12">
+              {/* Left Category Selector Tabs */}
+              <div className="border-b border-white/10 bg-charcoal-950/60 p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
+                <p className="text-sm font-medium text-ink-dark-secondary">
+                  Plan your requirement
+                </p>
+                <h3 className="mt-2 font-display text-xl font-medium text-ink-dark-primary">
+                  What are you building?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted">
+                  Choose a category to view our workshop sequence and what
+                  details help us prepare a quotation.
+                </p>
 
-                  <div
-                    role="tablist"
-                    aria-label="Select your project category"
-                    className="mt-5 flex flex-col gap-2"
-                  >
-                    {divisions.map((division) => {
-                      const Icon = getCategoryIcon(division.schematicType);
-                      const isSelected = division.id === currentDivision.id;
-                      return (
-                        <button
-                          key={division.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isSelected}
-                          onClick={() => setSelectedCategoryId(division.id)}
-                          className={cn(
-                            "flex min-h-12 w-full items-center gap-3 rounded-sm border px-4 py-3 text-left transition-all",
-                            isSelected
-                              ? "border-forge-500 bg-forge-500/15 text-white shadow-sm"
-                              : "border-white/10 bg-carbon-900/60 text-steel-300 hover:border-white/25 hover:text-white"
-                          )}
-                        >
-                          <Icon
-                            className={cn(
-                              "h-4 w-4 shrink-0",
-                              isSelected ? "text-forge-400" : "text-steel-400"
-                            )}
+                <div
+                  role="tablist"
+                  aria-label="Select your project category"
+                  className="mt-6 flex flex-col gap-2"
+                >
+                  {divisions.map((division) => {
+                    const Icon = getCategoryIcon(division.schematicType);
+                    const isSelected = division.id === currentDivision.id;
+                    return (
+                      <button
+                        key={division.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedCategoryId(division.id)}
+                        className={cn(
+                          "relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors duration-150",
+                          isSelected
+                            ? "border-white/20 bg-charcoal-850 text-ink-dark-primary"
+                            : "border-white/10 bg-transparent text-ink-dark-secondary hover:border-white/20 hover:bg-charcoal-900 hover:text-ink-dark-primary"
+                        )}
+                      >
+                        {isSelected && (
+                          <span
                             aria-hidden="true"
+                            className="absolute inset-y-2 left-0 w-[2px] bg-forge-500"
                           />
-                          <span className="font-display text-xs font-semibold uppercase tracking-wide sm:text-sm">
-                            {division.buildGuide.tabLabel}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Right Dynamic Blueprint Recommendation Panel */}
-                <div className="p-6 sm:p-8 lg:col-span-8 lg:p-10">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentDivision.id}
-                      role="tabpanel"
-                      initial={
-                        prefersReducedMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, y: 10 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -6 }}
-                      transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-                    >
-                      <span className="inline-flex items-center gap-2 rounded-sm border border-forge-500/40 bg-forge-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-forge-400">
-                        {currentDivision.index} — {currentDivision.title}
-                      </span>
-
-                      <p className="mt-4 text-sm leading-relaxed text-steel-200 sm:text-base">
-                        {currentDivision.buildGuide.summary}
-                      </p>
-
-                      <div className="mt-7 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-industrial text-steel-300">
-                            How Our Workshop Handles It
-                          </p>
-                          <ol className="mt-3.5 space-y-3">
-                            {currentDivision.buildGuide.workflowSteps.map(
-                              (step, sIdx) => (
-                                <li
-                                  key={step}
-                                  className="flex items-start gap-3 text-xs text-steel-200 sm:text-sm"
-                                >
-                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-white/10 font-mono text-[10px] font-bold text-forge-400">
-                                    {sIdx + 1}
-                                  </span>
-                                  <span>{step}</span>
-                                </li>
-                              )
-                            )}
-                          </ol>
-                        </div>
-
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-industrial text-steel-300">
-                            Helpful Details to Share
-                          </p>
-                          <ul className="mt-3.5 space-y-2.5">
-                            {currentDivision.buildGuide.helpfulToShare.map(
-                              (tip) => (
-                                <li
-                                  key={tip}
-                                  className="flex items-start gap-2.5 text-xs text-steel-200 sm:text-sm"
-                                >
-                                  <Check
-                                    className="mt-0.5 h-4 w-4 shrink-0 text-forge-400"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{tip}</span>
-                                </li>
-                              )
-                            )}
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div className="mt-8 flex flex-wrap items-center gap-3.5 border-t border-white/10 pt-6">
-                        <Button
-                          href="/#contact"
-                          variant="primary"
-                          size="md"
-                          onClick={() =>
-                            dispatchEnquiryServiceSelect(
-                              currentDivision.categoryKey
-                            )
-                          }
-                        >
-                          <span>Enquire About {currentDivision.title}</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </Button>
-
-                        <Button
-                          href="/#projects"
-                          variant="metallic"
-                          size="md"
-                          onClick={() =>
-                            dispatchProjectCategorySelect(
-                              currentDivision.categoryKey
-                            )
-                          }
-                        >
-                          <span>View in Gallery</span>
-                        </Button>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                        )}
+                        <Icon
+                          className={cn(
+                            "h-4 w-4 shrink-0",
+                            isSelected
+                              ? "text-ink-dark-primary"
+                              : "text-ink-dark-muted"
+                          )}
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                        <span>{division.buildGuide.tabLabel}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* Right Workshop Approach Panel */}
+              <div className="p-6 sm:p-8 lg:col-span-8 lg:p-10">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentDivision.id}
+                    role="tabpanel"
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+                  >
+                    <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-dark-secondary">
+                      <span
+                        aria-hidden="true"
+                        className="h-[2px] w-5 bg-forge-500"
+                      />
+                      <span>{currentDivision.title}</span>
+                    </div>
+
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-dark-secondary">
+                      {currentDivision.buildGuide.summary}
+                    </p>
+
+                    <div className="mt-8 grid gap-8 border-t border-white/10 pt-6 sm:grid-cols-2">
+                      <div>
+                        <h4 className="text-sm font-medium text-ink-dark-primary">
+                          Workshop sequence
+                        </h4>
+                        <ol className="mt-4 space-y-3">
+                          {currentDivision.buildGuide.workflowSteps.map(
+                            (step, sIdx) => (
+                              <li
+                                key={step}
+                                className="flex items-start gap-3 text-sm leading-relaxed text-ink-dark-secondary"
+                              >
+                                <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-ink-dark-muted">
+                                  {sIdx + 1}.
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            )
+                          )}
+                        </ol>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-medium text-ink-dark-primary">
+                          Helpful details to share
+                        </h4>
+                        <ul className="mt-4 space-y-3">
+                          {currentDivision.buildGuide.helpfulToShare.map(
+                            (tip) => (
+                              <li
+                                key={tip}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-dark-secondary"
+                              >
+                                <Check
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-ink-dark-muted"
+                                  strokeWidth={1.5}
+                                  aria-hidden="true"
+                                />
+                                <span>{tip}</span>
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 xs:flex-row xs:flex-wrap xs:items-center">
+                      <Button
+                        href="/#contact"
+                        variant="primary"
+                        size="md"
+                        onClick={() =>
+                          dispatchEnquiryServiceSelect(
+                            currentDivision.categoryKey
+                          )
+                        }
+                      >
+                        <span>Enquire about {currentDivision.title}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      </Button>
+
+                      <Button
+                        href="/#projects"
+                        variant="metallic"
+                        size="md"
+                        onClick={() =>
+                          dispatchProjectCategorySelect(
+                            currentDivision.categoryKey
+                          )
+                        }
+                      >
+                        <span>View in portfolio</span>
+                      </Button>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
-          </Reveal>
+          </div>
         )}
       </Container>
     </section>
