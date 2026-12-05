@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Check, Expand, Layers } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Box,
+  Camera,
+  Check,
+  Expand,
+  Layers,
+  Pause,
+  Play,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type {
   LightboxImageItem,
@@ -14,12 +24,18 @@ import { Container } from "@/components/layout/Container";
 import { GsapSection } from "@/components/motion/GsapMotion";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { ProductShowcaseStage } from "@/components/three/ProductShowcaseStage";
 import { Button } from "@/components/ui/Button";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import {
   dispatchEnquiryServiceSelect,
   dispatchProjectCategorySelect,
 } from "@/lib/events";
+import {
+  ensureGsapRegistered,
+  gsap,
+  MEDIA_QUERIES,
+} from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -41,11 +57,74 @@ export function ServicesSection({
   const [activePhotoByService, setActivePhotoByService] = useState<
     Record<string, number>
   >({});
+  const [paused3dByService, setPaused3dByService] = useState<
+    Record<string, boolean>
+  >({});
+  const [alumViewMode, setAlumViewMode] = useState<"photo" | "3d">("photo");
   const [lightboxState, setLightboxState] = useState<{
     items: readonly LightboxImageItem[];
     index: number;
     serviceKey: ServiceCategoryKey;
   } | null>(null);
+
+  const steel3dScrollRef = useRef(0.5);
+  const alum3dScrollRef = useRef(0.5);
+  const door3dScrollRef = useRef(0.5);
+
+  const toggle3dPause = (id: string) =>
+    setPaused3dByService((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  // Subtle non-hijacking GSAP ScrollTrigger camera & lighting sweeps across the 3 product chapters
+  useEffect(() => {
+    ensureGsapRegistered();
+
+    const mm = gsap.matchMedia();
+    mm.add(MEDIA_QUERIES.tabletUpMotion, () => {
+      const ctx = gsap.context(() => {
+        const chapterBindings: Array<{
+          selector: string;
+          ref: React.MutableRefObject<number>;
+        }> = [
+          { selector: "#service-steel-lorry-bodies", ref: steel3dScrollRef },
+          { selector: "#service-aluminium-lorry-bodies", ref: alum3dScrollRef },
+          { selector: "#service-bathroom-doors", ref: door3dScrollRef },
+        ];
+
+        for (const binding of chapterBindings) {
+          const triggerEl = document.querySelector<HTMLElement>(binding.selector);
+          if (!triggerEl) continue;
+
+          const proxy = { progress: 0 };
+          gsap.fromTo(
+            proxy,
+            { progress: 0 },
+            {
+              progress: 1,
+              ease: "none",
+              onUpdate: () => {
+                binding.ref.current = proxy.progress;
+              },
+              scrollTrigger: {
+                trigger: triggerEl,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.65,
+              },
+            }
+          );
+        }
+      });
+
+      return () => {
+        steel3dScrollRef.current = 0.5;
+        alum3dScrollRef.current = 0.5;
+        door3dScrollRef.current = 0.5;
+        ctx.revert();
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
 
   return (
     <GsapSection
@@ -258,8 +337,8 @@ export function ServicesSection({
                     )}
                   </div>
 
-                  {/* Bottom Editorial Narrative + Spec Row */}
-                  <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+                  {/* Bottom Editorial Narrative + Conceptual 3D Steel Cargo-Body Study */}
+                  <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
                     <div className="lg:col-span-7">
                       <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
                         <span
@@ -276,6 +355,27 @@ export function ServicesSection({
                       <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
                         {service.description}
                       </p>
+
+                      <div className="mt-6">
+                        <p className="text-xs font-medium text-ink-muted">
+                          Fabrication scope
+                        </p>
+                        <ul className="mt-2.5 divide-y divide-workshop-rule-subtle border-y border-workshop-rule">
+                          {service.applications.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-3 py-3 text-sm leading-relaxed text-ink-secondary"
+                            >
+                              <Check
+                                className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
                       {/* Centered, equal-width stacked mobile CTA buttons (Part 8 explicit focus) */}
                       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
@@ -318,25 +418,67 @@ export function ServicesSection({
                       </div>
                     </div>
 
-                    <div className="lg:col-span-5 lg:pt-8">
-                      <p className="text-xs font-medium text-ink-muted">
-                        Fabrication scope
-                      </p>
-                      <ul className="mt-3 divide-y divide-workshop-rule-subtle border-y border-workshop-rule">
-                        {service.applications.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-ink-secondary"
+                    {/* Companion Conceptual 3D Steel Cargo-Body Study (5 cols) */}
+                    <div className="lg:col-span-5 lg:pt-2">
+                      <div className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 text-ink-dark-primary">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-charcoal-950">
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_42%,rgba(212,218,227,0.08),rgba(10,12,15,0.96)_78%)]"
+                          />
+                          <ProductShowcaseStage
+                            variant="steel-lorry"
+                            paused={Boolean(paused3dByService[service.id])}
+                            scrollProgressRef={steel3dScrollRef}
+                            className="h-full w-full bg-transparent"
+                            fallback={
+                              <ProjectPlaceholderVisual
+                                schematicType={service.schematicType}
+                                slotCode={service.placeholderCodePrefix}
+                                categoryLabel={service.title}
+                                statusLabel="Custom built to vehicle chassis"
+                                theme="dark"
+                              />
+                            }
                           >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                            <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-charcoal-950/80 px-2 py-1 backdrop-blur-sm">
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-forge-500"
+                              />
+                              <span className="text-[11px] font-medium text-ink-dark-secondary">
+                                Conceptual 3D structure
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => toggle3dPause(service.id)}
+                              aria-pressed={Boolean(paused3dByService[service.id])}
+                              aria-label={
+                                paused3dByService[service.id]
+                                  ? "Resume Steel Lorry Body 3D rotation"
+                                  : "Pause Steel Lorry Body 3D rotation"
+                              }
+                              className="absolute top-2.5 right-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-charcoal-950/85 text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                            >
+                              {paused3dByService[service.id] ? (
+                                <Play className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                              ) : (
+                                <Pause className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                              )}
+                            </button>
+                          </ProductShowcaseStage>
+                        </div>
+
+                        <div className="px-2 pt-2.5 pb-1">
+                          <p className="text-xs font-medium text-white">
+                            Commercial steel cargo-body concept
+                          </p>
+                          <p className="mt-0.5 text-[11px] leading-snug text-ink-dark-muted">
+                            Illustrative 3D composition · Actual builds are tailored to each customer chassis.
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </Container>
@@ -430,7 +572,7 @@ export function ServicesSection({
                       </div>
                     </div>
 
-                    {/* Right Studio Vertical Portrait Triptych (8 cols) */}
+                    {/* Right Studio Vertical Portrait Gallery + Conceptual 3D Framed Door (8 cols) */}
                     <div className="min-w-0 lg:col-span-8">
                       <div
                         data-gsap="fade"
@@ -440,7 +582,7 @@ export function ServicesSection({
                           <>
                             <div
                               data-gsap="stagger-group"
-                              className="grid grid-cols-3 gap-2 sm:gap-3"
+                              className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"
                             >
                               {service.featuredPhotos
                                 .slice(0, 3)
@@ -463,17 +605,65 @@ export function ServicesSection({
                                       src={photo.src}
                                       alt={photo.alt}
                                       fill
-                                      sizes="(max-width: 1024px) 31vw, 22vw"
+                                      sizes="(max-width: 640px) 46vw, 20vw"
                                       className="object-contain p-1 transition-transform duration-300 group-hover:scale-[1.02]"
                                     />
                                   </button>
                                 ))}
+
+                              {/* 4th Vertical Cell: Conceptual 3D Framed Bathroom Door Composition */}
+                              <div
+                                data-gsap="stagger-item"
+                                className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-charcoal-950 ring-1 ring-charcoal-800"
+                              >
+                                <div
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_42%,rgba(212,218,227,0.1),rgba(10,12,15,0.97)_80%)]"
+                                />
+                                <ProductShowcaseStage
+                                  variant="bathroom-door"
+                                  paused={Boolean(paused3dByService[service.id])}
+                                  scrollProgressRef={door3dScrollRef}
+                                  className="h-full w-full bg-transparent"
+                                  fallback={
+                                    <ProjectPlaceholderVisual
+                                      schematicType={service.schematicType}
+                                      slotCode={service.placeholderCodePrefix}
+                                      categoryLabel={service.title}
+                                      theme="dark"
+                                    />
+                                  }
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => toggle3dPause(service.id)}
+                                    aria-pressed={Boolean(paused3dByService[service.id])}
+                                    aria-label={
+                                      paused3dByService[service.id]
+                                        ? "Resume Bathroom Door 3D rotation"
+                                        : "Pause Bathroom Door 3D rotation"
+                                    }
+                                    className="absolute top-2 right-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-charcoal-950/85 text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                                  >
+                                    {paused3dByService[service.id] ? (
+                                      <Play className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                    ) : (
+                                      <Pause className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                    )}
+                                  </button>
+
+                                  <div className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-md border border-white/12 bg-charcoal-950/85 px-2 py-1 text-center backdrop-blur-sm">
+                                    <span className="text-[10px] font-medium text-ink-dark-secondary">
+                                      Conceptual 3D frame
+                                    </span>
+                                  </div>
+                                </ProductShowcaseStage>
+                              </div>
                             </div>
 
                             <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
                               <span className="text-xs tabular-nums text-ink-muted">
-                                Showing 3 of {service.featuredPhotos.length}{" "}
-                                {service.title.toLowerCase()}
+                                3 workshop photos + 1 conceptual 3D frame study
                               </span>
                               <button
                                 type="button"
@@ -498,11 +688,20 @@ export function ServicesSection({
                             </div>
                           </>
                         ) : (
-                          <div className="min-h-[280px] overflow-hidden rounded-xl sm:aspect-[16/10]">
-                            <ProjectPlaceholderVisual
-                              schematicType={service.schematicType}
-                              slotCode={service.placeholderCodePrefix}
-                              categoryLabel={service.title}
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-charcoal-950 sm:aspect-[16/10]">
+                            <ProductShowcaseStage
+                              variant="bathroom-door"
+                              paused={Boolean(paused3dByService[service.id])}
+                              scrollProgressRef={door3dScrollRef}
+                              className="h-full w-full bg-transparent"
+                              fallback={
+                                <ProjectPlaceholderVisual
+                                  schematicType={service.schematicType}
+                                  slotCode={service.placeholderCodePrefix}
+                                  categoryLabel={service.title}
+                                  theme="dark"
+                                />
+                              }
                             />
                           </div>
                         )}
@@ -596,13 +795,15 @@ export function ServicesSection({
                     </div>
                   </div>
 
-                  {/* Right Visual Stage (7 cols): Dark Charcoal Architectural Spec Plate or Live Photos */}
+                  {/* Right Visual Stage (7 cols): Conceptual 3D Aluminium Composition or Live CMS Photos */}
                   <div className="min-w-0 lg:col-span-7">
                     <div
                       data-gsap="fade"
-                      className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 sm:p-3"
+                      className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 text-ink-dark-primary sm:p-3"
                     >
-                      {hasConfirmedRealImage && activeStagePhoto ? (
+                      {hasConfirmedRealImage &&
+                      activeStagePhoto &&
+                      alumViewMode === "photo" ? (
                         <div>
                           <button
                             type="button"
@@ -618,7 +819,7 @@ export function ServicesSection({
                           >
                             <div
                               data-gsap="mask"
-                              className="relative aspect-[4/3] w-full overflow-hidden"
+                              className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]"
                             >
                               <Image
                                 src={activeStagePhoto.src}
@@ -629,35 +830,107 @@ export function ServicesSection({
                               />
                             </div>
                           </button>
-                          <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1 text-white">
+                          <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1 text-white">
                             <p className="min-w-0 truncate text-sm font-medium">
                               {activeStagePhoto.title}
                             </p>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setLightboxState({
-                                  items: lightboxItems,
-                                  index: selectedIdx,
-                                  serviceKey: service.categoryKey,
-                                })
-                              }
-                              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-dark-secondary hover:text-white"
-                            >
-                              <Expand className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                              <span>Full screen</span>
-                            </button>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setAlumViewMode("3d")}
+                                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/15 px-2.5 text-xs font-medium text-ink-dark-secondary hover:border-white/30 hover:text-white"
+                              >
+                                <Box className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                <span>3D Concept</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setLightboxState({
+                                    items: lightboxItems,
+                                    index: selectedIdx,
+                                    serviceKey: service.categoryKey,
+                                  })
+                                }
+                                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-dark-secondary hover:text-white"
+                              >
+                                <Expand className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                                <span>Full screen</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
                       ) : (
-                        <div className="overflow-hidden rounded-xl border border-white/10">
-                          <ProjectPlaceholderVisual
-                            schematicType={service.schematicType}
-                            slotCode={service.placeholderCodePrefix}
-                            categoryLabel={service.title}
-                            statusLabel="Custom built to vehicle chassis"
-                            theme="dark"
-                          />
+                        <div>
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-charcoal-950 sm:aspect-[16/10]">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_42%,rgba(220,224,231,0.11),rgba(10,12,15,0.96)_78%)]"
+                            />
+                            <ProductShowcaseStage
+                              variant="aluminium-lorry"
+                              paused={Boolean(paused3dByService[service.id])}
+                              scrollProgressRef={alum3dScrollRef}
+                              className="h-full w-full bg-transparent"
+                              fallback={
+                                <ProjectPlaceholderVisual
+                                  schematicType={service.schematicType}
+                                  slotCode={service.placeholderCodePrefix}
+                                  categoryLabel={service.title}
+                                  statusLabel="Custom built to vehicle chassis"
+                                  theme="dark"
+                                />
+                              }
+                            >
+                              <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-lg border border-white/12 bg-charcoal-950/80 px-2.5 py-1.5 backdrop-blur-sm">
+                                <span
+                                  aria-hidden="true"
+                                  className="h-1.5 w-1.5 rounded-full bg-forge-500"
+                                />
+                                <span className="text-[11px] font-medium text-ink-dark-secondary">
+                                  Conceptual 3D composition
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => toggle3dPause(service.id)}
+                                aria-pressed={Boolean(paused3dByService[service.id])}
+                                aria-label={
+                                  paused3dByService[service.id]
+                                    ? "Resume Aluminium Lorry Body 3D rotation"
+                                    : "Pause Aluminium Lorry Body 3D rotation"
+                                }
+                                className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-charcoal-950/85 text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                              >
+                                {paused3dByService[service.id] ? (
+                                  <Play className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                ) : (
+                                  <Pause className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                )}
+                              </button>
+                            </ProductShowcaseStage>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium text-white">
+                                Lightweight metallic aluminium cargo-body concept
+                              </p>
+                              <p className="mt-0.5 text-xs text-ink-dark-muted">
+                                Illustrative 3D composition · Custom fabricated to your commercial vehicle chassis.
+                              </p>
+                            </div>
+                            {hasConfirmedRealImage && activeStagePhoto && (
+                              <button
+                                type="button"
+                                onClick={() => setAlumViewMode("photo")}
+                                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-white/15 px-2.5 text-xs font-medium text-ink-dark-secondary hover:border-white/30 hover:text-white"
+                              >
+                                <Camera className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                                <span>Workshop Photo</span>
+                              </button>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>

@@ -30,7 +30,7 @@ const darkPlatePadding: Record<NonNullable<BrandLogoProps["size"]>, string> = {
 };
 
 const titleSizes: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "text-xs xs:text-sm",
+  sm: "text-[11px] xs:text-sm",
   md: "text-base",
   lg: "text-lg sm:text-xl",
 };

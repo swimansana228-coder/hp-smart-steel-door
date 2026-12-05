@@ -3,10 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Box,
+  Camera,
+  MapPin,
+  Pause,
+  Phone,
+  Play,
+  RotateCcw,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/layout/Container";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
+import { HeroLorryStage } from "@/components/three/HeroLorryStage";
 import { Button } from "@/components/ui/Button";
 import {
   ensureGsapRegistered,
@@ -55,7 +66,11 @@ export function HeroSection({
 
   const sectionRef = useRef<HTMLElement>(null);
   const stageMediaRef = useRef<HTMLDivElement>(null);
+  const hero3dScrollRef = useRef(0);
 
+  const [stageMode, setStageMode] = useState<"3d" | "photo">("3d");
+  const [replayToken, setReplayToken] = useState(0);
+  const [is3dPaused, setIs3dPaused] = useState(false);
   const [activeStageIndex, setActiveStageIndex] = useState<number | null>(null);
   const [heroImageFailed, setHeroImageFailed] = useState(false);
 
@@ -63,6 +78,7 @@ export function HeroSection({
     heroPhoto && !heroImageFailed ? heroPhoto : FALLBACK_WORKSHOP_PHOTO;
   const activeDivision =
     activeStageIndex !== null ? divisions[activeStageIndex] : null;
+  const showInteractive3d = stageMode === "3d" && !activeDivision;
 
   const activeIsPortrait = Boolean(
     activeDivision?.image &&
@@ -125,29 +141,48 @@ export function HeroSection({
       return () => ctx.revert();
     });
 
-    // Subtle controlled depth parallax on desktop only
+    // Subtle controlled depth parallax & ScrollTrigger 3D Hero camera glide on desktop only
     mm.add(MEDIA_QUERIES.desktopMotion, () => {
-      const media = stageMediaRef.current;
-      if (!media) return undefined;
-
       const ctx = gsap.context(() => {
-        gsap.fromTo(
-          media,
-          { yPercent: -2.5 },
-          {
-            yPercent: 2.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          }
-        );
+        const media = stageMediaRef.current;
+        if (media) {
+          gsap.fromTo(
+            media,
+            { yPercent: -2.5 },
+            {
+              yPercent: 2.5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.5,
+              },
+            }
+          );
+        }
+
+        // Scroll-driven 3D camera orbit & subtle elevation transition (zero scroll-jacking)
+        const scrollProxy = { progress: 0 };
+        gsap.to(scrollProxy, {
+          progress: 1,
+          ease: "none",
+          onUpdate: () => {
+            hero3dScrollRef.current = scrollProxy.progress;
+          },
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.65,
+          },
+        });
       }, root);
 
-      return () => ctx.revert();
+      return () => {
+        hero3dScrollRef.current = 0;
+        ctx.revert();
+      };
     });
 
     return () => mm.revert();
@@ -261,92 +296,269 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Elevated Flagship Photography Stage (GetLayers-inspired rising layered bezel) */}
+        {/* Elevated Flagship 3D + Authentic Photography Stage */}
         <div
           data-hero="stage"
           className="mt-10 overflow-hidden rounded-2xl border border-white/12 bg-charcoal-900 p-2 sm:mt-12 sm:p-3"
         >
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-            {/* Flagship Real Company Photograph Frame (8 cols desktop) */}
+            {/* Flagship 8-Col Visual Stage (Conceptual 3D Lorry Assembly + Workshop Photo Toggle) */}
             <div className="min-w-0 lg:col-span-8">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-charcoal-950 sm:aspect-[16/10]">
+                {/* Ambient studio rim glow behind the 3D steel assembly */}
                 <div
-                  ref={stageMediaRef}
-                  className="absolute inset-0 will-change-transform"
-                >
-                  {activeDivision ? (
-                    activeDivision.image ? (
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_42%,rgba(212,218,227,0.09),rgba(10,12,15,0.96)_78%)]"
+                />
+
+                {showInteractive3d ? (
+                  <HeroLorryStage
+                    replayToken={replayToken}
+                    paused={is3dPaused}
+                    scrollProgressRef={hero3dScrollRef}
+                    className="h-full w-full bg-transparent"
+                    fallback={
                       <Image
-                        key={activeDivision.id}
-                        src={activeDivision.image.src}
-                        alt={activeDivision.image.alt}
+                        key={defaultPhoto.src}
+                        src={defaultPhoto.src}
+                        alt={defaultPhoto.alt}
                         fill
+                        priority
                         sizes="(max-width: 1024px) 100vw, 62vw"
-                        className={cn(
-                          "transition-opacity duration-200",
-                          activeIsPortrait
-                            ? "bg-charcoal-950 object-contain p-3"
-                            : "object-cover object-center"
-                        )}
+                        onError={() => {
+                          if (heroPhoto && !heroImageFailed) {
+                            setHeroImageFailed(true);
+                          }
+                        }}
+                        className="object-cover object-center"
                       />
-                    ) : (
-                      <ProjectPlaceholderVisual
-                        schematicType={activeDivision.schematicType}
-                        slotCode={activeDivision.placeholderCodePrefix}
-                        categoryLabel={activeDivision.title}
-                        statusLabel="Custom built to vehicle chassis"
-                        theme="dark"
+                    }
+                  >
+                    {/* Quiet top-left conceptual disclosure badge */}
+                    <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-lg border border-white/12 bg-charcoal-950/80 px-2.5 py-1.5 backdrop-blur-sm">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-forge-500"
                       />
-                    )
-                  ) : (
-                    <Image
-                      key={defaultPhoto.src}
-                      src={defaultPhoto.src}
-                      alt={defaultPhoto.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 62vw"
-                      onError={() => {
-                        if (heroPhoto && !heroImageFailed) {
-                          setHeroImageFailed(true);
+                      <span className="text-[11px] font-medium text-ink-dark-secondary">
+                        Conceptual 3D assembly
+                      </span>
+                    </div>
+
+                    {/* Top-right compact interactive 3D controls */}
+                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIs3dPaused(false);
+                          setReplayToken((n) => n + 1);
+                        }}
+                        aria-label="Replay 3D structural assembly animation"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-charcoal-950/85 px-2.5 text-xs font-medium text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                      >
+                        <RotateCcw
+                          className="h-3.5 w-3.5 shrink-0"
+                          strokeWidth={1.6}
+                          aria-hidden="true"
+                        />
+                        <span className="hidden sm:inline">Replay</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setIs3dPaused((p) => !p)}
+                        aria-pressed={is3dPaused}
+                        aria-label={
+                          is3dPaused
+                            ? "Resume 3D camera motion"
+                            : "Pause 3D camera motion"
                         }
-                      }}
-                      className="object-cover object-center"
-                    />
-                  )}
-                </div>
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-charcoal-950/85 text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                      >
+                        {is3dPaused ? (
+                          <Play
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Pause
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    </div>
+                  </HeroLorryStage>
+                ) : (
+                  <div
+                    ref={stageMediaRef}
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    {activeDivision ? (
+                      activeDivision.image ? (
+                        <Image
+                          key={activeDivision.id}
+                          src={activeDivision.image.src}
+                          alt={activeDivision.image.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 62vw"
+                          className={cn(
+                            "transition-opacity duration-200",
+                            activeIsPortrait
+                              ? "bg-charcoal-950 object-contain p-3"
+                              : "object-cover object-center"
+                          )}
+                        />
+                      ) : (
+                        <ProjectPlaceholderVisual
+                          schematicType={activeDivision.schematicType}
+                          slotCode={activeDivision.placeholderCodePrefix}
+                          categoryLabel={activeDivision.title}
+                          statusLabel="Custom built to vehicle chassis"
+                          theme="dark"
+                        />
+                      )
+                    ) : (
+                      <Image
+                        key={defaultPhoto.src}
+                        src={defaultPhoto.src}
+                        alt={defaultPhoto.alt}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 62vw"
+                        onError={() => {
+                          if (heroPhoto && !heroImageFailed) {
+                            setHeroImageFailed(true);
+                          }
+                        }}
+                        className="object-cover object-center"
+                      />
+                    )}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
-                <div className="min-w-0">
+              {/* Stage Footer Bar: Honest Description + 3D / Real Photo Mode Switcher */}
+              <div className="flex flex-col gap-2.5 px-2 pt-3 pb-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-ink-dark-primary">
-                    {activeDivision ? activeDivision.title : defaultPhoto.title}
+                    {activeDivision
+                      ? activeDivision.title
+                      : showInteractive3d
+                        ? "Commercial steel lorry-body structure"
+                        : defaultPhoto.title}
                   </p>
-                  <p className="mt-0.5 truncate text-xs text-ink-dark-muted">
+                  <p className="mt-0.5 text-xs text-ink-dark-muted sm:truncate">
                     {activeDivision
                       ? activeDivision.eyebrow
-                      : defaultPhoto.caption}
+                      : showInteractive3d
+                        ? "Conceptual 3D illustration · Not a specific customer build"
+                        : defaultPhoto.caption}
                   </p>
                 </div>
 
-                {activeStageIndex !== null && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveStageIndex(null)}
-                    className="inline-flex min-h-9 shrink-0 items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white"
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {activeStageIndex !== null && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveStageIndex(null)}
+                      className="inline-flex min-h-10 items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-ink-dark-secondary transition-colors duration-150 hover:border-white/30 hover:text-white"
+                    >
+                      Reset
+                    </button>
+                  )}
+
+                  <div
+                    role="group"
+                    aria-label="Hero showcase display mode"
+                    className="inline-flex w-full items-center rounded-lg border border-white/12 bg-charcoal-950 p-0.5 sm:w-auto"
                   >
-                    Reset
-                  </button>
-                )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveStageIndex(null);
+                        setStageMode("3d");
+                      }}
+                      aria-pressed={showInteractive3d}
+                      className={cn(
+                        "inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 sm:min-h-9 sm:flex-none",
+                        showInteractive3d
+                          ? "bg-charcoal-800 text-white"
+                          : "text-ink-dark-muted hover:text-white"
+                      )}
+                    >
+                      <Box className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                      <span>3D Concept</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveStageIndex(null);
+                        setStageMode("photo");
+                      }}
+                      aria-pressed={stageMode === "photo" && !activeDivision}
+                      className={cn(
+                        "inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 sm:min-h-9 sm:flex-none",
+                        stageMode === "photo" && !activeDivision
+                          ? "bg-charcoal-800 text-white"
+                          : "text-ink-dark-muted hover:text-white"
+                      )}
+                    >
+                      <Camera className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                      <span>Real Photo</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Interactive Three-Category Architectural Index Column (4 cols desktop) */}
+            {/* Right 4-Col Companion Panel: Real Workshop Build Photo + Three Divisions */}
             <div
               onMouseLeave={() => setActiveStageIndex(null)}
               className="flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-charcoal-950 lg:col-span-4"
             >
-              <div className="border-b border-white/10 px-4 py-3.5 sm:px-5">
+              {/* Authentic Company Photography Companion Card (Always Visible Alongside 3D) */}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveStageIndex(null);
+                  setStageMode((m) => (m === "photo" ? "3d" : "photo"));
+                }}
+                aria-label={
+                  stageMode === "photo"
+                    ? "Return main stage to 3D structural assembly"
+                    : `Inspect real workshop photograph: ${defaultPhoto.title}`
+                }
+                className="group flex items-center gap-3 border-b border-white/10 bg-charcoal-900/50 p-3 text-left transition-colors duration-150 hover:bg-charcoal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forge-500 sm:p-3.5"
+              >
+                <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border border-white/12 bg-charcoal-900">
+                  <Image
+                    src={defaultPhoto.src}
+                    alt={defaultPhoto.alt}
+                    fill
+                    priority
+                    sizes="120px"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-medium text-forge-400">
+                    Actual workshop build
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 font-display text-sm font-medium text-white">
+                    {defaultPhoto.title}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-dark-muted group-hover:text-ink-dark-secondary">
+                    {stageMode === "photo"
+                      ? "Showing full photo · View 3D"
+                      : "Click to view full photograph"}
+                  </p>
+                </div>
+              </button>
+
+              <div className="border-b border-white/10 px-4 py-3 sm:px-5">
                 <p className="text-xs font-medium text-ink-dark-muted">
                   Manufacturing divisions
                 </p>
@@ -366,7 +578,7 @@ export function HeroSection({
                       onFocus={() => setActiveStageIndex(idx)}
                       onClick={(e) => handleSectionAnchorClick(e, division.href)}
                       className={cn(
-                        "group relative flex flex-1 flex-col justify-center px-4 py-4 transition-colors duration-150 sm:px-5",
+                        "group relative flex flex-1 flex-col justify-center px-4 py-3.5 transition-colors duration-150 sm:px-5",
                         isSelected
                           ? "bg-charcoal-850"
                           : "hover:bg-charcoal-900"
@@ -393,7 +605,7 @@ export function HeroSection({
                         />
                       </div>
 
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-dark-secondary">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-dark-secondary">
                         {division.shortDescription}
                       </p>
                     </Link>
