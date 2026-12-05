@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Expand } from "lucide-react";
 import { steelLorryStageLabels } from "@/config/steelLorryPhotos";
+import { gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
 import type {
   LightboxImageItem,
   ProjectGallerySlot,
@@ -30,12 +31,14 @@ const stageFilters: readonly { key: StageFilter; label: string }[] = [
 /**
  * Steel Lorry Bodies portfolio.
  * Justified-row layout matching every photograph's native aspect ratio so
- * zero photographs are distorted or cropped and reading order runs left-to-right.
+ * zero photographs are distorted or cropped, with subtle GSAP stage transitions.
  */
 export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
   const [stage, setStage] = useState<StageFilter>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const listRef = useRef<HTMLUListElement>(null);
+  const didMountRef = useRef(false);
 
   const photos = useMemo(
     () =>
@@ -75,6 +78,36 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
       })),
     [filtered]
   );
+
+  // Smooth GSAP filter entrance when stage filter changes
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const list = listRef.current;
+    if (!list) return;
+    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+
+    const ctx = gsap.context(() => {
+      const tiles = list.querySelectorAll<HTMLElement>('[data-tile="lorry"]');
+      if (tiles.length === 0) return;
+      gsap.fromTo(
+        tiles,
+        { opacity: 0.3, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: MOTION.duration.fast,
+          stagger: 0.025,
+          ease: MOTION.easeUi,
+          clearProps: "transform,opacity",
+        }
+      );
+    }, list);
+
+    return () => ctx.revert();
+  }, [stage]);
 
   const visible = filtered.slice(0, visibleCount);
   const remaining = filtered.length - visible.length;
@@ -120,7 +153,10 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
       </div>
 
       {/* Justified aspect-faithful photo rows */}
-      <ul className="flex flex-wrap gap-2 [--row-h:calc((100vw_-_2.5rem)_*_0.375_-_1px)] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:240px]">
+      <ul
+        ref={listRef}
+        className="flex flex-wrap gap-2 [--row-h:calc((100vw_-_2.5rem)_*_0.375_-_1px)] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:240px]"
+      >
         {visible.map((slot, idx) => {
           const w = slot.width ?? 1600;
           const h = slot.height ?? 1200;
@@ -129,6 +165,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
           return (
             <li
               key={`${stage}-${slot.id}`}
+              data-tile="lorry"
               style={{
                 flexGrow: ratio,
                 flexBasis: `calc(var(--row-h) * ${ratio})`,
@@ -150,10 +187,10 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
                   onError={() =>
                     setFailed((prev) => ({ ...prev, [slot.id]: true }))
                   }
-                  className="object-contain"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
 
-                {/* Quiet caption reveal on hover / keyboard focus (keeps photos unobstructed at rest) */}
+                {/* Quiet caption reveal on hover / keyboard focus */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-charcoal-950/15 to-transparent opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"

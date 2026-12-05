@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
@@ -15,6 +15,7 @@ import type {
   ServiceShowcase,
 } from "@/types";
 import { Container } from "@/components/layout/Container";
+import { GsapSection } from "@/components/motion/GsapMotion";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { SteelLorryGallery } from "@/components/sections/SteelLorryGallery";
@@ -23,6 +24,7 @@ import {
   dispatchEnquiryServiceSelect,
   SELECT_PROJECT_CATEGORY_EVENT,
 } from "@/lib/events";
+import { gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +36,9 @@ type ConfirmedGallerySlot = ProjectGallerySlot & {
 };
 
 /**
- * Editorial category portfolio and photo viewer driven directly by Supabase CMS
- * slots across the three official categories (Steel Lorry Bodies, Aluminium
- * Lorry Bodies, Bathroom Doors).
+ * Premium editorial portfolio driven directly by Supabase CMS slots across the
+ * three official categories, with smooth GSAP filter transition feedback,
+ * aspect-faithful galleries, and consistent full-screen lightbox behavior.
  */
 export function ProjectsSection({
   slots,
@@ -54,6 +56,9 @@ export function ProjectsSection({
     index: number;
     enquiryService?: ServiceCategoryKey;
   } | null>(null);
+
+  const galleryStageRef = useRef<HTMLDivElement>(null);
+  const didMountRef = useRef(false);
 
   useEffect(() => {
     const handleCategorySelect = (event: Event) => {
@@ -74,6 +79,34 @@ export function ProjectsSection({
       );
     };
   }, []);
+
+  // Smooth GSAP category switch transition (skipped on initial SSR paint & reduced motion)
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const stage = galleryStageRef.current;
+    if (!stage) return;
+
+    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        stage,
+        { opacity: 0.45, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: MOTION.duration.fast,
+          ease: MOTION.easeUi,
+          clearProps: "transform,opacity",
+        }
+      );
+    }, stage);
+
+    return () => ctx.revert();
+  }, [activeCategory]);
 
   const toLightboxItems = (
     groupSlots: readonly ConfirmedGallerySlot[]
@@ -132,7 +165,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
-            className="flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
+            className="group flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
@@ -152,7 +185,7 @@ export function ProjectsSection({
                       [slot.id]: true,
                     }))
                   }
-                  className="object-contain p-1.5"
+                  className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </button>
             ) : (
@@ -195,7 +228,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
-            className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
+            className="group mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
@@ -218,7 +251,7 @@ export function ProjectsSection({
                       [slot.id]: true,
                     }))
                   }
-                  className="block h-auto w-full object-contain"
+                  className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </button>
             ) : (
@@ -246,7 +279,7 @@ export function ProjectsSection({
   );
 
   /**
-   * Honest Architectural Card for categories not yet holding published photos
+   * Honest Architectural Card for categories currently awaiting published photos
    */
   const renderPlaceholderCard = (
     slot: ConfirmedGallerySlot,
@@ -254,13 +287,14 @@ export function ProjectsSection({
   ) => (
     <article
       key={slot.id}
-      className="flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2"
+      className="flex flex-col overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-white p-2"
     >
-      <div className="min-h-[220px] w-full overflow-hidden rounded-lg sm:aspect-[16/9]">
+      <div className="min-h-[220px] w-full overflow-hidden rounded-xl sm:aspect-[16/9]">
         <ProjectPlaceholderVisual
           schematicType={slot.schematicType ?? categoryMeta.schematicType}
           slotCode={slot.slotCode}
           categoryLabel={categoryMeta.title}
+          theme="dark"
         />
       </div>
 
@@ -337,17 +371,17 @@ export function ProjectsSection({
   );
 
   return (
-    <section
+    <GsapSection
       id="projects"
       className="border-b border-workshop-rule bg-workshop-white py-20 text-ink-primary sm:py-24 lg:py-28"
     >
       <Container>
         <SectionHeader
-          eyebrow="Projects & portfolio"
+          eyebrow="Project portfolio"
           title="Completed work and workshop builds"
-          description="Browse real steel lorry bodies, fabrication work inside our workshop, and framed bathroom doors. Select any photograph to inspect it full screen."
+          description="Browse real steel lorry bodies, active fabrication inside our workshop, and framed bathroom doors. Select any photograph to view it full screen."
           theme="light"
-          align="split"
+          align="editorial"
         />
 
         {/* Hairline Category Filter Tabs */}
@@ -400,183 +434,185 @@ export function ProjectsSection({
           })}
         </div>
 
-        {/* Gallery Views */}
-        {activeCategory === "all" ? (
-          <div className="mt-12 space-y-16 sm:space-y-20">
-            {categoriesWithConfirmedPhotos.map((cat, groupIdx) => {
-              const groupSlots = gallerySlots.filter(
-                (s) => s.category === cat.categoryKey
-              );
-              const isExpanded = Boolean(expandedCategories[cat.categoryKey]);
-              const visibleMasonrySlots = isExpanded
-                ? groupSlots
-                : groupSlots.slice(0, INITIAL_MASONRY_PREVIEW_COUNT);
+        {/* Gallery Stage */}
+        <div ref={galleryStageRef}>
+          {activeCategory === "all" ? (
+            <div className="mt-12 space-y-16 sm:space-y-20">
+              {categoriesWithConfirmedPhotos.map((cat, groupIdx) => {
+                const groupSlots = gallerySlots.filter(
+                  (s) => s.category === cat.categoryKey
+                );
+                const isExpanded = Boolean(expandedCategories[cat.categoryKey]);
+                const visibleMasonrySlots = isExpanded
+                  ? groupSlots
+                  : groupSlots.slice(0, INITIAL_MASONRY_PREVIEW_COUNT);
 
-              return (
+                return (
+                  <div
+                    key={cat.id}
+                    id={`${cat.id}-portfolio`}
+                    className={cn(
+                      groupIdx > 0 && "border-t border-workshop-rule pt-14 sm:pt-16"
+                    )}
+                  >
+                    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                      <div>
+                        <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
+                          {cat.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-ink-secondary">
+                          {cat.shortDescription}
+                        </p>
+                      </div>
+                      <Link
+                        href="/#contact"
+                        onClick={(e) =>
+                          handleSectionAnchorClick(e, "/#contact", () =>
+                            dispatchEnquiryServiceSelect(cat.categoryKey)
+                          )
+                        }
+                        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
+                      >
+                        <span>Enquire about {cat.title}</span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    {cat.categoryKey === STEEL_LORRY_KEY
+                      ? renderSteelLorryGallery(groupSlots)
+                      : cat.galleryLayout === "portrait-grid"
+                        ? renderPortraitStudioGrid(groupSlots, cat.categoryKey)
+                        : renderMasonryGrid(
+                            visibleMasonrySlots,
+                            groupSlots,
+                            cat.categoryKey
+                          )}
+
+                    {cat.galleryLayout !== "portrait-grid" &&
+                      cat.categoryKey !== STEEL_LORRY_KEY &&
+                      groupSlots.length > INITIAL_MASONRY_PREVIEW_COUNT && (
+                        <div className="mt-6 flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedCategories((prev) => ({
+                                ...prev,
+                                [cat.categoryKey]: !prev[cat.categoryKey],
+                              }))
+                            }
+                            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-charcoal-950 hover:bg-workshop-concrete"
+                          >
+                            <span>
+                              {isExpanded
+                                ? "Show fewer photographs"
+                                : `View all ${groupSlots.length} ${cat.title} photos`}
+                            </span>
+                            <ChevronDown
+                              className={cn(
+                                "h-4 w-4 text-ink-muted transition-transform duration-150",
+                                isExpanded && "rotate-180"
+                              )}
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
+                      )}
+                  </div>
+                );
+              })}
+
+              {/* Categories currently awaiting published photography */}
+              {categoriesAwaitingConfirmation.length > 0 && (
                 <div
-                  key={cat.id}
-                  id={`${cat.id}-portfolio`}
                   className={cn(
-                    groupIdx > 0 && "border-t border-workshop-rule pt-14 sm:pt-16"
+                    categoriesWithConfirmedPhotos.length > 0 &&
+                      "border-t border-workshop-rule pt-14 sm:pt-16"
                   )}
                 >
-                  <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
-                        {cat.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-secondary">
-                        {cat.shortDescription}
-                      </p>
-                    </div>
-                    <Link
-                      href="/#contact"
-                      onClick={(e) =>
-                        handleSectionAnchorClick(e, "/#contact", () =>
-                          dispatchEnquiryServiceSelect(cat.categoryKey)
-                        )
-                      }
-                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
-                    >
-                      <span>Enquire about {cat.title}</span>
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                    </Link>
+                  <div className="mb-6">
+                    <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
+                      {categoriesAwaitingConfirmation
+                        .map((c) => c.title)
+                        .join(" & ")}
+                    </h3>
+                    <p className="mt-1 text-sm text-ink-secondary">
+                      Additional workshop builds manufactured to order
+                    </p>
                   </div>
 
-                  {cat.categoryKey === STEEL_LORRY_KEY
-                    ? renderSteelLorryGallery(groupSlots)
-                    : cat.galleryLayout === "portrait-grid"
-                      ? renderPortraitStudioGrid(groupSlots, cat.categoryKey)
-                      : renderMasonryGrid(
-                          visibleMasonrySlots,
-                          groupSlots,
-                          cat.categoryKey
-                        )}
-
-                  {cat.galleryLayout !== "portrait-grid" &&
-                    cat.categoryKey !== STEEL_LORRY_KEY &&
-                    groupSlots.length > INITIAL_MASONRY_PREVIEW_COUNT && (
-                      <div className="mt-6 flex justify-center">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedCategories((prev) => ({
-                              ...prev,
-                              [cat.categoryKey]: !prev[cat.categoryKey],
-                            }))
-                          }
-                          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-charcoal-950 hover:bg-workshop-concrete"
-                        >
-                          <span>
-                            {isExpanded
-                              ? "Show fewer photographs"
-                              : `View all ${groupSlots.length} ${cat.title} photos`}
-                          </span>
-                          <ChevronDown
-                            className={cn(
-                              "h-4 w-4 text-ink-muted transition-transform duration-150",
-                              isExpanded && "rotate-180"
-                            )}
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </div>
+                  <div
+                    className={cn(
+                      "grid grid-cols-1 gap-6 md:grid-cols-2",
+                      categoriesAwaitingConfirmation.length >= 3 && "lg:grid-cols-3"
                     )}
+                  >
+                    {categoriesAwaitingConfirmation.map((cat) => {
+                      const placeholderSlot = gallerySlots.find(
+                        (s) => s.category === cat.categoryKey
+                      );
+                      if (!placeholderSlot) return null;
+                      return renderPlaceholderCard(placeholderSlot, cat);
+                    })}
+                  </div>
                 </div>
-              );
-            })}
-
-            {/* Categories currently awaiting published photography */}
-            {categoriesAwaitingConfirmation.length > 0 && (
-              <div
-                className={cn(
-                  categoriesWithConfirmedPhotos.length > 0 &&
-                    "border-t border-workshop-rule pt-14 sm:pt-16"
-                )}
-              >
-                <div className="mb-6">
+              )}
+            </div>
+          ) : activeCategoryMeta ? (
+            /* Single Category Filtered View */
+            <div className="mt-12">
+              <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
                   <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
-                    {categoriesAwaitingConfirmation
-                      .map((c) => c.title)
-                      .join(" & ")}
+                    {activeCategoryMeta.title}
                   </h3>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    Additional workshop builds manufactured to order
+                    {activeCategoryMeta.shortDescription}
                   </p>
                 </div>
-
-                <div
-                  className={cn(
-                    "grid grid-cols-1 gap-6 md:grid-cols-2",
-                    categoriesAwaitingConfirmation.length >= 3 && "lg:grid-cols-3"
-                  )}
+                <Link
+                  href="/#contact"
+                  onClick={(e) =>
+                    handleSectionAnchorClick(e, "/#contact", () =>
+                      dispatchEnquiryServiceSelect(activeCategoryMeta.categoryKey)
+                    )
+                  }
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
                 >
-                  {categoriesAwaitingConfirmation.map((cat) => {
-                    const placeholderSlot = gallerySlots.find(
-                      (s) => s.category === cat.categoryKey
-                    );
-                    if (!placeholderSlot) return null;
-                    return renderPlaceholderCard(placeholderSlot, cat);
-                  })}
-                </div>
+                  <span>Enquire about {activeCategoryMeta.title}</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
               </div>
-            )}
-          </div>
-        ) : activeCategoryMeta ? (
-          /* Single Category Filtered View */
-          <div className="mt-12">
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
-                  {activeCategoryMeta.title}
-                </h3>
-                <p className="mt-1 text-sm text-ink-secondary">
-                  {activeCategoryMeta.shortDescription}
-                </p>
-              </div>
-              <Link
-                href="/#contact"
-                onClick={(e) =>
-                  handleSectionAnchorClick(e, "/#contact", () =>
-                    dispatchEnquiryServiceSelect(activeCategoryMeta.categoryKey)
-                  )
-                }
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
-              >
-                <span>Enquire about {activeCategoryMeta.title}</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-            </div>
 
-            {singleCategorySlots.some(
-              (s) => Boolean(s.imageSrc) && !s.isPlaceholder
-            ) ? (
-              activeCategoryMeta.categoryKey === STEEL_LORRY_KEY ? (
-                renderSteelLorryGallery(singleCategorySlots)
-              ) : activeCategoryMeta.galleryLayout === "portrait-grid" ? (
-                renderPortraitStudioGrid(
-                  singleCategorySlots,
-                  activeCategoryMeta.categoryKey
+              {singleCategorySlots.some(
+                (s) => Boolean(s.imageSrc) && !s.isPlaceholder
+              ) ? (
+                activeCategoryMeta.categoryKey === STEEL_LORRY_KEY ? (
+                  renderSteelLorryGallery(singleCategorySlots)
+                ) : activeCategoryMeta.galleryLayout === "portrait-grid" ? (
+                  renderPortraitStudioGrid(
+                    singleCategorySlots,
+                    activeCategoryMeta.categoryKey
+                  )
+                ) : (
+                  renderMasonryGrid(
+                    singleCategorySlots,
+                    singleCategorySlots,
+                    activeCategoryMeta.categoryKey
+                  )
                 )
               ) : (
-                renderMasonryGrid(
-                  singleCategorySlots,
-                  singleCategorySlots,
-                  activeCategoryMeta.categoryKey
-                )
-              )
-            ) : (
-              <div className="max-w-2xl">
-                {singleCategorySlots[0] &&
-                  renderPlaceholderCard(
-                    singleCategorySlots[0],
-                    activeCategoryMeta
-                  )}
-              </div>
-            )}
-          </div>
-        ) : null}
+                <div className="max-w-2xl">
+                  {singleCategorySlots[0] &&
+                    renderPlaceholderCard(
+                      singleCategorySlots[0],
+                      activeCategoryMeta
+                    )}
+                </div>
+              )}
+            </div>
+          ) : null}
+        </div>
       </Container>
 
       <ImageLightbox
@@ -590,6 +626,6 @@ export function ProjectsSection({
           )
         }
       />
-    </section>
+    </GsapSection>
   );
 }

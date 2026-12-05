@@ -16,21 +16,45 @@ const SECTION_IDS = [
   "about",
   "services",
   "projects",
+  "process",
   "why-choose-us",
   "contact",
 ] as const;
 
 /**
- * Single-tier sticky header on crisp white with the official company emblem
- * sitting directly on the surface, active section hairline markers, and
- * direct 1-tap Call and WhatsApp actions on mobile and desktop.
+ * Adaptive cinematic navigation header:
+ * - Matte charcoal over the dark Hero stage for seamless architectural depth
+ * - Transitions cleanly to crisp white with subtle hairline rule once scrolled
+ *   into the light editorial sections
+ * - Always provides direct 1-tap Call, WhatsApp, and Menu access on mobile
  */
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [isOverHero, setIsOverHero] = useState(true);
   const prefersReducedMotion = useReducedMotion();
 
   useScrollLock(mobileMenuOpen);
+
+  useEffect(() => {
+    const updateHeaderTheme = () => {
+      const heroEl = document.getElementById("home");
+      if (!heroEl) {
+        setIsOverHero(false);
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      setIsOverHero(rect.bottom > 88);
+    };
+
+    updateHeaderTheme();
+    window.addEventListener("scroll", updateHeaderTheme, { passive: true });
+    window.addEventListener("resize", updateHeaderTheme, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeaderTheme);
+      window.removeEventListener("resize", updateHeaderTheme);
+    };
+  }, []);
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -44,11 +68,12 @@ export function Navbar() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+          const id = visible[0].target.id;
+          setActiveSection(id === "why-choose-us" ? "process" : id);
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
+        rootMargin: "-22% 0px -58% 0px",
         threshold: [0.05, 0.25, 0.5],
       }
     );
@@ -78,13 +103,22 @@ export function Navbar() {
     mapsDirectionsHref,
   } = siteConfig.contact;
 
+  const darkChrome = isOverHero && !mobileMenuOpen;
+
   return (
-    <header className="sticky top-0 z-50 border-b border-workshop-rule bg-workshop-white">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-colors duration-200",
+        darkChrome
+          ? "border-white/10 bg-charcoal-950 text-ink-dark-primary"
+          : "border-workshop-rule bg-workshop-white text-ink-primary"
+      )}
+    >
       <Container>
-        <div className="flex h-16 items-center justify-between gap-3 sm:h-[72px] lg:gap-6">
-          {/* Official Brand Lockup — unboxed silver emblem on crisp white */}
+        <div className="flex h-16 items-center justify-between gap-2 sm:h-[72px] lg:gap-6">
+          {/* Official Brand Lockup */}
           <BrandLogo
-            theme="light"
+            theme={darkChrome ? "dark" : "light"}
             size="sm"
             showTagline={false}
             compactMobile
@@ -109,9 +143,13 @@ export function Navbar() {
                   onClick={(e) => handleSectionAnchorClick(e, item.href)}
                   className={cn(
                     "relative inline-flex h-16 items-center px-3 text-sm font-medium transition-colors duration-150 sm:h-[72px] xl:px-3.5",
-                    isActive
-                      ? "text-ink-primary"
-                      : "text-ink-secondary hover:text-ink-primary"
+                    darkChrome
+                      ? isActive
+                        ? "text-white"
+                        : "text-ink-dark-secondary hover:text-white"
+                      : isActive
+                        ? "text-ink-primary"
+                        : "text-ink-secondary hover:text-ink-primary"
                   )}
                 >
                   <span>{item.label}</span>
@@ -130,10 +168,18 @@ export function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href={telephoneHref}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm font-medium tabular-nums text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+              className={cn(
+                "inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm font-medium tabular-nums transition-colors duration-150",
+                darkChrome
+                  ? "text-ink-dark-secondary hover:text-white"
+                  : "text-ink-secondary hover:text-ink-primary"
+              )}
             >
               <Phone
-                className="h-4 w-4 shrink-0 text-ink-muted"
+                className={cn(
+                  "h-4 w-4 shrink-0",
+                  darkChrome ? "text-ink-dark-muted" : "text-ink-muted"
+                )}
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -157,13 +203,25 @@ export function Navbar() {
           </div>
 
           {/* Mobile & Tablet Direct Call + WhatsApp + Menu */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 xs:gap-2 lg:hidden">
             <a
               href={telephoneHref}
               aria-label={`Call ${telephone}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-workshop-rule bg-workshop-white text-ink-primary transition-colors duration-150 hover:bg-workshop-concrete sm:w-auto sm:gap-2 sm:px-3"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150 sm:w-auto sm:gap-2 sm:px-3",
+                darkChrome
+                  ? "border-white/15 bg-charcoal-900 text-white hover:bg-charcoal-850"
+                  : "border-workshop-rule bg-workshop-white text-ink-primary hover:bg-workshop-concrete"
+              )}
             >
-              <Phone className="h-4 w-4 shrink-0 text-ink-secondary" strokeWidth={1.5} aria-hidden="true" />
+              <Phone
+                className={cn(
+                  "h-4 w-4 shrink-0",
+                  darkChrome ? "text-ink-dark-secondary" : "text-ink-secondary"
+                )}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <span className="hidden text-sm font-medium sm:inline">Call</span>
             </a>
 
@@ -172,9 +230,13 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Message on WhatsApp"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-forge-600 px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
+              className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-lg bg-forge-600 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700 xs:w-auto xs:px-3"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <MessageCircle
+                className="h-4 w-4 shrink-0"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <span className="hidden xs:inline">WhatsApp</span>
             </a>
 
@@ -184,7 +246,12 @@ export function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-workshop-rule bg-workshop-white text-ink-primary transition-colors duration-150 hover:bg-workshop-concrete"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150",
+                darkChrome
+                  ? "border-white/15 bg-charcoal-900 text-white hover:bg-charcoal-850"
+                  : "border-workshop-rule bg-workshop-white text-ink-primary hover:bg-workshop-concrete"
+              )}
             >
               {mobileMenuOpen ? (
                 <X className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
@@ -207,7 +274,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 top-16 z-40 bg-charcoal-950/40 sm:top-[72px] lg:hidden"
+              className="fixed inset-0 top-16 z-40 bg-charcoal-950/55 sm:top-[72px] lg:hidden"
               aria-hidden="true"
             />
             <motion.nav
@@ -221,7 +288,7 @@ export function Navbar() {
                 duration: prefersReducedMotion ? 0 : 0.2,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-workshop-rule bg-workshop-white sm:top-[72px] sm:max-h-[calc(100dvh-4.5rem)] lg:hidden"
+              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-workshop-rule bg-workshop-white text-ink-primary sm:top-[72px] sm:max-h-[calc(100dvh-4.5rem)] lg:hidden"
             >
               <Container className="py-5">
                 <ul className="divide-y divide-workshop-rule-subtle">
@@ -260,13 +327,13 @@ export function Navbar() {
                 </ul>
 
                 <div className="mt-5 space-y-3 border-t border-workshop-rule pt-5">
-                  <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2">
+                  <div className="mx-auto flex max-w-sm flex-col gap-2.5 xs:max-w-none xs:grid xs:grid-cols-2">
                     <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-forge-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-forge-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
                     >
                       <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                       <span>WhatsApp us</span>
@@ -274,14 +341,14 @@ export function Navbar() {
                     <a
                       href={telephoneHref}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 text-sm font-medium tabular-nums text-ink-primary transition-colors duration-150 hover:bg-workshop-concrete"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 text-sm font-medium tabular-nums text-ink-primary transition-colors duration-150 hover:bg-workshop-concrete"
                     >
                       <Phone className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
                       <span>{telephone}</span>
                     </a>
                   </div>
 
-                  <div className="flex flex-col gap-2 pt-1 text-sm text-ink-secondary">
+                  <div className="flex flex-col gap-1.5 pt-1 text-sm text-ink-secondary">
                     <a
                       href={emailHref}
                       onClick={() => setMobileMenuOpen(false)}
@@ -298,7 +365,9 @@ export function Navbar() {
                       className="inline-flex min-h-10 items-center gap-2.5 hover:text-ink-primary"
                     >
                       <MapPin className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-                      <span>{shortLocation}, {siteConfig.country}</span>
+                      <span>
+                        {shortLocation}, {siteConfig.country}
+                      </span>
                     </a>
                   </div>
                 </div>

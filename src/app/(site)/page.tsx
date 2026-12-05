@@ -1,7 +1,8 @@
 import { HeroSection, type HeroFeaturePhoto } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
+import { AboutSection, type WorkshopStripPhoto } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { WorkProcessSection } from "@/components/sections/WorkProcessSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { getPortfolio, type PortfolioData } from "@/lib/portfolio/getPortfolio";
@@ -16,8 +17,7 @@ export const revalidate = 300;
  * Picks the best suitable published Steel Lorry Body photograph from the live
  * Supabase CMS (preferring featured, completed, landscape photographs so the
  * hero frame preserves natural proportions without awkward cropping).
- * Returns `null` when no suitable CMS photo is available so HeroSection falls
- * back cleanly to the authentic `workshop-interior.png` photograph.
+ * Falls back cleanly to `null` so HeroSection renders `workshop-interior.png`.
  */
 function selectHeroSteelLorryPhoto(portfolio: PortfolioData): HeroFeaturePhoto | null {
   if (portfolio.source !== "cms") {
@@ -51,18 +51,51 @@ function selectHeroSteelLorryPhoto(portfolio: PortfolioData): HeroFeaturePhoto |
 }
 
 /**
+ * Selects up to 3 real landscape workshop-fabrication photographs from the live
+ * Supabase CMS for the About & Workshop editorial strip.
+ */
+function selectWorkshopFabricationPhotos(
+  portfolio: PortfolioData
+): readonly WorkshopStripPhoto[] {
+  if (portfolio.source !== "cms") {
+    return [];
+  }
+
+  return portfolio.slots
+    .filter(
+      (slot): slot is typeof slot & { readonly imageSrc: string } =>
+        slot.stage === "fabrication" &&
+        !slot.isPlaceholder &&
+        Boolean(slot.imageSrc) &&
+        (slot.width ?? 0) > (slot.height ?? 0)
+    )
+    .slice(0, 3)
+    .map((slot) => ({
+      id: slot.id,
+      src: slot.imageSrc,
+      alt: slot.imageAlt,
+      width: slot.width ?? 1600,
+      height: slot.height ?? 1200,
+      title: slot.title,
+      summary: slot.summary,
+    }));
+}
+
+/**
  * Official customer-facing homepage for H.P. Smart Steel Door (Pvt) Ltd.
  */
 export default async function HomePage() {
   const portfolio = await getPortfolio();
   const heroPhoto = selectHeroSteelLorryPhoto(portfolio);
+  const workshopPhotos = selectWorkshopFabricationPhotos(portfolio);
 
   return (
     <>
       <HeroSection divisions={portfolio.divisions} heroPhoto={heroPhoto} />
-      <AboutSection />
+      <AboutSection workshopPhotos={workshopPhotos} />
       <ServicesSection divisions={portfolio.divisions} />
       <ProjectsSection slots={portfolio.slots} />
+      <WorkProcessSection />
       <WhyChooseUsSection />
       <ContactSection />
     </>

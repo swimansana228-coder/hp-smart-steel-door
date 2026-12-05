@@ -112,6 +112,7 @@ export interface ContactDetailsConfig {
   readonly mapsEmbedSrc: string;
   readonly shortLocation: string;
   readonly mapsDirectionsHref: string;
+  readonly facebookHref?: string;
   readonly operatingHours: string | null;
   /** Set `true` only once a tested server/email form backend is active */
   readonly isFormBackendActive: boolean;

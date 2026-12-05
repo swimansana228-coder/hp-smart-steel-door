@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --surface-dark: #141619;
-    --surface-elevated: #1b1e23;
-    --surface-light: #f4f5f6;
+    --surface-dark: #0a0c0f;
+    --surface-elevated: #12151b;
+    --surface-light: #f4f5f7;
     --surface-white: #ffffff;
-    --text-on-dark: #f4f5f6;
-    --text-muted-dark: #8b94a2;
-    --text-on-light: #141619;
-    --text-muted-light: #66707d;
+    --text-on-dark: #f4f6f9;
+    --text-muted-dark: #8b94a3;
+    --text-on-light: #111318;
+    --text-muted-light: #646e7c;
     --accent-forge: #ea580c;
   }
 

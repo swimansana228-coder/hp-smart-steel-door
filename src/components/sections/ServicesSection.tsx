@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Check, Expand, Layers } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type {
@@ -12,6 +11,7 @@ import type {
   ServiceShowcase,
 } from "@/types";
 import { Container } from "@/components/layout/Container";
+import { GsapSection } from "@/components/motion/GsapMotion";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -24,9 +24,13 @@ import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 /**
- * Editorial Services showcase rendering the three official manufacturing categories
- * (Steel Lorry Bodies, Aluminium Lorry Bodies, Bathroom Doors) with aspect-faithful
- * CMS photography and clean mobile-first actions.
+ * Three Visually Distinctive Manufacturing Categories:
+ * 1. Steel Lorry Bodies   — Full-width dark cinema stage + side/bottom switcher + editorial bottom spec row
+ * 2. Aluminium Lorry Bodies — Asymmetric concrete & dark charcoal architectural specification split
+ * 3. Bathroom Doors        — Gallery-grade vertical 3:4 portrait triptych studio composition
+ *
+ * Every category preserves centered, equal-width stacked mobile CTA alignment and
+ * automatically upgrades to real photographs whenever published in Supabase CMS.
  */
 export function ServicesSection({
   divisions: divisionsProp,
@@ -34,7 +38,6 @@ export function ServicesSection({
   readonly divisions?: readonly ServiceShowcase[];
 } = {}) {
   const divisions = divisionsProp ?? siteConfig.divisions;
-  const prefersReducedMotion = useReducedMotion();
   const [activePhotoByService, setActivePhotoByService] = useState<
     Record<string, number>
   >({});
@@ -45,7 +48,7 @@ export function ServicesSection({
   } | null>(null);
 
   return (
-    <section
+    <GsapSection
       id="services"
       className="border-b border-workshop-rule bg-workshop-concrete text-ink-primary"
     >
@@ -53,15 +56,15 @@ export function ServicesSection({
       <div className="border-b border-workshop-rule pt-20 pb-10 sm:pt-24 sm:pb-12">
         <Container>
           <SectionHeader
-            eyebrow="Our services"
-            title="Three core manufacturing categories"
-            description="Custom steel lorry bodies, aluminium lorry bodies, and framed bathroom doors built directly in our workshop."
+            eyebrow="Manufacturing categories"
+            title="Three dedicated product divisions"
+            description="Custom commercial steel lorry bodies, aluminium lorry bodies, and framed bathroom doors built directly in our Yakkatuwa workshop."
             theme="light"
-            align="split"
+            align="editorial"
           />
 
-          {/* Quick-Jump Category Links */}
-          <div className="no-scrollbar -mx-4 mt-8 flex items-center gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+          {/* Quick-Jump Category Index */}
+          <div className="no-scrollbar -mx-4 mt-8 flex items-center gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0 lg:pl-[33.333%]">
             {divisions.map((division) => (
               <Link
                 key={division.id}
@@ -81,13 +84,15 @@ export function ServicesSection({
         </Container>
       </div>
 
-      {/* Alternating Service Chapters */}
+      {/* Distinct Category Chapters */}
       <div className="divide-y divide-workshop-rule">
-        {divisions.map((service, idx) => {
-          const isEven = idx % 2 === 1;
+        {divisions.map((service) => {
           const hasConfirmedRealImage = Boolean(
             service.image && !service.image.isTemporaryVisual
           );
+          const isSteelLorry = service.categoryKey === "steel-lorry-bodies";
+          const isBathroomDoors = service.categoryKey === "bathroom-doors";
+
           const isPortraitShowcase =
             service.galleryLayout === "portrait-grid" &&
             hasConfirmedRealImage &&
@@ -102,106 +107,41 @@ export function ServicesSection({
             service.featuredPhotos ??
             (service.image
               ? [
-                {
-                  id: service.id,
-                  src: service.image.src,
-                  alt: service.image.alt,
-                  width: service.image.width,
-                  height: service.image.height,
-                  categoryLabel: service.title,
-                  title: service.heading,
-                },
-              ]
+                  {
+                    id: service.id,
+                    src: service.image.src,
+                    alt: service.image.alt,
+                    width: service.image.width,
+                    height: service.image.height,
+                    categoryLabel: service.title,
+                    title: service.heading,
+                  },
+                ]
               : []);
 
           const selectedIdx = activePhotoByService[service.id] ?? 0;
           const activeStagePhoto = lightboxItems[selectedIdx] ?? lightboxItems[0];
 
-          return (
-            <article
-              key={service.id}
-              id={`service-${service.id}`}
-              className={cn(
-                "py-16 sm:py-20 lg:py-24",
-                isEven ? "bg-workshop-concrete" : "bg-workshop-white"
-              )}
-            >
-              <Container>
-                <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                  {/* Visual Column (7 cols, alternates side) */}
+          /* ==================================================================
+           * CHAPTER 01: STEEL LORRY BODIES — Wide Cinema Stage + Editorial Row
+           * ================================================================== */
+          if (isSteelLorry) {
+            return (
+              <article
+                key={service.id}
+                id={`service-${service.id}`}
+                className="bg-workshop-white py-16 sm:py-20 lg:py-24"
+              >
+                <Container>
+                  {/* Top Dark Cinema Showcase Frame */}
                   <div
-                    className={cn(
-                      "min-w-0 lg:col-span-7",
-                      isEven ? "lg:order-2" : "lg:order-1"
-                    )}
+                    data-gsap="fade"
+                    className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 text-ink-dark-primary sm:p-3.5"
                   >
-                    <div
-                      className={cn(
-                        "overflow-hidden rounded-2xl border border-workshop-rule p-2",
-                        isEven ? "bg-workshop-white" : "bg-workshop-concrete"
-                      )}
-                    >
-                      {/* Case A: Portrait Triptych Showcase (Bathroom Doors — zero cropping) */}
-                      {isPortraitShowcase && service.featuredPhotos ? (
-                        <div>
-                          <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                            {service.featuredPhotos
-                              .slice(0, 3)
-                              .map((photo, pIdx) => (
-                                <button
-                                  key={photo.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setLightboxState({
-                                      items: lightboxItems,
-                                      index: pIdx,
-                                      serviceKey: service.categoryKey,
-                                    })
-                                  }
-                                  aria-label={`View full screen: ${photo.title}`}
-                                  className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg bg-charcoal-950 ring-1 ring-workshop-rule transition-[box-shadow,border-color] duration-150 hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
-                                >
-                                  <Image
-                                    src={photo.src}
-                                    alt={photo.alt}
-                                    fill
-                                    sizes="(max-width: 1024px) 31vw, 19vw"
-                                    className="object-contain p-1"
-                                  />
-                                </button>
-                              ))}
-                          </div>
-
-                          <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
-                            <span className="text-xs tabular-nums text-ink-muted">
-                              Showing 3 of {service.featuredPhotos.length}{" "}
-                              {service.title.toLowerCase()}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setLightboxState({
-                                  items: lightboxItems,
-                                  index: 0,
-                                  serviceKey: service.categoryKey,
-                                })
-                              }
-                              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:text-forge-600"
-                            >
-                              <Expand
-                                className="h-4 w-4 text-ink-muted"
-                                strokeWidth={1.5}
-                                aria-hidden="true"
-                              />
-                              <span>
-                                View all {service.featuredPhotos.length} photos
-                              </span>
-                            </button>
-                          </div>
-                        </div>
-                      ) : hasConfirmedRealImage && activeStagePhoto ? (
-                        /* Case B: Aspect-Faithful Photo Stage + 4-Photo Switcher (Steel Lorry Bodies) */
-                        <div>
+                    {hasConfirmedRealImage && activeStagePhoto ? (
+                      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+                        {/* Main 4:3 / 16:10 Flagship Stage */}
+                        <div className="min-w-0 lg:col-span-9">
                           <button
                             type="button"
                             onClick={() =>
@@ -212,44 +152,31 @@ export function ServicesSection({
                               })
                             }
                             aria-label={`View full screen: ${activeStagePhoto.title}`}
-                            className="block w-full overflow-hidden rounded-lg bg-charcoal-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                            className="block w-full overflow-hidden rounded-xl bg-charcoal-900 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
                           >
-                            <div className="relative aspect-[4/3] w-full overflow-hidden">
-                              <AnimatePresence mode="wait">
-                                <motion.div
-                                  key={activeStagePhoto.id}
-                                  initial={
-                                    prefersReducedMotion
-                                      ? { opacity: 1 }
-                                      : { opacity: 0 }
-                                  }
-                                  animate={{ opacity: 1 }}
-                                  exit={{ opacity: 0 }}
-                                  transition={{
-                                    duration: prefersReducedMotion ? 0 : 0.18,
-                                  }}
-                                  className="absolute inset-0"
-                                >
-                                  <Image
-                                    src={activeStagePhoto.src}
-                                    alt={activeStagePhoto.alt}
-                                    fill
-                                    sizes="(max-width: 1024px) 100vw, 56vw"
-                                    className={cn(
-                                      activeStagePhoto.height >
-                                        activeStagePhoto.width
-                                        ? "bg-charcoal-950 object-contain p-2"
-                                        : "object-contain bg-charcoal-950 sm:object-cover sm:object-center"
-                                    )}
-                                  />
-                                </motion.div>
-                              </AnimatePresence>
+                            <div
+                              data-gsap="mask"
+                              className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]"
+                            >
+                              <Image
+                                key={activeStagePhoto.id}
+                                src={activeStagePhoto.src}
+                                alt={activeStagePhoto.alt}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 72vw"
+                                className={cn(
+                                  "transition-opacity duration-200",
+                                  activeStagePhoto.height >
+                                    activeStagePhoto.width
+                                    ? "bg-charcoal-950 object-contain p-2"
+                                    : "object-cover object-center"
+                                )}
+                              />
                             </div>
                           </button>
 
-                          {/* Clean Caption Row Below Photo */}
-                          <div className="flex items-center justify-between gap-3 px-2 py-3">
-                            <p className="min-w-0 truncate text-sm font-medium text-ink-primary">
+                          <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                            <p className="min-w-0 truncate text-sm font-medium text-white">
                               {activeStagePhoto.title}
                             </p>
                             <button
@@ -261,94 +188,345 @@ export function ServicesSection({
                                   serviceKey: service.categoryKey,
                                 })
                               }
-                              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+                              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-dark-secondary transition-colors duration-150 hover:text-white"
                             >
                               <Expand
-                                className="h-4 w-4 text-ink-muted"
+                                className="h-4 w-4 text-ink-dark-muted"
                                 strokeWidth={1.5}
                                 aria-hidden="true"
                               />
                               <span>Full screen</span>
                             </button>
                           </div>
+                        </div>
 
-                          {hasLandscapeSwitcher && service.featuredPhotos && (
+                        {/* Vertical Switcher on lg+, Balanced Horizontal Strip below lg */}
+                        {hasLandscapeSwitcher && service.featuredPhotos && (
+                          <div
+                            className={cn(
+                              "grid gap-2 lg:col-span-3 lg:flex lg:flex-col lg:justify-between",
+                              service.featuredPhotos.length === 2
+                                ? "grid-cols-2"
+                                : service.featuredPhotos.length === 3
+                                  ? "grid-cols-3"
+                                  : "grid-cols-4"
+                            )}
+                          >
+                            {service.featuredPhotos.map((photo, subIdx) => {
+                              const isCurrent = selectedIdx === subIdx;
+                              return (
+                                <button
+                                  key={photo.id}
+                                  type="button"
+                                  onClick={() =>
+                                    setActivePhotoByService((prev) => ({
+                                      ...prev,
+                                      [service.id]: subIdx,
+                                    }))
+                                  }
+                                  aria-pressed={isCurrent}
+                                  aria-label={`Preview build ${subIdx + 1}: ${photo.title}`}
+                                  className={cn(
+                                    "relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-charcoal-900 transition-opacity duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 lg:flex-1",
+                                    isCurrent
+                                      ? "opacity-100 ring-2 ring-forge-500"
+                                      : "opacity-60 ring-1 ring-white/10 hover:opacity-100"
+                                  )}
+                                >
+                                  <Image
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    fill
+                                    sizes="(max-width: 1024px) 32vw, 22vw"
+                                    className="object-cover object-center"
+                                  />
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="min-h-[260px] overflow-hidden rounded-xl sm:aspect-[16/9]">
+                        <ProjectPlaceholderVisual
+                          schematicType={service.schematicType}
+                          slotCode={service.placeholderCodePrefix}
+                          categoryLabel={service.title}
+                          theme="dark"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Bottom Editorial Narrative + Spec Row */}
+                  <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+                    <div className="lg:col-span-7">
+                      <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
+                        <span
+                          aria-hidden="true"
+                          className="h-[2px] w-6 shrink-0 bg-forge-500"
+                        />
+                        <span>{service.title}</span>
+                      </div>
+
+                      <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-ink-primary sm:text-3xl lg:text-[2.1rem]">
+                        {service.heading}
+                      </h3>
+
+                      <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+                        {service.description}
+                      </p>
+
+                      {/* Centered, equal-width stacked mobile CTA buttons (Part 8 explicit focus) */}
+                      <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
+                        <Button
+                          href="/#contact"
+                          variant="primary"
+                          size="lg"
+                          className="w-full sm:w-auto"
+                          onClick={() =>
+                            dispatchEnquiryServiceSelect(service.categoryKey)
+                          }
+                        >
+                          <span>Enquire now</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        </Button>
+
+                        <Button
+                          href="/#projects"
+                          variant="secondary"
+                          size="lg"
+                          className="w-full sm:w-auto"
+                          onClick={() =>
+                            dispatchProjectCategorySelect(service.categoryKey)
+                          }
+                        >
+                          <Layers
+                            className="h-4 w-4 shrink-0 text-ink-muted"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                          <span className="sm:hidden">View portfolio</span>
+                          <span className="hidden sm:inline">
+                            {`View ${service.title}`}
+                          </span>
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 lg:pt-8">
+                      <p className="text-xs font-medium text-ink-muted">
+                        Fabrication scope
+                      </p>
+                      <ul className="mt-3 divide-y divide-workshop-rule-subtle border-y border-workshop-rule">
+                        {service.applications.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-ink-secondary"
+                          >
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Container>
+              </article>
+            );
+          }
+
+          /* ==================================================================
+           * CHAPTER 03: BATHROOM DOORS — Gallery-Grade Vertical 3:4 Triptych
+           * ================================================================== */
+          if (isBathroomDoors) {
+            return (
+              <article
+                key={service.id}
+                id={`service-${service.id}`}
+                className="bg-workshop-white py-16 sm:py-20 lg:py-24"
+              >
+                <Container>
+                  <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                    {/* Left Narrative Column (4 cols) */}
+                    <div className="min-w-0 lg:col-span-4">
+                      <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
+                        <span
+                          aria-hidden="true"
+                          className="h-[2px] w-6 shrink-0 bg-forge-500"
+                        />
+                        <span>{service.title}</span>
+                      </div>
+
+                      <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-ink-primary sm:text-3xl">
+                        {service.heading}
+                      </h3>
+
+                      <p className="mt-4 text-base leading-relaxed text-ink-secondary">
+                        {service.description}
+                      </p>
+
+                      <ul className="mt-6 divide-y divide-workshop-rule-subtle border-y border-workshop-rule">
+                        {service.applications.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 py-3 text-sm leading-relaxed text-ink-secondary"
+                          >
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
+                        <Button
+                          href="/#contact"
+                          variant="primary"
+                          size="md"
+                          className="w-full sm:w-auto"
+                          onClick={() =>
+                            dispatchEnquiryServiceSelect(service.categoryKey)
+                          }
+                        >
+                          <span>Enquire now</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        </Button>
+
+                        <Button
+                          href="/#projects"
+                          variant="secondary"
+                          size="md"
+                          className="w-full sm:w-auto"
+                          onClick={() =>
+                            dispatchProjectCategorySelect(service.categoryKey)
+                          }
+                        >
+                          <Layers
+                            className="h-4 w-4 shrink-0 text-ink-muted"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                          <span className="sm:hidden">View portfolio</span>
+                          <span className="hidden sm:inline">
+                            {`View ${service.title}`}
+                          </span>
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Right Studio Vertical Portrait Triptych (8 cols) */}
+                    <div className="min-w-0 lg:col-span-8">
+                      <div
+                        data-gsap="fade"
+                        className="overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-concrete p-2.5 sm:p-3.5"
+                      >
+                        {isPortraitShowcase && service.featuredPhotos ? (
+                          <>
                             <div
-                              className={cn(
-                                "grid gap-2 border-t border-workshop-rule pt-2",
-                                service.featuredPhotos.length === 2
-                                  ? "grid-cols-2"
-                                  : service.featuredPhotos.length === 3
-                                    ? "grid-cols-3"
-                                    : "grid-cols-4"
-                              )}
+                              data-gsap="stagger-group"
+                              className="grid grid-cols-3 gap-2 sm:gap-3"
                             >
-                              {service.featuredPhotos.map((photo, subIdx) => {
-                                const isCurrent = selectedIdx === subIdx;
-                                return (
+                              {service.featuredPhotos
+                                .slice(0, 3)
+                                .map((photo, pIdx) => (
                                   <button
                                     key={photo.id}
                                     type="button"
+                                    data-gsap="stagger-item"
                                     onClick={() =>
-                                      setActivePhotoByService((prev) => ({
-                                        ...prev,
-                                        [service.id]: subIdx,
-                                      }))
+                                      setLightboxState({
+                                        items: lightboxItems,
+                                        index: pIdx,
+                                        serviceKey: service.categoryKey,
+                                      })
                                     }
-                                    aria-pressed={isCurrent}
-                                    aria-label={`Preview build ${subIdx + 1}: ${photo.title}`}
-                                    className={cn(
-                                      "relative aspect-[4/3] overflow-hidden rounded-lg bg-charcoal-950 transition-opacity duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500",
-                                      isCurrent
-                                        ? "opacity-100 ring-2 ring-forge-500"
-                                        : "opacity-65 ring-1 ring-workshop-rule hover:opacity-100"
-                                    )}
+                                    aria-label={`View full screen: ${photo.title}`}
+                                    className="group relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-xl bg-charcoal-950 ring-1 ring-workshop-rule transition-[box-shadow,border-color] duration-150 hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
                                   >
                                     <Image
                                       src={photo.src}
                                       alt={photo.alt}
                                       fill
-                                      sizes="(max-width: 1024px) 24vw, 14vw"
-                                      className="object-cover object-center"
+                                      sizes="(max-width: 1024px) 31vw, 22vw"
+                                      className="object-contain p-1 transition-transform duration-300 group-hover:scale-[1.02]"
                                     />
                                   </button>
-                                );
-                              })}
+                                ))}
                             </div>
-                          )}
-                        </div>
-                      ) : service.image ? (
-                        /* Case C: Fallback single image */
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-charcoal-950">
-                          <Image
-                            src={service.image.src}
-                            alt={service.image.alt}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 56vw"
-                            className="object-cover object-center"
-                          />
-                        </div>
-                      ) : (
-                        /* Case D: Dignified Specification Plate when awaiting CMS photographs */
-                        <div className="min-h-[260px] overflow-hidden rounded-lg sm:aspect-[16/10]">
-                          <ProjectPlaceholderVisual
-                            schematicType={service.schematicType}
-                            slotCode={service.placeholderCodePrefix}
-                            categoryLabel={service.title}
-                            statusLabel="Photographs coming soon"
-                          />
-                        </div>
-                      )}
+
+                            <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
+                              <span className="text-xs tabular-nums text-ink-muted">
+                                Showing 3 of {service.featuredPhotos.length}{" "}
+                                {service.title.toLowerCase()}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setLightboxState({
+                                    items: lightboxItems,
+                                    index: 0,
+                                    serviceKey: service.categoryKey,
+                                  })
+                                }
+                                className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:text-forge-600"
+                              >
+                                <Expand
+                                  className="h-4 w-4 text-ink-muted"
+                                  strokeWidth={1.5}
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  View all {service.featuredPhotos.length} photos
+                                </span>
+                              </button>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="min-h-[280px] overflow-hidden rounded-xl sm:aspect-[16/10]">
+                            <ProjectPlaceholderVisual
+                              schematicType={service.schematicType}
+                              slotCode={service.placeholderCodePrefix}
+                              categoryLabel={service.title}
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
+                </Container>
+              </article>
+            );
+          }
 
-                  {/* Narrative Column (5 cols, alternates side) */}
-                  <div
-                    className={cn(
-                      "min-w-0 lg:col-span-5",
-                      isEven ? "lg:order-1" : "lg:order-2"
-                    )}
-                  >
+          /* ==================================================================
+           * CHAPTER 02: ALUMINIUM LORRY BODIES — Asymmetric Dual-Tone Split
+           * ================================================================== */
+          return (
+            <article
+              key={service.id}
+              id={`service-${service.id}`}
+              className="bg-workshop-concrete py-16 sm:py-20 lg:py-24"
+            >
+              <Container>
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                  {/* Left Narrative Column (5 cols) */}
+                  <div className="min-w-0 lg:col-span-5">
                     <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
                       <span
                         aria-hidden="true"
@@ -365,7 +543,6 @@ export function ServicesSection({
                       {service.description}
                     </p>
 
-                    {/* Key Applications */}
                     <ul className="mt-6 divide-y divide-workshop-rule-subtle border-y border-workshop-rule">
                       {service.applications.map((item) => (
                         <li
@@ -382,8 +559,7 @@ export function ServicesSection({
                       ))}
                     </ul>
 
-                    {/* Category CTAs: stacked equal width on mobile, inline row on sm+ */}
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
                       <Button
                         href="/#contact"
                         variant="primary"
@@ -394,7 +570,11 @@ export function ServicesSection({
                         }
                       >
                         <span>Enquire now</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
                       </Button>
 
                       <Button
@@ -411,17 +591,75 @@ export function ServicesSection({
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />
-                        {hasConfirmedRealImage ? (
-                          <>
-                            <span className="sm:hidden">View portfolio</span>
-                            <span className="hidden sm:inline">
-                              {`View ${service.title}`}
-                            </span>
-                          </>
-                        ) : (
-                          <span>View in portfolio</span>
-                        )}
+                        <span>View in portfolio</span>
                       </Button>
+                    </div>
+                  </div>
+
+                  {/* Right Visual Stage (7 cols): Dark Charcoal Architectural Spec Plate or Live Photos */}
+                  <div className="min-w-0 lg:col-span-7">
+                    <div
+                      data-gsap="fade"
+                      className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 sm:p-3"
+                    >
+                      {hasConfirmedRealImage && activeStagePhoto ? (
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxState({
+                                items: lightboxItems,
+                                index: selectedIdx,
+                                serviceKey: service.categoryKey,
+                              })
+                            }
+                            aria-label={`View full screen: ${activeStagePhoto.title}`}
+                            className="block w-full overflow-hidden rounded-xl bg-charcoal-900 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                          >
+                            <div
+                              data-gsap="mask"
+                              className="relative aspect-[4/3] w-full overflow-hidden"
+                            >
+                              <Image
+                                src={activeStagePhoto.src}
+                                alt={activeStagePhoto.alt}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 56vw"
+                                className="object-cover object-center"
+                              />
+                            </div>
+                          </button>
+                          <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1 text-white">
+                            <p className="min-w-0 truncate text-sm font-medium">
+                              {activeStagePhoto.title}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setLightboxState({
+                                  items: lightboxItems,
+                                  index: selectedIdx,
+                                  serviceKey: service.categoryKey,
+                                })
+                              }
+                              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-dark-secondary hover:text-white"
+                            >
+                              <Expand className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                              <span>Full screen</span>
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="overflow-hidden rounded-xl border border-white/10">
+                          <ProjectPlaceholderVisual
+                            schematicType={service.schematicType}
+                            slotCode={service.placeholderCodePrefix}
+                            categoryLabel={service.title}
+                            statusLabel="Custom built to vehicle chassis"
+                            theme="dark"
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -442,6 +680,6 @@ export function ServicesSection({
           )
         }
       />
-    </section>
+    </GsapSection>
   );
 }

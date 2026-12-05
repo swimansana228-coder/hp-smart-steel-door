@@ -18,27 +18,27 @@ interface BrandLogoProps {
 }
 
 const emblemSizes: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "h-9 w-auto",
+  sm: "h-8 sm:h-9 w-auto",
   md: "h-11 w-auto",
   lg: "h-14 sm:h-16 w-auto",
 };
 
 const darkPlatePadding: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "px-2 py-1.5",
+  sm: "px-1.5 py-1 sm:px-2 sm:py-1.5",
   md: "px-2.5 py-2",
   lg: "px-3 py-2.5",
 };
 
 const titleSizes: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  sm: "text-sm",
+  sm: "text-xs xs:text-sm",
   md: "text-base",
   lg: "text-lg sm:text-xl",
 };
 
 /**
  * Renders the official H.P. Smart Steel Door (Pvt) Ltd. emblem with exact original
- * geometry and proportions. On light surfaces the emblem sits directly on the canvas;
- * on dark surfaces it rests on a flat solid white mounting plate for contrast.
+ * geometry and proportions. Sits directly on crisp light surfaces and rests on a
+ * flat solid white mounting plate on dark charcoal surfaces for full legibility.
  */
 export function BrandLogo({
   theme = "light",
@@ -57,7 +57,7 @@ export function BrandLogo({
         layout === "stacked"
           ? "flex-col gap-4 text-center"
           : compactMobile
-            ? "flex-row gap-2.5 sm:gap-3"
+            ? "flex-row gap-2 xs:gap-2.5 sm:gap-3"
             : "flex-row gap-3",
         className
       )}
@@ -65,7 +65,7 @@ export function BrandLogo({
       {/* Official company emblem — exact aspect ratio and artwork preserved */}
       <div
         className={cn(
-          "relative flex shrink-0 items-center justify-center",
+          "relative flex shrink-0 items-center justify-center transition-colors duration-200",
           theme === "dark" &&
             cn("rounded-lg bg-white ring-1 ring-white/15", darkPlatePadding[size])
         )}
@@ -78,7 +78,7 @@ export function BrandLogo({
           priority={priority}
           className={cn(
             "select-none object-contain",
-            compactMobile ? "h-8 w-auto sm:h-9" : emblemSizes[size]
+            compactMobile ? "h-7 w-auto xs:h-8 sm:h-9" : emblemSizes[size]
           )}
         />
       </div>
@@ -92,7 +92,7 @@ export function BrandLogo({
       >
         <div
           className={cn(
-            "truncate font-display font-semibold leading-tight tracking-tight",
+            "truncate font-display font-semibold leading-tight tracking-tight transition-colors duration-200",
             theme === "dark" ? "text-ink-dark-primary" : "text-ink-primary",
             titleSizes[size]
           )}
@@ -100,7 +100,7 @@ export function BrandLogo({
           <span>{siteConfig.shortBrandName}</span>
           <span
             className={cn(
-              "ml-1 font-normal text-[0.85em]",
+              "ml-1 font-normal text-[0.84em]",
               compactMobile ? "hidden sm:inline-block" : "inline-block",
               theme === "dark" ? "text-ink-dark-muted" : "text-ink-muted"
             )}
@@ -132,7 +132,7 @@ export function BrandLogo({
       href="/#home"
       onClick={(e) => handleSectionAnchorClick(e, "/#home")}
       aria-label={`${siteConfig.companyName} — Home`}
-      className="inline-flex min-w-0 rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forge-500"
+      className="inline-flex min-w-0 max-w-full overflow-hidden rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forge-500"
     >
       {content}
     </Link>

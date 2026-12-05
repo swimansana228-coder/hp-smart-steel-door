@@ -16,6 +16,7 @@ import {
 import { siteConfig } from "@/config/site";
 import type { ServiceCategoryKey } from "@/types";
 import { Container } from "@/components/layout/Container";
+import { GsapSection } from "@/components/motion/GsapMotion";
 import { InteractiveWorkshopMap } from "@/components/sections/InteractiveWorkshopMap";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -80,9 +81,9 @@ function formatEnquiryPlainText(form: EnquiryFormState): string {
 }
 
 /**
- * Contact and enquiry section on warm workshop-concrete with direct telephone,
- * WhatsApp, email, verified Yakkatuwa address, honest enquiry draft builder,
- * and privacy-first click-to-load Google Maps panel.
+ * Contact & enquiry section on architectural warm concrete pairing direct
+ * WhatsApp/Call actions, verified Yakkatuwa contact ledger, honest ready-to-send
+ * enquiry form, and privacy-first keyless Google Maps embed.
  */
 export function ContactSection() {
   const [form, setForm] = useState<EnquiryFormState>(initialFormState);
@@ -150,7 +151,7 @@ export function ContactSection() {
   )}&body=${encodeURIComponent(preparedPlainText)}`;
 
   return (
-    <section
+    <GsapSection
       id="contact"
       className="bg-workshop-concrete py-20 text-ink-primary sm:py-24 lg:py-28"
     >
@@ -165,8 +166,8 @@ export function ContactSection() {
               theme="light"
             />
 
-            {/* Direct Call & WhatsApp Actions */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            {/* Centered Mobile Stacked / Inline Desktop Direct Actions */}
+            <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:mx-0 sm:max-w-none sm:flex-row lg:flex-col xl:flex-row">
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -188,7 +189,10 @@ export function ContactSection() {
             </div>
 
             {/* Official Contact Ledger */}
-            <div className="mt-8 divide-y divide-workshop-rule overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white">
+            <div
+              data-gsap="fade"
+              className="mt-8 divide-y divide-workshop-rule overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white"
+            >
               {/* Factory & Workshop Address */}
               <div className="flex items-start gap-3.5 p-5">
                 <MapPin
@@ -299,7 +303,10 @@ export function ContactSection() {
 
           {/* Right Column: Honest WhatsApp / Email Enquiry Builder */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-workshop-rule bg-workshop-white p-6 sm:p-8 lg:p-10">
+            <div
+              data-gsap="fade"
+              className="rounded-2xl border border-workshop-rule bg-workshop-white p-6 sm:p-8 lg:p-10"
+            >
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-workshop-rule pb-5">
                 <div>
                   <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
@@ -534,18 +541,18 @@ export function ContactSection() {
                   />
                 </div>
 
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <Button
                     type="submit"
                     variant="primary"
                     size="lg"
-                    className="w-full sm:w-auto"
+                    className="w-full max-w-sm sm:w-auto sm:max-w-none"
                   >
                     <span>Prepare enquiry</span>
                     <Send className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   </Button>
 
-                  <p className="text-xs text-ink-muted">
+                  <p className="text-center text-xs text-ink-muted sm:text-right">
                     Prepares your message for WhatsApp or email dispatch.
                   </p>
                 </div>
@@ -557,6 +564,6 @@ export function ContactSection() {
         {/* Full-Width Matte Charcoal Click-to-Load Google Maps Panel */}
         <InteractiveWorkshopMap />
       </Container>
-    </section>
+    </GsapSection>
   );
 }

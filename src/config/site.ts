@@ -53,7 +53,7 @@ export const siteConfig: SiteConfig = {
     { index: "02", label: "About", href: "/#about" },
     { index: "03", label: "Services", href: "/#services" },
     { index: "04", label: "Projects", href: "/#projects" },
-    { index: "05", label: "How we build", href: "/#why-choose-us" },
+    { index: "05", label: "Process", href: "/#process" },
     { index: "06", label: "Contact", href: "/#contact" },
   ],
   divisions: officialCategories,
@@ -75,6 +75,7 @@ export const siteConfig: SiteConfig = {
     shortLocation: "Kurundugahahetekma, Yakkatuwa",
     mapsDirectionsHref:
       "https://www.google.com/maps/dir/?api=1&destination=Smart+Steel+Door+Pvt+Ltd%2C+Kurundugahahetekma%2C+Batapola+Road%2C+Yakkatuwa+80360%2C+Sri+Lanka",
+    facebookHref: "https://www.facebook.com/SmartSteelDoor",
     operatingHours: null,
     isFormBackendActive: false,
   },

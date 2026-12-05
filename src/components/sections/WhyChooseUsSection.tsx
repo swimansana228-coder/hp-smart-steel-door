@@ -16,6 +16,7 @@ import {
 import { siteConfig } from "@/config/site";
 import type { PlaceholderSchematicType } from "@/types";
 import { Container } from "@/components/layout/Container";
+import { GsapSection } from "@/components/motion/GsapMotion";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import {
@@ -29,13 +30,13 @@ const coreStrengths = [
     icon: Hammer,
     title: "In-house metal forming",
     description:
-      "Dedicated bending, cutting, and welding equipment in our Kurundugahahetekma workshop for lorry body channels, side panels, and door frames.",
+      "Dedicated bending, cutting, and welding equipment in our Kurundugahahetekma workshop for lorry body channels, panels, and door frames.",
   },
   {
     icon: Ruler,
     title: "Built to actual fitment",
     description:
-      "Fabricated around your commercial vehicle chassis or washroom doorway measurements rather than rigid off-the-shelf sizes.",
+      "Fabricated around your commercial vehicle chassis or washroom doorway dimensions rather than rigid off-the-shelf sizes.",
   },
   {
     icon: Layers,
@@ -65,8 +66,10 @@ function getCategoryIcon(schematicType: PlaceholderSchematicType) {
 }
 
 /**
- * Matte charcoal contrast section combining core workshop strengths with a
- * calm interactive category requirement guide driven by `siteConfig.divisions`.
+ * Dual-tone Why Choose Us & Requirement Planner:
+ * - Left matte charcoal craft anchor card paired with crisp hairline 2x2 light ledger
+ *   (uses only confirmed company capabilities; zero invented stats or testimonials)
+ * - Interactive category build planner driven directly from `siteConfig.divisions`
  */
 export function WhyChooseUsSection() {
   const { divisions } = siteConfig;
@@ -79,64 +82,113 @@ export function WhyChooseUsSection() {
     divisions.find((d) => d.id === selectedCategoryId) ?? divisions[0];
 
   return (
-    <section
+    <GsapSection
       id="why-choose-us"
-      className="border-b border-white/10 bg-charcoal-950 py-20 text-ink-dark-primary sm:py-24 lg:py-28"
+      className="border-b border-workshop-rule bg-workshop-white py-20 text-ink-primary sm:py-24 lg:py-28"
     >
       <Container>
         <SectionHeader
-          eyebrow="How we build"
-          title="Straightforward fabrication built around your fitment"
-          description="Our Yakkatuwa workshop handles forming, cutting, and assembly in-house. Select a product line below to see how we approach each build."
-          theme="dark"
-          align="split"
+          eyebrow="Why choose us"
+          title="Direct workshop fabrication built around real use"
+          description="Straightforward Sri Lankan metalworking focused on structural fitment, neat finishing, and clear communication directly with the team building your order."
+          theme="light"
+          align="editorial"
         />
 
-        {/* Core Workshop Strengths Grid */}
-        <div className="mt-12 grid grid-cols-1 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-charcoal-900 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
-          {coreStrengths.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className={cn(
-                  "p-6",
-                  idx % 2 === 1 && "sm:border-l sm:border-white/10",
-                  idx >= 2 && "sm:border-t sm:border-white/10 lg:border-t-0",
-                  idx > 0 && "lg:border-l lg:border-white/10"
-                )}
+        {/* Dual-Tone Architectural Split (GetLayers 00:09 inspired contrast) */}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left 5 cols: Deep Matte Charcoal Workshop Thesis Card */}
+          <div
+            data-gsap="fade"
+            className="flex flex-col justify-between rounded-2xl border border-charcoal-850 bg-charcoal-950 p-7 text-ink-dark-primary sm:p-9 lg:col-span-5"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-xs font-medium text-forge-400">
+                <span aria-hidden="true" className="h-[2px] w-5 bg-forge-500" />
+                <span>Direct from Yakkatuwa</span>
+              </div>
+
+              <h3 className="mt-4 font-display text-2xl font-medium leading-snug tracking-tight text-white sm:text-[1.75rem]">
+                Built directly on our floor, never resold from a generic stock
+                sheet
+              </h3>
+
+              <p className="mt-4 text-sm leading-relaxed text-ink-dark-secondary sm:text-base">
+                When you call or visit H.P. Smart Steel Door, you speak directly
+                with the workshop handling the bending, cutting, welding, and
+                assembly of your vehicle body or bathroom door.
+              </p>
+            </div>
+
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <Button
+                href="/#contact"
+                variant="primary"
+                size="lg"
+                className="w-full sm:w-auto"
               >
-                <Icon
-                  className="h-[18px] w-[18px] text-ink-dark-muted"
+                <span>Speak with our workshop</span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
-                <h3 className="mt-4 font-display text-base font-medium text-ink-dark-primary">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-dark-secondary">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
+              </Button>
+            </div>
+          </div>
+
+          {/* Right 7 cols: Crisp Hairline 2x2 Verified Advantages Grid */}
+          <div
+            data-gsap="stagger-group"
+            className="grid grid-cols-1 divide-y divide-workshop-rule overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-concrete sm:grid-cols-2 sm:divide-y-0 lg:col-span-7"
+          >
+            {coreStrengths.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  data-gsap="stagger-item"
+                  className={cn(
+                    "p-6 sm:p-7",
+                    idx % 2 === 1 && "sm:border-l sm:border-workshop-rule",
+                    idx >= 2 && "sm:border-t sm:border-workshop-rule"
+                  )}
+                >
+                  <Icon
+                    className="h-[18px] w-[18px] text-ink-muted"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-4 font-display text-base font-medium text-ink-primary sm:text-lg">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Interactive Build Approach Panel */}
+        {/* Interactive Category Requirement Planner */}
         {currentDivision && (
-          <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-charcoal-900">
+          <div
+            data-gsap="fade"
+            className="mt-12 overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-white"
+          >
             <div className="grid lg:grid-cols-12">
               {/* Left Category Selector Tabs */}
-              <div className="border-b border-white/10 bg-charcoal-950/60 p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
-                <p className="text-sm font-medium text-ink-dark-secondary">
-                  Plan your requirement
+              <div className="border-b border-workshop-rule bg-workshop-concrete p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
+                <p className="text-xs font-medium text-ink-muted">
+                  Requirement planner
                 </p>
-                <h3 className="mt-2 font-display text-xl font-medium text-ink-dark-primary">
-                  What are you building?
+                <h3 className="mt-2 font-display text-xl font-medium text-ink-primary">
+                  What are you planning?
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted">
-                  Choose a category to view our workshop sequence and what
-                  details help us prepare a quotation.
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  Select a category to see how our workshop approaches the build
+                  and which details help us quote accurately.
                 </p>
 
                 <div
@@ -157,8 +209,8 @@ export function WhyChooseUsSection() {
                         className={cn(
                           "relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors duration-150",
                           isSelected
-                            ? "border-white/20 bg-charcoal-850 text-ink-dark-primary"
-                            : "border-white/10 bg-transparent text-ink-dark-secondary hover:border-white/20 hover:bg-charcoal-900 hover:text-ink-dark-primary"
+                            ? "border-charcoal-950 bg-charcoal-950 text-white"
+                            : "border-workshop-rule bg-workshop-white text-ink-secondary hover:border-workshop-rule-strong hover:text-ink-primary"
                         )}
                       >
                         {isSelected && (
@@ -170,9 +222,7 @@ export function WhyChooseUsSection() {
                         <Icon
                           className={cn(
                             "h-4 w-4 shrink-0",
-                            isSelected
-                              ? "text-ink-dark-primary"
-                              : "text-ink-dark-muted"
+                            isSelected ? "text-white" : "text-ink-muted"
                           )}
                           strokeWidth={1.5}
                           aria-hidden="true"
@@ -184,7 +234,7 @@ export function WhyChooseUsSection() {
                 </div>
               </div>
 
-              {/* Right Workshop Approach Panel */}
+              {/* Right Workshop Sequence & Helpful Details Panel */}
               <div className="p-6 sm:p-8 lg:col-span-8 lg:p-10">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -195,7 +245,7 @@ export function WhyChooseUsSection() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
                   >
-                    <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-dark-secondary">
+                    <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
                       <span
                         aria-hidden="true"
                         className="h-[2px] w-5 bg-forge-500"
@@ -203,13 +253,13 @@ export function WhyChooseUsSection() {
                       <span>{currentDivision.title}</span>
                     </div>
 
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-dark-secondary">
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
                       {currentDivision.buildGuide.summary}
                     </p>
 
-                    <div className="mt-8 grid gap-8 border-t border-white/10 pt-6 sm:grid-cols-2">
+                    <div className="mt-8 grid gap-8 border-t border-workshop-rule pt-6 sm:grid-cols-2">
                       <div>
-                        <h4 className="text-sm font-medium text-ink-dark-primary">
+                        <h4 className="text-sm font-medium text-ink-primary">
                           Workshop sequence
                         </h4>
                         <ol className="mt-4 space-y-3">
@@ -217,9 +267,9 @@ export function WhyChooseUsSection() {
                             (step, sIdx) => (
                               <li
                                 key={step}
-                                className="flex items-start gap-3 text-sm leading-relaxed text-ink-dark-secondary"
+                                className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
                               >
-                                <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-ink-dark-muted">
+                                <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-ink-muted">
                                   {sIdx + 1}.
                                 </span>
                                 <span>{step}</span>
@@ -230,7 +280,7 @@ export function WhyChooseUsSection() {
                       </div>
 
                       <div>
-                        <h4 className="text-sm font-medium text-ink-dark-primary">
+                        <h4 className="text-sm font-medium text-ink-primary">
                           Helpful details to share
                         </h4>
                         <ul className="mt-4 space-y-3">
@@ -238,10 +288,10 @@ export function WhyChooseUsSection() {
                             (tip) => (
                               <li
                                 key={tip}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-dark-secondary"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
                               >
                                 <Check
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-ink-dark-muted"
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
                                   strokeWidth={1.5}
                                   aria-hidden="true"
                                 />
@@ -253,11 +303,12 @@ export function WhyChooseUsSection() {
                       </div>
                     </div>
 
-                    <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 xs:flex-row xs:flex-wrap xs:items-center">
+                    <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 border-t border-workshop-rule pt-6 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
                       <Button
                         href="/#contact"
                         variant="primary"
                         size="md"
+                        className="w-full sm:w-auto"
                         onClick={() =>
                           dispatchEnquiryServiceSelect(
                             currentDivision.categoryKey
@@ -265,13 +316,18 @@ export function WhyChooseUsSection() {
                         }
                       >
                         <span>Enquire about {currentDivision.title}</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
                       </Button>
 
                       <Button
                         href="/#projects"
-                        variant="metallic"
+                        variant="secondary"
                         size="md"
+                        className="w-full sm:w-auto"
                         onClick={() =>
                           dispatchProjectCategorySelect(
                             currentDivision.categoryKey
@@ -288,6 +344,6 @@ export function WhyChooseUsSection() {
           </div>
         )}
       </Container>
-    </section>
+    </GsapSection>
   );
 }
