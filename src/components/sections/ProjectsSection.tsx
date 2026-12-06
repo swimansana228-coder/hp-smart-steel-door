@@ -165,7 +165,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
-            className="group flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
+            className="group flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-workshop-rule-strong hover:shadow-[0_14px_30px_-18px_rgba(10,12,15,0.35)]"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
@@ -185,7 +185,7 @@ export function ProjectsSection({
                       [slot.id]: true,
                     }))
                   }
-                  className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </button>
             ) : (
@@ -228,7 +228,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
-            className="group mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-colors duration-150 hover:border-workshop-rule-strong"
+            className="group mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-workshop-rule-strong hover:shadow-[0_14px_30px_-18px_rgba(10,12,15,0.35)]"
           >
             {hasValidPhoto && slot.imageSrc ? (
               <button
@@ -251,7 +251,7 @@ export function ProjectsSection({
                       [slot.id]: true,
                     }))
                   }
-                  className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </button>
             ) : (

@@ -77,7 +77,10 @@ export function ImageLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.22,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           onClick={onClose}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -139,9 +142,16 @@ export function ImageLightbox({
             <motion.div
               key={currentItem.id}
               onClick={(e) => e.stopPropagation()}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, scale: 0.975, y: 8 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.28,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "relative flex max-h-full max-w-full items-center justify-center sm:px-16",
                 items.length > 1 && "mb-14 sm:mb-0"
@@ -153,7 +163,7 @@ export function ImageLightbox({
                 width={currentItem.width}
                 height={currentItem.height}
                 sizes="(max-width: 640px) 100vw, 92vw"
-                className="max-h-[56dvh] w-auto max-w-full rounded-xl border border-white/10 bg-charcoal-900 object-contain sm:max-h-[72dvh]"
+                className="max-h-[56dvh] w-auto max-w-full rounded-xl border border-white/12 bg-charcoal-900 object-contain shadow-[0_28px_72px_-20px_rgba(0,0,0,0.85)] sm:max-h-[72dvh]"
               />
             </motion.div>
 

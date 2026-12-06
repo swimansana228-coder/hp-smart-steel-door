@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Expand } from "lucide-react";
 import { steelLorryStageLabels } from "@/config/steelLorryPhotos";
-import { gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
+import { ensureGsapRegistered, gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
 import type {
   LightboxImageItem,
   ProjectGallerySlot,
@@ -39,6 +39,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const listRef = useRef<HTMLUListElement>(null);
   const didMountRef = useRef(false);
+  const prevVisibleCountRef = useRef(INITIAL_COUNT);
 
   const photos = useMemo(() => {
     const valid = slots.filter(
@@ -82,12 +83,44 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
     [filtered]
   );
 
+  // Subtle scroll-triggered entrance for the initial visible gallery batch (runs once)
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    ensureGsapRegistered();
+
+    const mm = gsap.matchMedia();
+    mm.add(MEDIA_QUERIES.motionSafe, () => {
+      const ctx = gsap.context(() => {
+        const tiles = list.querySelectorAll<HTMLElement>('[data-tile="lorry"]');
+        if (tiles.length === 0) return;
+        gsap.from(tiles, {
+          y: 16,
+          opacity: 0,
+          duration: MOTION.duration.base,
+          stagger: 0.035,
+          ease: MOTION.ease,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: list,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      }, list);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   // Smooth GSAP filter entrance when stage filter changes
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
       return;
     }
+    prevVisibleCountRef.current = INITIAL_COUNT;
     const list = listRef.current;
     if (!list) return;
     if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
@@ -97,7 +130,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
       if (tiles.length === 0) return;
       gsap.fromTo(
         tiles,
-        { opacity: 0.3, y: 10 },
+        { opacity: 0.3, y: 12 },
         {
           opacity: 1,
           y: 0,
@@ -111,6 +144,42 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
 
     return () => ctx.revert();
   }, [stage]);
+
+  // Smooth GSAP reveal for newly appended tiles when clicking "Load more"
+  useEffect(() => {
+    if (visibleCount <= prevVisibleCountRef.current) {
+      prevVisibleCountRef.current = visibleCount;
+      return;
+    }
+    const startIdx = prevVisibleCountRef.current;
+    prevVisibleCountRef.current = visibleCount;
+
+    const list = listRef.current;
+    if (!list) return;
+    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+
+    const ctx = gsap.context(() => {
+      const allTiles = Array.from(
+        list.querySelectorAll<HTMLElement>('[data-tile="lorry"]')
+      );
+      const newlyAdded = allTiles.slice(startIdx);
+      if (newlyAdded.length === 0) return;
+      gsap.fromTo(
+        newlyAdded,
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: MOTION.duration.fast,
+          stagger: 0.03,
+          ease: MOTION.ease,
+          clearProps: "transform,opacity",
+        }
+      );
+    }, list);
+
+    return () => ctx.revert();
+  }, [visibleCount]);
 
   const visible = filtered.slice(0, visibleCount);
   const remaining = filtered.length - visible.length;
@@ -180,7 +249,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
                 onClick={() => onOpen(lightboxItems, idx)}
                 aria-label={`View larger photograph: ${slot.title}`}
                 style={{ aspectRatio: `${w} / ${h}` }}
-                className="group relative block w-full overflow-hidden rounded-lg bg-charcoal-950 ring-1 ring-workshop-rule transition-[box-shadow,border-color] duration-150 hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                className="group relative block w-full overflow-hidden rounded-lg bg-charcoal-950 ring-1 ring-workshop-rule transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(10,12,15,0.45)] hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
               >
                 <Image
                   src={slot.imageSrc as string}
@@ -190,7 +259,7 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
                   onError={() =>
                     setFailed((prev) => ({ ...prev, [slot.id]: true }))
                   }
-                  className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
 
                 {/* Quiet caption reveal on hover / keyboard focus */}

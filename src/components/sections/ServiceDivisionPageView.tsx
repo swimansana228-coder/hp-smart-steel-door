@@ -12,7 +12,7 @@ import { Container } from "@/components/layout/Container";
 import { ContactSection } from "@/components/sections/ContactSection";
 import {
   ServiceCategoryGalleryClient,
-  ServiceHero3dShowcase,
+  ServiceHeroPhotoStage,
 } from "@/components/sections/ServiceDivisionClientMedia";
 import { Button } from "@/components/ui/Button";
 import { getPortfolio } from "@/lib/portfolio/getPortfolio";
@@ -146,9 +146,9 @@ export async function ServiceDivisionPageView({
               </div>
             </div>
 
-            {/* Right Conceptual 3D Division Stage (6 cols) */}
+            {/* Right 2.5D Real-Photography Division Stage (6 cols) */}
             <div className="min-w-0 lg:col-span-6">
-              <ServiceHero3dShowcase division={division} />
+              <ServiceHeroPhotoStage division={division} />
             </div>
           </div>
         </Container>

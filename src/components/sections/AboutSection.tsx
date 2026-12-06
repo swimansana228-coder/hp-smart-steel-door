@@ -7,6 +7,10 @@ import { siteConfig } from "@/config/site";
 import type { LightboxImageItem } from "@/types";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
+import {
+  CinematicPhotoStage,
+  type CinematicPhotoItem,
+} from "@/components/motion/CinematicPhotoStage";
 import { GsapSection } from "@/components/motion/GsapMotion";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
@@ -39,10 +43,19 @@ const workshopZones = [
   },
 ] as const;
 
+const MAIN_WORKSHOP_STAGE_PHOTO: CinematicPhotoItem = {
+  id: "about-workshop-photo",
+  src: "/images/workshop-interior.png",
+  alt: "Interior view of the H.P. Smart Steel Door (Pvt) Ltd. manufacturing workshop showing steel forming machinery, profile storage racks, frame assemblies, and technicians at work",
+  width: 1672,
+  height: 941,
+  title: "H.P. Smart Steel Door — Main workshop floor",
+};
+
 const MAIN_WORKSHOP_LIGHTBOX_ITEM: LightboxImageItem = {
   id: "about-workshop-photo",
   src: "/images/workshop-interior.png",
-  alt: "Interior view of the H.P. Smart Steel Door (Pvt) Ltd. manufacturing workshop showing forming machinery, profile storage racks, frame assemblies, and technicians at work",
+  alt: MAIN_WORKSHOP_STAGE_PHOTO.alt,
   width: 1672,
   height: 941,
   categoryLabel: "Inside our workshop",
@@ -53,7 +66,7 @@ const MAIN_WORKSHOP_LIGHTBOX_ITEM: LightboxImageItem = {
 
 /**
  * Editorial Company Introduction & Workshop showcase combining asymmetric
- * agency header layout, unobstructed real workshop photography, a dark
+ * agency header layout, 2.5D-staged real workshop photography, a dark
  * charcoal workshop capability column, and real CMS fabrication stills.
  */
 export function AboutSection({
@@ -95,23 +108,19 @@ export function AboutSection({
           align="editorial"
         />
 
-        {/* Asymmetric Feature Grid: Large Real Workshop Photo + Tall Charcoal Anchor Column */}
+        {/* Asymmetric Feature Grid: 2.5D Real Workshop Photo + Tall Charcoal Anchor Column */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left 8 cols: Unobstructed Main Workshop Photograph */}
           <figure className="flex flex-col justify-between overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-concrete p-2 lg:col-span-8">
-            <div
-              data-gsap="mask"
-              className="overflow-hidden rounded-xl bg-charcoal-950"
-            >
-              <Image
-                src="/images/workshop-interior.png"
-                alt="Interior view of the H.P. Smart Steel Door (Pvt) Ltd. manufacturing workshop showing steel forming machinery, profile storage racks, frame assemblies, and technicians at work"
-                width={1672}
-                height={941}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                className="block h-auto w-full object-contain"
-              />
-            </div>
+            <CinematicPhotoStage
+              photo={MAIN_WORKSHOP_STAGE_PHOTO}
+              fit="cover"
+              variant="feature"
+              sizes="(max-width: 1024px) 100vw, 66vw"
+              aspectClassName="aspect-[16/9]"
+              onInspect={() => setLightboxIndex(0)}
+              inspectLabel="View full screen: H.P. Smart Steel Door main workshop floor"
+            />
 
             <figcaption className="flex flex-wrap items-center justify-between gap-3 px-3 pt-3 pb-1.5 sm:px-4">
               <div className="min-w-0">
@@ -220,7 +229,7 @@ export function AboutSection({
                   data-gsap="stagger-item"
                   onClick={() => setLightboxIndex(idx + 1)}
                   aria-label={`View workshop photograph: ${photo.title}`}
-                  className="group overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 text-left transition-colors duration-150 hover:border-workshop-rule-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                  className="group overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 text-left transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-workshop-rule-strong hover:shadow-[0_14px_30px_-18px_rgba(10,12,15,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-charcoal-950">
                     <Image
@@ -228,7 +237,7 @@ export function AboutSection({
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"
-                      className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <p className="mt-2.5 truncate px-1.5 pb-1 text-sm font-medium text-ink-primary">

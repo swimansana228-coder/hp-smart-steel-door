@@ -25,11 +25,14 @@ export function ensureGsapRegistered(): void {
 export const MOTION = {
   ease: "power3.out",
   easeUi: "power2.out",
+  easeCinema: "power3.inOut",
   duration: {
     fast: 0.35,
     base: 0.62,
-    slow: 0.82,
-    mask: 0.88,
+    slow: 0.85,
+    mask: 0.92,
+    cinemaPush: 1.2,
+    photoSwap: 0.68,
   },
   stagger: {
     tight: 0.05,
@@ -42,8 +45,12 @@ export const MOTION = {
 export const MEDIA_QUERIES = {
   reducedMotion: "(prefers-reduced-motion: reduce)",
   motionSafe: "(prefers-reduced-motion: no-preference)",
-  desktopMotion: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-  tabletUpMotion: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+  desktopMotion:
+    "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+  desktopFinePointer:
+    "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  tabletUpMotion:
+    "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
 } as const;
 
 export { gsap, ScrollTrigger };
