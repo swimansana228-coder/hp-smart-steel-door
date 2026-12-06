@@ -82,7 +82,7 @@ export function HeroSection({
 
   const activeIsPortrait = Boolean(
     activeDivision?.image &&
-      activeDivision.image.height > activeDivision.image.width
+    activeDivision.image.height > activeDivision.image.width
   );
 
   useEffect(() => {
@@ -141,48 +141,29 @@ export function HeroSection({
       return () => ctx.revert();
     });
 
-    // Subtle controlled depth parallax & ScrollTrigger 3D Hero camera glide on desktop only
+    // Subtle controlled depth parallax on desktop only
     mm.add(MEDIA_QUERIES.desktopMotion, () => {
-      const ctx = gsap.context(() => {
-        const media = stageMediaRef.current;
-        if (media) {
-          gsap.fromTo(
-            media,
-            { yPercent: -2.5 },
-            {
-              yPercent: 2.5,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root,
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.5,
-              },
-            }
-          );
-        }
+      const media = stageMediaRef.current;
+      if (!media) return undefined;
 
-        // Scroll-driven 3D camera orbit & subtle elevation transition (zero scroll-jacking)
-        const scrollProxy = { progress: 0 };
-        gsap.to(scrollProxy, {
-          progress: 1,
-          ease: "none",
-          onUpdate: () => {
-            hero3dScrollRef.current = scrollProxy.progress;
-          },
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.65,
-          },
-        });
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          media,
+          { yPercent: -2.5 },
+          {
+            yPercent: 2.5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.5,
+            },
+          }
+        );
       }, root);
 
-      return () => {
-        hero3dScrollRef.current = 0;
-        ctx.revert();
-      };
+      return () => ctx.revert();
     });
 
     return () => mm.revert();
@@ -218,7 +199,7 @@ export function HeroSection({
           <h1 className="mt-5 font-display text-[2rem] font-medium leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.65rem] xl:text-[4.15rem]">
             <span className="block overflow-hidden pb-1">
               <span data-hero="line" className="block">
-                Custom lorry bodies &amp;
+                Custom lorry bodies &amp;{" "}
               </span>
             </span>
             <span className="block overflow-hidden pb-1">

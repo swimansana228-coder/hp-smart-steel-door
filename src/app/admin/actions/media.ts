@@ -51,7 +51,12 @@ async function loadImages(ids: string[]): Promise<CmsImageRow[]> {
 
 function revalidateMedia(publicSite: boolean) {
   revalidatePath("/admin", "layout");
-  if (publicSite) revalidatePath("/");
+  if (publicSite) {
+    revalidatePath("/");
+    revalidatePath("/steel-lorry-bodies");
+    revalidatePath("/aluminium-lorry-bodies");
+    revalidatePath("/bathroom-doors");
+  }
 }
 
 export interface ItemOutcome {

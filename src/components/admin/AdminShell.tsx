@@ -8,6 +8,7 @@ import {
   Activity,
   FolderKanban,
   Images,
+  Inbox,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
   "/admin": LayoutDashboard,
+  "/admin/enquiries": Inbox,
   "/admin/media": Images,
   "/admin/categories": FolderKanban,
   "/admin/team": Users,

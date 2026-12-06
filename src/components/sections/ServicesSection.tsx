@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -31,11 +31,7 @@ import {
   dispatchEnquiryServiceSelect,
   dispatchProjectCategorySelect,
 } from "@/lib/events";
-import {
-  ensureGsapRegistered,
-  gsap,
-  MEDIA_QUERIES,
-} from "@/lib/motion/gsapConfig";
+import { SERVICE_PAGE_PATHS } from "@/lib/seo/structuredData";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -73,58 +69,6 @@ export function ServicesSection({
 
   const toggle3dPause = (id: string) =>
     setPaused3dByService((prev) => ({ ...prev, [id]: !prev[id] }));
-
-  // Subtle non-hijacking GSAP ScrollTrigger camera & lighting sweeps across the 3 product chapters
-  useEffect(() => {
-    ensureGsapRegistered();
-
-    const mm = gsap.matchMedia();
-    mm.add(MEDIA_QUERIES.tabletUpMotion, () => {
-      const ctx = gsap.context(() => {
-        const chapterBindings: Array<{
-          selector: string;
-          ref: React.MutableRefObject<number>;
-        }> = [
-          { selector: "#service-steel-lorry-bodies", ref: steel3dScrollRef },
-          { selector: "#service-aluminium-lorry-bodies", ref: alum3dScrollRef },
-          { selector: "#service-bathroom-doors", ref: door3dScrollRef },
-        ];
-
-        for (const binding of chapterBindings) {
-          const triggerEl = document.querySelector<HTMLElement>(binding.selector);
-          if (!triggerEl) continue;
-
-          const proxy = { progress: 0 };
-          gsap.fromTo(
-            proxy,
-            { progress: 0 },
-            {
-              progress: 1,
-              ease: "none",
-              onUpdate: () => {
-                binding.ref.current = proxy.progress;
-              },
-              scrollTrigger: {
-                trigger: triggerEl,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.65,
-              },
-            }
-          );
-        }
-      });
-
-      return () => {
-        steel3dScrollRef.current = 0.5;
-        alum3dScrollRef.current = 0.5;
-        door3dScrollRef.current = 0.5;
-        ctx.revert();
-      };
-    });
-
-    return () => mm.revert();
-  }, []);
 
   return (
     <GsapSection
@@ -186,16 +130,16 @@ export function ServicesSection({
             service.featuredPhotos ??
             (service.image
               ? [
-                  {
-                    id: service.id,
-                    src: service.image.src,
-                    alt: service.image.alt,
-                    width: service.image.width,
-                    height: service.image.height,
-                    categoryLabel: service.title,
-                    title: service.heading,
-                  },
-                ]
+                {
+                  id: service.id,
+                  src: service.image.src,
+                  alt: service.image.alt,
+                  width: service.image.width,
+                  height: service.image.height,
+                  categoryLabel: service.title,
+                  title: service.heading,
+                },
+              ]
               : []);
 
           const selectedIdx = activePhotoByService[service.id] ?? 0;
@@ -415,6 +359,14 @@ export function ServicesSection({
                             {`View ${service.title}`}
                           </span>
                         </Button>
+
+                        <Link
+                          href={SERVICE_PAGE_PATHS[service.categoryKey]}
+                          className="inline-flex min-h-11 items-center justify-center gap-1.5 px-2 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
+                        >
+                          <span>Full division page</span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        </Link>
                       </div>
                     </div>
 
@@ -569,6 +521,14 @@ export function ServicesSection({
                             {`View ${service.title}`}
                           </span>
                         </Button>
+
+                        <Link
+                          href={SERVICE_PAGE_PATHS[service.categoryKey]}
+                          className="inline-flex min-h-10 items-center justify-center gap-1.5 px-1 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
+                        >
+                          <span>Full division page</span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        </Link>
                       </div>
                     </div>
 
@@ -792,6 +752,14 @@ export function ServicesSection({
                         />
                         <span>View in portfolio</span>
                       </Button>
+
+                      <Link
+                        href={SERVICE_PAGE_PATHS[service.categoryKey]}
+                        className="inline-flex min-h-10 items-center justify-center gap-1.5 px-1 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
+                      >
+                        <span>Full division page</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
 
@@ -802,8 +770,8 @@ export function ServicesSection({
                       className="overflow-hidden rounded-2xl border border-charcoal-850 bg-charcoal-950 p-2.5 text-ink-dark-primary sm:p-3"
                     >
                       {hasConfirmedRealImage &&
-                      activeStagePhoto &&
-                      alumViewMode === "photo" ? (
+                        activeStagePhoto &&
+                        alumViewMode === "photo" ? (
                         <div>
                           <button
                             type="button"

@@ -40,13 +40,16 @@ export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const didMountRef = useRef(false);
 
-  const photos = useMemo(
-    () =>
-      slots.filter(
-        (s) => Boolean(s.imageSrc) && !s.isPlaceholder && !failed[s.id]
-      ),
-    [slots, failed]
-  );
+  const photos = useMemo(() => {
+    const valid = slots.filter(
+      (s) => Boolean(s.imageSrc) && !s.isPlaceholder && !failed[s.id]
+    );
+    // Present completed finished lorry bodies ahead of raw workshop-fabrication frames
+    // inside the default "All photographs" view while preserving CMS sort order within each group.
+    const completed = valid.filter((s) => s.stage === "completed");
+    const rest = valid.filter((s) => s.stage !== "completed");
+    return [...completed, ...rest];
+  }, [slots, failed]);
 
   const counts = useMemo(
     () => ({

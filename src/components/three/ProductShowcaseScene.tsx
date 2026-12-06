@@ -88,21 +88,50 @@ function buildSteelLorryShowcase(
     }
   }
 
-  // Front headboard & cab-guard bar
-  const headboardGeo = new RoundedBoxGeometry(0.055, 1.06, 1.66, 2, 0.01);
+  // Front headboard with lower solid formed bulkhead + upper open cab-protection steel bar rack
+  const headboardGeo = new RoundedBoxGeometry(0.055, 0.72, 1.66, 2, 0.01);
   const headboard = new THREE.Mesh(headboardGeo, mats.brushedSteel);
-  headboard.position.set(-1.75, baseY + 0.78, 0);
+  headboard.position.set(-1.75, baseY + 0.61, 0);
   root.add(headboard);
+
+  const headMidGeo = new RoundedBoxGeometry(0.08, 0.06, 1.72, 2, 0.01);
+  const headMid = new THREE.Mesh(headMidGeo, mats.darkStructuralSteel);
+  headMid.position.set(-1.75, baseY + 0.98, 0);
+  root.add(headMid);
 
   const headTopGeo = new RoundedBoxGeometry(0.085, 0.075, 1.74, 2, 0.012);
   const headTop = new THREE.Mesh(headTopGeo, mats.darkStructuralSteel);
-  headTop.position.set(-1.75, baseY + 1.32, 0);
+  headTop.position.set(-1.75, baseY + 1.38, 0);
   root.add(headTop);
+
+  // Heavy front corner tall posts & cab-protection vertical bars
+  const frontTallPostGeo = new RoundedBoxGeometry(0.082, 1.2, 0.082, 2, 0.012);
+  for (const zSign of [-1, 1] as const) {
+    const fPost = new THREE.Mesh(frontTallPostGeo, mats.darkStructuralSteel);
+    fPost.position.set(-1.75, baseY + 0.82, zSign * 0.84);
+    root.add(fPost);
+  }
+  const cabBarGeo = new THREE.BoxGeometry(0.036, 0.36, 0.036);
+  for (let i = -4; i <= 4; i++) {
+    const bar = new THREE.Mesh(cabBarGeo, mats.brushedSteel);
+    bar.position.set(-1.75, baseY + 1.18, i * 0.16);
+    root.add(bar);
+  }
 
   const headAccentGeo = new THREE.BoxGeometry(0.022, 0.024, 1.56);
   const headAccent = new THREE.Mesh(headAccentGeo, mats.forgeOrange);
-  headAccent.position.set(-1.7, baseY + 1.32, 0);
+  headAccent.position.set(-1.7, baseY + 1.38, 0);
   root.add(headAccent);
+
+  // Forged drop-side hinges & tie hooks along lower side raves (unmistakably heavy steel cargo body)
+  const sideHingeGeo = new THREE.BoxGeometry(0.052, 0.095, 0.052);
+  for (const zSign of [-1, 1] as const) {
+    for (const hx of [-1.25, -0.5, 0.5, 1.25]) {
+      const hinge = new THREE.Mesh(sideHingeGeo, mats.heavyChassisSteel);
+      hinge.position.set(hx, baseY + 0.27, zSign * 0.875);
+      root.add(hinge);
+    }
+  }
 
   // Rear tailgate + lock rods
   const tailGeo = new RoundedBoxGeometry(0.05, 0.64, 1.64, 2, 0.01);
@@ -200,11 +229,27 @@ function buildAluminiumLorryShowcase(
   }
 
   // Front chamfered aerodynamic roof brow (signature lightweight aluminium box profile)
-  const browGeo = new RoundedBoxGeometry(0.26, 0.22, 1.76, 3, 0.06);
+  const browGeo = new RoundedBoxGeometry(0.28, 0.24, 1.76, 3, 0.065);
   const brow = new THREE.Mesh(browGeo, mats.anodizedTrim);
   brow.position.set(-1.82, baseY + 1.7, 0);
   brow.rotation.z = 0.28;
   root.add(brow);
+
+  // Practical side-access service door frame & recessed latch on near side (distinct enclosed delivery body)
+  const sideDoorFrameGeo = new RoundedBoxGeometry(0.76, 1.38, 0.024, 2, 0.01);
+  const sideDoorFrame = new THREE.Mesh(sideDoorFrameGeo, mats.anodizedTrim);
+  sideDoorFrame.position.set(-0.88, baseY + 1.02, 0.898);
+  root.add(sideDoorFrame);
+
+  const sideDoorPanelGeo = new RoundedBoxGeometry(0.68, 1.3, 0.026, 2, 0.008);
+  const sideDoorPanel = new THREE.Mesh(sideDoorPanelGeo, mats.millAluminium);
+  sideDoorPanel.position.set(-0.88, baseY + 1.02, 0.902);
+  root.add(sideDoorPanel);
+
+  const sideLatchGeo = new RoundedBoxGeometry(0.065, 0.14, 0.024, 2, 0.008);
+  const sideLatch = new THREE.Mesh(sideLatchGeo, mats.heavyChassisSteel);
+  sideLatch.position.set(-0.62, baseY + 0.86, 0.918);
+  root.add(sideLatch);
 
   // Rear twin double cargo doors seam + stainless vertical cam-lock bars + hinges
   const doorSeamGeo = new THREE.BoxGeometry(0.02, 1.48, 0.018);
@@ -254,8 +299,10 @@ function buildAluminiumLorryShowcase(
 
 /**
  * 3. BATHROOM DOORS — Architectural framed bathroom door studio composition
- *    with beveled outer jambs, brushed-metallic stiles, dark lower panel,
- *    luminous frosted decorative upper panel, brushed handle hardware, and hinges.
+ *    visually aligned with H.P. Smart Steel Door's real decorative bathroom doors:
+ *    rich dark espresso-bronze outer frame & stiles, warm mahogany vertical wood-grain
+ *    lower kick panel, full luminous scenic zen-water decorative upper artwork panel
+ *    sealed behind glossy protective clearcoat, and satin champagne-metallic handle hardware.
  */
 function buildBathroomDoorShowcase(
   mats: StudioMaterialPalette,
@@ -265,24 +312,24 @@ function buildBathroomDoorShowcase(
   const plinthHeight = 0.09;
 
   // Minimalist dark machined display plinth grounding the door frame cleanly
-  const plinthGeo = new RoundedBoxGeometry(1.78, plinthHeight, 0.56, 2, 0.018);
+  const plinthGeo = new RoundedBoxGeometry(1.74, plinthHeight, 0.54, 2, 0.018);
   const plinth = new THREE.Mesh(plinthGeo, mats.heavyChassisSteel);
   plinth.position.set(0, plinthHeight / 2, 0);
   root.add(plinth);
 
   // Restrained forge-orange studio datum trim line recessed into front of plinth
-  const plinthLineGeo = new THREE.BoxGeometry(1.48, 0.014, 0.014);
+  const plinthLineGeo = new THREE.BoxGeometry(1.44, 0.014, 0.014);
   const plinthLine = new THREE.Mesh(plinthLineGeo, mats.forgeOrange);
-  plinthLine.position.set(0, plinthHeight * 0.5, 0.282);
+  plinthLine.position.set(0, plinthHeight * 0.5, 0.272);
   root.add(plinthLine);
 
   const doorBaseY = plinthHeight;
-  const doorHeight = 2.48;
+  const doorHeight = 2.52;
   const frameOuterW = 1.24;
   const frameDepth = 0.125;
-  const frameThick = 0.072;
+  const frameThick = 0.068;
 
-  // Outer architectural door frame (left jamb, right jamb, head rail)
+  // Outer dark espresso-bronze architectural door frame (jambs + head rail)
   const jambGeo = new RoundedBoxGeometry(
     frameThick,
     doorHeight,
@@ -299,7 +346,7 @@ function buildBathroomDoorShowcase(
   );
 
   for (const xSign of [-1, 1] as const) {
-    const jamb = new THREE.Mesh(jambGeo, mats.darkStructuralSteel);
+    const jamb = new THREE.Mesh(jambGeo, mats.espressoDoorFrame);
     jamb.position.set(
       xSign * (frameOuterW / 2 - frameThick / 2),
       doorBaseY + doorHeight / 2,
@@ -307,33 +354,33 @@ function buildBathroomDoorShowcase(
     );
     root.add(jamb);
   }
-  const head = new THREE.Mesh(headGeo, mats.darkStructuralSteel);
+  const head = new THREE.Mesh(headGeo, mats.espressoDoorFrame);
   head.position.set(0, doorBaseY + doorHeight - frameThick / 2, 0);
   root.add(head);
 
-  // Inner subtle anodized metallic reveal trim inside jambs
-  const trimVertGeo = new THREE.BoxGeometry(0.016, doorHeight - frameThick, 0.095);
+  // Crisp inner champagne-metallic rebate reveal strip inside jambs
+  const trimVertGeo = new THREE.BoxGeometry(0.014, doorHeight - frameThick, 0.092);
   for (const xSign of [-1, 1] as const) {
-    const trim = new THREE.Mesh(trimVertGeo, mats.anodizedTrim);
+    const trim = new THREE.Mesh(trimVertGeo, mats.satinChampagneHardware);
     trim.position.set(
-      xSign * (frameOuterW / 2 - frameThick - 0.008),
+      xSign * (frameOuterW / 2 - frameThick - 0.007),
       doorBaseY + (doorHeight - frameThick) / 2,
       0
     );
     root.add(trim);
   }
 
-  // Door leaf assembly (slightly proud on hinge-open reveal for sculptural depth)
+  // Door leaf assembly matching real workshop decorative door proportions
   const leafGroup = new THREE.Group();
-  const leafW = frameOuterW - frameThick * 2 - 0.036;
-  const leafH = doorHeight - frameThick - 0.028;
-  const leafD = 0.064;
-  const stileW = 0.088;
+  const leafW = frameOuterW - frameThick * 2 - 0.032;
+  const leafH = doorHeight - frameThick - 0.026;
+  const leafD = 0.062;
+  const stileW = 0.078;
 
-  // Left & right brushed-metallic vertical door stiles
+  // Left & right espresso-bronze vertical door stiles
   const stileGeo = new RoundedBoxGeometry(stileW, leafH, leafD, 2, 0.01);
   for (const xSign of [-1, 1] as const) {
-    const stile = new THREE.Mesh(stileGeo, mats.brushedSteel);
+    const stile = new THREE.Mesh(stileGeo, mats.espressoDoorFrame);
     stile.position.set(
       xSign * (leafW / 2 - stileW / 2),
       doorBaseY + leafH / 2 + 0.012,
@@ -342,92 +389,89 @@ function buildBathroomDoorShowcase(
     leafGroup.add(stile);
   }
 
-  // Top, mid-lock, and bottom horizontal rails
+  // Top, mid-divider, and bottom horizontal espresso-bronze rails
   const railW = leafW - stileW * 2 + 0.01;
-  const topRailGeo = new RoundedBoxGeometry(railW, 0.095, leafD, 2, 0.01);
-  const midRailGeo = new RoundedBoxGeometry(railW, 0.088, leafD, 2, 0.01);
-  const botRailGeo = new RoundedBoxGeometry(railW, 0.125, leafD, 2, 0.01);
+  const topRailGeo = new RoundedBoxGeometry(railW, 0.082, leafD, 2, 0.01);
+  const midRailGeo = new RoundedBoxGeometry(railW, 0.064, leafD, 2, 0.01);
+  const botRailGeo = new RoundedBoxGeometry(railW, 0.1, leafD, 2, 0.01);
 
-  const topRail = new THREE.Mesh(topRailGeo, mats.brushedSteel);
-  topRail.position.set(0, doorBaseY + leafH - 0.036, 0.008);
+  const midFrac = 0.41; // Authentic real-door split (~41% warm wood lower panel, ~59% scenic upper panel)
+
+  const topRail = new THREE.Mesh(topRailGeo, mats.espressoDoorFrame);
+  topRail.position.set(0, doorBaseY + leafH - 0.029, 0.008);
   leafGroup.add(topRail);
 
-  const midRail = new THREE.Mesh(midRailGeo, mats.brushedSteel);
-  midRail.position.set(0, doorBaseY + leafH * 0.44, 0.008);
+  const midRail = new THREE.Mesh(midRailGeo, mats.espressoDoorFrame);
+  midRail.position.set(0, doorBaseY + leafH * midFrac, 0.008);
   leafGroup.add(midRail);
 
-  const botRail = new THREE.Mesh(botRailGeo, mats.brushedSteel);
-  botRail.position.set(0, doorBaseY + 0.075, 0.008);
+  const botRail = new THREE.Mesh(botRailGeo, mats.espressoDoorFrame);
+  botRail.position.set(0, doorBaseY + 0.062, 0.008);
   leafGroup.add(botRail);
 
-  // Lower moisture-resistant matte dark architectural door panel + horizontal machined grooves
-  const lowerH = leafH * 0.44 - 0.16;
+  // Lower warm mahogany vertical wood-grain panel (matching real workshop bathroom doors)
+  const lowerBottom = doorBaseY + 0.11;
+  const lowerTop = doorBaseY + leafH * midFrac - 0.032;
+  const lowerH = lowerTop - lowerBottom;
   const lowerPanelGeo = new RoundedBoxGeometry(
-    railW - 0.01,
+    railW - 0.008,
     lowerH,
     0.038,
     2,
     0.008
   );
-  const lowerPanel = new THREE.Mesh(lowerPanelGeo, mats.darkDoorPanel);
-  lowerPanel.position.set(0, doorBaseY + 0.135 + lowerH / 2, 0.008);
+  const lowerPanel = new THREE.Mesh(lowerPanelGeo, mats.walnutDoorPanel);
+  lowerPanel.position.set(0, lowerBottom + lowerH / 2, 0.008);
   leafGroup.add(lowerPanel);
 
-  // Crisp metallic horizontal accent beads across lower panel
-  const beadGeo = new THREE.BoxGeometry(railW - 0.04, 0.012, 0.044);
-  for (const frac of [0.33, 0.66]) {
-    const bead = new THREE.Mesh(beadGeo, mats.anodizedTrim);
-    bead.position.set(0, doorBaseY + 0.135 + lowerH * frac, 0.008);
-    leafGroup.add(bead);
-  }
-
-  // Upper frosted architectural decorative glazed panel with crisp horizontal silver muntin bars
-  const upperBottom = doorBaseY + leafH * 0.44 + 0.042;
-  const upperTop = doorBaseY + leafH - 0.082;
+  // Upper full luminous scenic decorative artwork panel with glossy protective glaze
+  const upperBottom = doorBaseY + leafH * midFrac + 0.032;
+  const upperTop = doorBaseY + leafH - 0.07;
   const upperH = upperTop - upperBottom;
 
-  const glassGeo = new THREE.BoxGeometry(railW - 0.012, upperH, 0.022);
-  const glass = new THREE.Mesh(glassGeo, mats.frostedGlass);
-  glass.position.set(0, upperBottom + upperH / 2, 0.008);
-  leafGroup.add(glass);
+  const artPanelGeo = new THREE.BoxGeometry(railW - 0.008, upperH, 0.026);
+  const artPanel = new THREE.Mesh(artPanelGeo, mats.decorativeDoorArt);
+  artPanel.position.set(0, upperBottom + upperH / 2, 0.008);
+  leafGroup.add(artPanel);
 
-  const muntinGeo = new RoundedBoxGeometry(railW - 0.01, 0.022, 0.036, 2, 0.006);
-  for (const frac of [0.25, 0.5, 0.75]) {
-    const muntin = new THREE.Mesh(muntinGeo, mats.anodizedTrim);
-    muntin.position.set(0, upperBottom + upperH * frac, 0.008);
-    leafGroup.add(muntin);
+  // Subtle recessed inner glazing bead framing the decorative upper artwork
+  const trimBarGeo = new THREE.BoxGeometry(railW - 0.006, 0.014, 0.042);
+  for (const ty of [upperBottom + 0.007, upperTop - 0.007]) {
+    const bar = new THREE.Mesh(trimBarGeo, mats.espressoDoorFrame);
+    bar.position.set(0, ty, 0.008);
+    leafGroup.add(bar);
   }
 
-  // Precision brushed-metallic lever door handle + backplate (both sides)
-  const plateGeo = new RoundedBoxGeometry(0.046, 0.17, 0.014, 2, 0.006);
-  const stemGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.045, 12);
-  const leverGeo = new RoundedBoxGeometry(0.13, 0.022, 0.018, 2, 0.006);
+  // Warm satin champagne-metallic lever door handle & escutcheon plate (both sides)
+  const plateGeo = new RoundedBoxGeometry(0.042, 0.16, 0.014, 2, 0.006);
+  const stemGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.042, 12);
+  const leverGeo = new RoundedBoxGeometry(0.125, 0.021, 0.018, 2, 0.006);
   const handleX = leafW / 2 - stileW / 2;
-  const handleY = doorBaseY + leafH * 0.44;
+  const handleY = doorBaseY + leafH * midFrac;
 
   for (const zSign of [-1, 1] as const) {
-    const plate = new THREE.Mesh(plateGeo, mats.anodizedTrim);
+    const plate = new THREE.Mesh(plateGeo, mats.satinChampagneHardware);
     plate.position.set(handleX, handleY, 0.008 + zSign * (leafD / 2 + 0.006));
     leafGroup.add(plate);
 
-    const stem = new THREE.Mesh(stemGeo, mats.brightSteel);
+    const stem = new THREE.Mesh(stemGeo, mats.satinChampagneHardware);
     stem.rotation.x = Math.PI / 2;
-    stem.position.set(handleX, handleY + 0.025, 0.008 + zSign * (leafD / 2 + 0.026));
+    stem.position.set(handleX, handleY + 0.024, 0.008 + zSign * (leafD / 2 + 0.025));
     leafGroup.add(stem);
 
-    const lever = new THREE.Mesh(leverGeo, mats.brightSteel);
+    const lever = new THREE.Mesh(leverGeo, mats.satinChampagneHardware);
     lever.position.set(
-      handleX - 0.052,
-      handleY + 0.025,
-      0.008 + zSign * (leafD / 2 + 0.048)
+      handleX - 0.05,
+      handleY + 0.024,
+      0.008 + zSign * (leafD / 2 + 0.046)
     );
     leafGroup.add(lever);
   }
 
-  // Three precision barrel hinges along the left hinge jamb
-  const barrelGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.095, 12);
-  for (const hy of [0.28, 1.24, 2.16]) {
-    const barrel = new THREE.Mesh(barrelGeo, mats.brightSteel);
+  // Three precision satin barrel hinges along the left hinge jamb
+  const barrelGeo = new THREE.CylinderGeometry(0.013, 0.013, 0.092, 12);
+  for (const hy of [0.28, 1.26, 2.18]) {
+    const barrel = new THREE.Mesh(barrelGeo, mats.satinChampagneHardware);
     barrel.position.set(
       -(frameOuterW / 2 - frameThick) + 0.004,
       doorBaseY + hy,
@@ -483,12 +527,12 @@ const VARIANT_META: Record<
   },
   "bathroom-door": {
     ariaLabel:
-      "Conceptual 3D framed bathroom door composition with brushed metallic frame and frosted upper panel",
+      "Conceptual 3D framed bathroom door composition with espresso-bronze frame, mahogany wood-grain lower panel, and scenic decorative upper panel",
     fov: 30,
-    lookY: 1.15,
-    baseAzimuth: 0.42,
-    baseElevation: 0.14,
-    getRadius: (aspect) => (aspect < 0.85 ? 6.35 : aspect < 1.15 ? 5.6 : 5.1),
+    lookY: 1.24,
+    baseAzimuth: 0.4,
+    baseElevation: 0.13,
+    getRadius: (aspect) => (aspect < 0.85 ? 6.5 : 6.25),
     shadowExtent: 3.0,
   },
 };

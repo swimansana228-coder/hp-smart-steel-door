@@ -19,6 +19,8 @@ export type Permission =
   | "staff.view"
   | "staff.invite"
   | "staff.manage"
+  | "enquiries.view"
+  | "enquiries.manage"
   | "activity.view"
   | "backup.export"
   | "settings.manage"
@@ -32,6 +34,7 @@ const EDITOR: readonly Permission[] = [
   "media.feature",
   "media.publish",
   "media.preview",
+  "enquiries.view",
   "activity.view",
 ];
 
@@ -41,6 +44,7 @@ const ADMINISTRATOR: readonly Permission[] = [
   "media.restore",
   "media.delete_permanent",
   "media.privacy_release",
+  "enquiries.manage",
   "staff.view",
   "staff.invite",
   "staff.manage",

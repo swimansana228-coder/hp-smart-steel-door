@@ -1,11 +1,13 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
+  AlertCircle,
   ArrowUpRight,
-  Check,
+  CheckCircle2,
   Clock,
-  Copy,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -15,6 +17,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type { ServiceCategoryKey } from "@/types";
+import type { EnquirySubmissionResponse } from "@/lib/enquiries/types";
 import { Container } from "@/components/layout/Container";
 import { GsapSection } from "@/components/motion/GsapMotion";
 import { InteractiveWorkshopMap } from "@/components/sections/InteractiveWorkshopMap";
@@ -32,6 +35,8 @@ interface EnquiryFormState {
   service: ServiceSelectOption;
   location: string;
   message: string;
+  /** Invisible honeypot field for automated spam filtering. */
+  website: string;
 }
 
 const serviceOptions: readonly {
@@ -51,25 +56,36 @@ const serviceOptions: readonly {
   },
 ];
 
-const initialFormState: EnquiryFormState = {
-  name: "",
-  phone: "",
-  email: "",
-  service: siteConfig.divisions[0]?.categoryKey ?? "steel-lorry-bodies",
-  location: "",
-  message: "",
-};
+function createInitialFormState(
+  defaultService?: ServiceCategoryKey
+): EnquiryFormState {
+  return {
+    name: "",
+    phone: "",
+    email: "",
+    service:
+      defaultService ??
+      siteConfig.divisions[0]?.categoryKey ??
+      "steel-lorry-bodies",
+    location: "",
+    message: "",
+    website: "",
+  };
+}
 
-function formatEnquiryPlainText(form: EnquiryFormState): string {
+function formatWhatsAppFollowUp(
+  form: EnquiryFormState,
+  referenceCode?: string
+): string {
   const selectedLabel =
     serviceOptions.find((o) => o.value === form.service)?.label ?? form.service;
 
   return [
     `Hello ${siteConfig.companyName},`,
+    referenceCode ? `Website Enquiry Ref: ${referenceCode}` : null,
     "",
     `Name: ${form.name}`,
     `Phone / WhatsApp: ${form.phone}`,
-    form.email ? `Email: ${form.email}` : null,
     `Category: ${selectedLabel}`,
     form.location ? `Location: ${form.location}` : null,
     "",
@@ -80,22 +96,55 @@ function formatEnquiryPlainText(form: EnquiryFormState): string {
     .join("\n");
 }
 
+interface ContactSectionProps {
+  /** Pre-selects a division when embedded on dedicated service pages. */
+  readonly defaultService?: ServiceCategoryKey;
+  /** Optional override for the section heading on dedicated service pages. */
+  readonly heading?: string;
+  /** Optional hide-map toggle when embedded as a compact service enquiry band. */
+  readonly hideMap?: boolean;
+}
+
 /**
- * Contact & enquiry section on architectural warm concrete pairing direct
- * WhatsApp/Call actions, verified Yakkatuwa contact ledger, honest ready-to-send
- * enquiry form, and privacy-first keyless Google Maps embed.
+ * Contact & live enquiry section pairing direct WhatsApp/Call actions,
+ * verified Yakkatuwa contact details, a real server-validated enquiry backend
+ * (`POST /api/enquiries`), and the click-to-load Google Maps embed.
  */
-export function ContactSection() {
-  const [form, setForm] = useState<EnquiryFormState>(initialFormState);
-  const [showPreparedActions, setShowPreparedActions] = useState(false);
-  const [copiedToClipboard, setCopiedToClipboard] = useState(false);
+export function ContactSection({
+  defaultService,
+  heading = "Speak with our workshop team",
+  hideMap = false,
+}: ContactSectionProps = {}) {
+  const pathname = usePathname();
+  const [form, setForm] = useState<EnquiryFormState>(() =>
+    createInitialFormState(defaultService)
+  );
+  const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<string, string>>
+  >({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [duplicateRef, setDuplicateRef] = useState<string | null>(null);
+  const [submittedReceipt, setSubmittedReceipt] = useState<{
+    readonly referenceCode: string;
+    readonly emailNotified: boolean;
+    readonly snapshot: EnquiryFormState;
+  } | null>(null);
+
+  const formStartedAtRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   useEffect(() => {
     const handleServiceSelect = (event: Event) => {
       const customEvent = event as CustomEvent<ServiceCategoryKey>;
       if (customEvent.detail) {
         setForm((prev) => ({ ...prev, service: customEvent.detail }));
-        setShowPreparedActions(false);
+        setSubmitError(null);
+        setDuplicateRef(null);
+        setSubmittedReceipt(null);
       }
     };
 
@@ -118,37 +167,113 @@ export function ContactSection() {
     factoryAddress,
     mapsDirectionsHref,
     operatingHours,
-    isFormBackendActive,
   } = siteConfig.contact;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const updateField = <K extends keyof EnquiryFormState>(
+    key: K,
+    value: EnquiryFormState[K]
+  ) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+    if (submitError) setSubmitError(null);
+    if (duplicateRef) setDuplicateRef(null);
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setCopiedToClipboard(false);
+    if (submitting) return;
 
-    if (!isFormBackendActive) {
-      setShowPreparedActions(true);
+    // Fast client-side check before hitting the API (server enforces all rules independently)
+    const localErrors: Partial<Record<string, string>> = {};
+    if (form.name.trim().length < 2) {
+      localErrors.name = "Please enter your name or company name.";
     }
-  };
+    if (form.phone.replace(/\D/g, "").length < 7) {
+      localErrors.phone = "Please enter a valid telephone or WhatsApp number.";
+    }
+    if (form.message.trim().length < 10) {
+      localErrors.message =
+        "Please describe your requirement (at least 10 characters).";
+    }
+    if (Object.keys(localErrors).length > 0) {
+      setFieldErrors(localErrors);
+      setSubmitError("Please check the highlighted fields and try again.");
+      return;
+    }
 
-  const handleCopyDraft = async () => {
+    setSubmitting(true);
+    setFieldErrors({});
+    setSubmitError(null);
+    setDuplicateRef(null);
+
     try {
-      await navigator.clipboard.writeText(formatEnquiryPlainText(form));
-      setCopiedToClipboard(true);
-      window.setTimeout(() => setCopiedToClipboard(false), 3000);
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: form.service,
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          location: form.location,
+          message: form.message,
+          website: form.website,
+          sourcePath: pathname || "/",
+          formStartedAt: formStartedAtRef.current,
+        }),
+      });
+
+      const payload = (await response.json()) as EnquirySubmissionResponse;
+
+      if (!response.ok || !payload.ok) {
+        if (payload.fieldErrors) {
+          setFieldErrors(payload.fieldErrors);
+        }
+        if (payload.duplicate && payload.referenceCode) {
+          setDuplicateRef(payload.referenceCode);
+        }
+        setSubmitError(
+          payload.error ||
+            "We could not submit your enquiry right now. Please reach us directly on WhatsApp or telephone."
+        );
+        return;
+      }
+
+      const snapshot = { ...form };
+      setSubmittedReceipt({
+        referenceCode: payload.referenceCode ?? "ENQ-RECEIVED",
+        emailNotified: Boolean(payload.emailNotified),
+        snapshot,
+      });
+      setForm(createInitialFormState(defaultService));
+      formStartedAtRef.current = Date.now();
     } catch {
-      setCopiedToClipboard(false);
+      setSubmitError(
+        "Network error while sending your enquiry. Please check your connection or message us directly on WhatsApp (+94 77 073 0877)."
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const selectedServiceLabel =
-    serviceOptions.find((o) => o.value === form.service)?.label ?? form.service;
-  const preparedPlainText = formatEnquiryPlainText(form);
-  const preparedWhatsAppHref = `https://wa.me/94770730877?text=${encodeURIComponent(
-    preparedPlainText
+  const receiptWhatsAppHref = submittedReceipt
+    ? `https://wa.me/94770730877?text=${encodeURIComponent(
+        formatWhatsAppFollowUp(
+          submittedReceipt.snapshot,
+          submittedReceipt.referenceCode
+        )
+      )}`
+    : whatsappHref;
+
+  const fallbackWhatsAppHref = `https://wa.me/94770730877?text=${encodeURIComponent(
+    formatWhatsAppFollowUp(form, duplicateRef ?? undefined)
   )}`;
-  const preparedMailtoHref = `mailto:${email}?subject=${encodeURIComponent(
-    `Website Enquiry — ${selectedServiceLabel} (${form.name || "Customer"})`
-  )}&body=${encodeURIComponent(preparedPlainText)}`;
 
   return (
     <GsapSection
@@ -161,8 +286,8 @@ export function ContactSection() {
           <div className="lg:col-span-5">
             <SectionHeader
               eyebrow="Contact us"
-              title="Speak with our workshop team"
-              description="Call, message on WhatsApp, email, or visit our workshop at Kurundugahahetekma, Batapola Road, Yakkatuwa to discuss your requirement."
+              title={heading}
+              description="Submit an enquiry online, call, message on WhatsApp, email, or visit our workshop at Kurundugahahetekma, Batapola Road, Yakkatuwa."
               theme="light"
             />
 
@@ -301,7 +426,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Honest WhatsApp / Email Enquiry Builder */}
+          {/* Right Column: Live Server-Backed Customer Enquiry Form */}
           <div className="lg:col-span-7">
             <div
               data-gsap="fade"
@@ -310,73 +435,121 @@ export function ContactSection() {
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-workshop-rule pb-5">
                 <div>
                   <h3 className="font-display text-2xl font-medium tracking-tight text-ink-primary">
-                    Prepare your enquiry
+                    Send an enquiry
                   </h3>
                   <p className="mt-1.5 text-sm text-ink-secondary">
-                    Fill in your details below to prepare a message you can send
-                    directly via WhatsApp or email.
+                    Submit your lorry body or bathroom door requirement directly
+                    to our workshop team for review and callback.
                   </p>
                 </div>
                 <span className="text-xs text-ink-muted">* Required</span>
               </div>
 
-              {/* Honest Prepared-Message Panel */}
-              {showPreparedActions && (
+              {/* Confirmed Submission Receipt */}
+              {submittedReceipt && (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 rounded-xl border border-forge-500/40 bg-workshop-concrete p-5"
+                  className="mt-6 rounded-xl border border-emerald-600/35 bg-emerald-50/70 p-5 text-ink-primary"
                 >
-                  <p className="font-display text-base font-medium text-ink-primary">
-                    Your enquiry message is ready to send
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                    This form prepares your message locally and does not send it
-                    automatically. Choose WhatsApp, email, or copy the text
-                    below to reach our team:
-                  </p>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2
+                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-display text-base font-semibold text-ink-primary">
+                        Enquiry received — Ref:{" "}
+                        <span className="font-mono text-emerald-800">
+                          {submittedReceipt.referenceCode}
+                        </span>
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                        Thank you, {submittedReceipt.snapshot.name}. Your
+                        enquiry has been logged securely for our Yakkatuwa
+                        workshop team. Need an immediate response? You can also
+                        share your reference directly on WhatsApp or call us.
+                      </p>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={preparedWhatsAppHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-forge-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
-                    >
-                      <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                      <span>Send via WhatsApp</span>
-                    </a>
-
-                    <a
-                      href={preparedMailtoHref}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-charcoal-950"
-                    >
-                      <Mail className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-                      <span>Open in email app</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={handleCopyDraft}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-workshop-rule bg-workshop-white px-4 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:border-workshop-rule-strong hover:text-ink-primary"
-                    >
-                      {copiedToClipboard ? (
-                        <>
-                          <Check className="h-4 w-4 text-forge-600" strokeWidth={1.5} aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-                          <span>Copy text</span>
-                        </>
-                      )}
-                    </button>
+                      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={receiptWhatsAppHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-forge-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-forge-700"
+                        >
+                          <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          <span>Follow up on WhatsApp</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setSubmittedReceipt(null)}
+                          className="inline-flex min-h-10 items-center rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-charcoal-950"
+                        >
+                          Send another enquiry
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              {/* Server Validation / Duplicate / Rate-Limit Error Banner */}
+              {submitError && (
+                <div
+                  role="alert"
+                  className="mt-6 rounded-xl border border-red-500/35 bg-red-50 p-4 text-sm text-red-900"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium leading-relaxed">{submitError}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <a
+                          href={fallbackWhatsAppHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-forge-600 px-3.5 text-xs font-medium text-white hover:bg-forge-700"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Message on WhatsApp instead</span>
+                        </a>
+                        <a
+                          href={telephoneHref}
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3.5 text-xs font-medium text-red-900 hover:bg-red-50"
+                        >
+                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Call {telephone}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                {/* Honeypot anti-spam trap (hidden from real visitors and screen readers) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="enquiry-website">Leave this field blank</label>
+                  <input
+                    id="enquiry-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={(e) => updateField("website", e.target.value)}
+                  />
+                </div>
+
                 {/* Category Selector Chips */}
                 <fieldset>
                   <legend className="block text-sm font-medium text-ink-primary">
@@ -390,13 +563,7 @@ export function ContactSection() {
                           key={option.value}
                           type="button"
                           aria-pressed={isSelected}
-                          onClick={() => {
-                            setShowPreparedActions(false);
-                            setForm((prev) => ({
-                              ...prev,
-                              service: option.value,
-                            }));
-                          }}
+                          onClick={() => updateField("service", option.value)}
                           className={cn(
                             "inline-flex min-h-10 items-center rounded-lg border px-3.5 text-sm font-medium transition-colors duration-150",
                             isSelected
@@ -409,6 +576,11 @@ export function ContactSection() {
                       );
                     })}
                   </div>
+                  {fieldErrors.service && (
+                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                      {fieldErrors.service}
+                    </p>
+                  )}
                 </fieldset>
 
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -424,15 +596,30 @@ export function ContactSection() {
                       name="name"
                       type="text"
                       required
+                      maxLength={120}
                       autoComplete="name"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={
+                        fieldErrors.name ? "enquiry-name-error" : undefined
+                      }
                       value={form.name}
-                      onChange={(e) => {
-                        setShowPreparedActions(false);
-                        setForm((prev) => ({ ...prev, name: e.target.value }));
-                      }}
+                      onChange={(e) => updateField("name", e.target.value)}
                       placeholder="Full name or company"
-                      className="mt-2 w-full rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-forge-500 focus:outline-none sm:text-sm"
+                      className={cn(
+                        "mt-2 w-full rounded-lg border bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:outline-none sm:text-sm",
+                        fieldErrors.name
+                          ? "border-red-500 focus:border-red-600"
+                          : "border-workshop-rule-strong focus:border-forge-500"
+                      )}
                     />
+                    {fieldErrors.name && (
+                      <p
+                        id="enquiry-name-error"
+                        className="mt-1.5 text-xs font-medium text-red-600"
+                      >
+                        {fieldErrors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -448,18 +635,30 @@ export function ContactSection() {
                       name="phone"
                       type="tel"
                       required
+                      maxLength={32}
                       autoComplete="tel"
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      aria-describedby={
+                        fieldErrors.phone ? "enquiry-phone-error" : undefined
+                      }
                       value={form.phone}
-                      onChange={(e) => {
-                        setShowPreparedActions(false);
-                        setForm((prev) => ({
-                          ...prev,
-                          phone: e.target.value,
-                        }));
-                      }}
+                      onChange={(e) => updateField("phone", e.target.value)}
                       placeholder="Preferred callback number"
-                      className="mt-2 w-full rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-forge-500 focus:outline-none sm:text-sm"
+                      className={cn(
+                        "mt-2 w-full rounded-lg border bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:outline-none sm:text-sm",
+                        fieldErrors.phone
+                          ? "border-red-500 focus:border-red-600"
+                          : "border-workshop-rule-strong focus:border-forge-500"
+                      )}
                     />
+                    {fieldErrors.phone && (
+                      <p
+                        id="enquiry-phone-error"
+                        className="mt-1.5 text-xs font-medium text-red-600"
+                      >
+                        {fieldErrors.phone}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -476,14 +675,9 @@ export function ContactSection() {
                       id="enquiry-location"
                       name="location"
                       type="text"
+                      maxLength={160}
                       value={form.location}
-                      onChange={(e) => {
-                        setShowPreparedActions(false);
-                        setForm((prev) => ({
-                          ...prev,
-                          location: e.target.value,
-                        }));
-                      }}
+                      onChange={(e) => updateField("location", e.target.value)}
                       placeholder="Vehicle or project location"
                       className="mt-2 w-full rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-forge-500 focus:outline-none sm:text-sm"
                     />
@@ -501,18 +695,30 @@ export function ContactSection() {
                       id="enquiry-email"
                       name="email"
                       type="email"
+                      maxLength={320}
                       autoComplete="email"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={
+                        fieldErrors.email ? "enquiry-email-error" : undefined
+                      }
                       value={form.email}
-                      onChange={(e) => {
-                        setShowPreparedActions(false);
-                        setForm((prev) => ({
-                          ...prev,
-                          email: e.target.value,
-                        }));
-                      }}
+                      onChange={(e) => updateField("email", e.target.value)}
                       placeholder="Optional email for quotations"
-                      className="mt-2 w-full rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-forge-500 focus:outline-none sm:text-sm"
+                      className={cn(
+                        "mt-2 w-full rounded-lg border bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:outline-none sm:text-sm",
+                        fieldErrors.email
+                          ? "border-red-500 focus:border-red-600"
+                          : "border-workshop-rule-strong focus:border-forge-500"
+                      )}
                     />
+                    {fieldErrors.email && (
+                      <p
+                        id="enquiry-email-error"
+                        className="mt-1.5 text-xs font-medium text-red-600"
+                      >
+                        {fieldErrors.email}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -528,17 +734,29 @@ export function ContactSection() {
                     name="message"
                     rows={4}
                     required
+                    maxLength={3000}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    aria-describedby={
+                      fieldErrors.message ? "enquiry-message-error" : undefined
+                    }
                     value={form.message}
-                    onChange={(e) => {
-                      setShowPreparedActions(false);
-                      setForm((prev) => ({
-                        ...prev,
-                        message: e.target.value,
-                      }));
-                    }}
+                    onChange={(e) => updateField("message", e.target.value)}
                     placeholder="Briefly describe your steel lorry body, aluminium lorry body, or bathroom door requirement..."
-                    className="mt-2 w-full resize-y rounded-lg border border-workshop-rule-strong bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-forge-500 focus:outline-none sm:text-sm"
+                    className={cn(
+                      "mt-2 w-full resize-y rounded-lg border bg-workshop-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:outline-none sm:text-sm",
+                      fieldErrors.message
+                        ? "border-red-500 focus:border-red-600"
+                        : "border-workshop-rule-strong focus:border-forge-500"
+                    )}
                   />
+                  {fieldErrors.message && (
+                    <p
+                      id="enquiry-message-error"
+                      className="mt-1.5 text-xs font-medium text-red-600"
+                    >
+                      {fieldErrors.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
@@ -546,14 +764,32 @@ export function ContactSection() {
                     type="submit"
                     variant="primary"
                     size="lg"
+                    disabled={submitting}
                     className="w-full max-w-sm sm:w-auto sm:max-w-none"
                   >
-                    <span>Prepare enquiry</span>
-                    <Send className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    {submitting ? (
+                      <>
+                        <Loader2
+                          className="h-4 w-4 shrink-0 animate-spin"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        <span>Sending enquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit enquiry</span>
+                        <Send
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </>
+                    )}
                   </Button>
 
                   <p className="text-center text-xs text-ink-muted sm:text-right">
-                    Prepares your message for WhatsApp or email dispatch.
+                    Saved directly for our Yakkatuwa team · Or reach us on WhatsApp anytime.
                   </p>
                 </div>
               </form>
@@ -562,7 +798,7 @@ export function ContactSection() {
         </div>
 
         {/* Full-Width Matte Charcoal Click-to-Load Google Maps Panel */}
-        <InteractiveWorkshopMap />
+        {!hideMap && <InteractiveWorkshopMap />}
       </Container>
     </GsapSection>
   );

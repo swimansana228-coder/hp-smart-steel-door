@@ -7,6 +7,7 @@ export function isPublicAdminPath(pathname: string): boolean {
 
 export const ADMIN_NAV = [
   { href: "/admin", label: "Dashboard", permission: "media.view" },
+  { href: "/admin/enquiries", label: "Enquiries", permission: "enquiries.view" },
   { href: "/admin/media", label: "Media Library", permission: "media.view" },
   { href: "/admin/categories", label: "Categories", permission: "media.view" },
   { href: "/admin/team", label: "Team", permission: "staff.view" },

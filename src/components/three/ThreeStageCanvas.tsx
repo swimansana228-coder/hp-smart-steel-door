@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Box } from "lucide-react";
 import * as THREE from "three";
 import {
   getDeviceQualityProfile,
@@ -46,6 +47,8 @@ export interface ThreeStageCanvasProps {
   readonly paused?: boolean;
   /** If true, mounts WebGL immediately (used for above-the-fold Hero). Otherwise waits until near viewport. */
   readonly eager?: boolean;
+  /** On constrained/low-RAM/Data-Saver phones, show static fallback until visitor taps to load 3D. */
+  readonly deferOnConstrainedMobile?: boolean;
   /** Optional background color hex for WebGL clear (defaults to transparent over dark architectural surface). */
   readonly clearColor?: number | null;
 }
@@ -54,6 +57,7 @@ export interface ThreeStageCanvasProps {
  * Reusable client-only WebGL canvas host with:
  * - Lazy viewport mounting & far-offscreen context release (keeps GPU context count minimal on mobile)
  * - Automatic off-screen & hidden-tab RAF pausing
+ * - Tap-to-load protection for low-RAM / Data-Saver mobile phones
  * - Container-aware ResizeObserver
  * - DPR capping & WebGL context-loss fallback
  * - Strict prefers-reduced-motion single-frame static rendering
@@ -68,6 +72,7 @@ export function ThreeStageCanvas({
   animate = true,
   paused = false,
   eager = false,
+  deferOnConstrainedMobile = !eager,
   clearColor = null,
 }: ThreeStageCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -82,9 +87,22 @@ export function ThreeStageCanvas({
   const [isVisible, setIsVisible] = useState(eager);
   const [webglReady, setWebglReady] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
+  const [awaitingMobileTap, setAwaitingMobileTap] = useState(false);
+  const [userOptedIn3d, setUserOptedIn3d] = useState(false);
 
   const isVisibleRef = useRef(isVisible);
   isVisibleRef.current = isVisible;
+
+  useEffect(() => {
+    if (!deferOnConstrainedMobile || userOptedIn3d) {
+      setAwaitingMobileTap(false);
+      return;
+    }
+    const q = getDeviceQualityProfile();
+    if (q.isConstrainedMobile) {
+      setAwaitingMobileTap(true);
+    }
+  }, [deferOnConstrainedMobile, userOptedIn3d]);
 
   // Observe proximity for mounting / releasing WebGL context and visibility for RAF pause
   useEffect(() => {
@@ -135,7 +153,7 @@ export function ThreeStageCanvas({
 
   // Initialize and drive WebGLRenderer only while mounted near viewport
   useEffect(() => {
-    if (!shouldMountGl) {
+    if (!shouldMountGl || awaitingMobileTap) {
       setWebglReady(false);
       return;
     }
@@ -150,6 +168,11 @@ export function ThreeStageCanvas({
     }
 
     const quality = getDeviceQualityProfile();
+    if (deferOnConstrainedMobile && quality.isConstrainedMobile && !userOptedIn3d) {
+      setAwaitingMobileTap(true);
+      setWebglReady(false);
+      return;
+    }
     const width = Math.max(1, mountEl.clientWidth);
     const height = Math.max(1, mountEl.clientHeight);
 
@@ -199,9 +222,15 @@ export function ThreeStageCanvas({
     // Cap continuous redraws to ~30fps on mobile to keep ordinary Android phones cool & responsive
     const minFrameMs = quality.isMobile ? 32 : 0;
 
+    window.__HP_3D_TELEMETRY ??= { activeContexts: 0, framesRendered: 0 };
+    window.__HP_3D_TELEMETRY.activeContexts += 1;
+
     function renderFrame() {
       if (disposed) return;
       renderer.render(scene, camera);
+      if (window.__HP_3D_TELEMETRY) {
+        window.__HP_3D_TELEMETRY.framesRendered += 1;
+      }
     }
 
     function tick(now: number) {
@@ -343,11 +372,26 @@ export function ThreeStageCanvas({
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
       controller?.dispose();
       renderer.dispose();
+      if (window.__HP_3D_TELEMETRY) {
+        window.__HP_3D_TELEMETRY.activeContexts = Math.max(
+          0,
+          window.__HP_3D_TELEMETRY.activeContexts - 1
+        );
+      }
       if (canvas.parentNode === mountEl) {
         mountEl.removeChild(canvas);
       }
     };
-  }, [shouldMountGl, ariaLabel, fov, animate, clearColor]);
+  }, [
+    shouldMountGl,
+    awaitingMobileTap,
+    deferOnConstrainedMobile,
+    userOptedIn3d,
+    ariaLabel,
+    fov,
+    animate,
+    clearColor,
+  ]);
 
   // Nudge the active canvas loop when returning into viewport or unpausing
   useEffect(() => {
@@ -356,18 +400,26 @@ export function ThreeStageCanvas({
     }
   }, [isVisible, paused]);
 
+  const stageState = webglUnavailable
+    ? "fallback"
+    : awaitingMobileTap
+      ? "deferred-mobile"
+      : webglReady
+        ? "active"
+        : "loading";
+
   return (
     <div
       ref={hostRef}
-      data-webgl-stage={webglUnavailable ? "fallback" : webglReady ? "active" : "loading"}
+      data-webgl-stage={stageState}
       className={cn("relative overflow-hidden bg-charcoal-950", className)}
     >
-      {/* Static visual fallback (visible before first frame, when off-screen, or without WebGL) */}
+      {/* Static visual fallback (visible before first frame, on constrained mobile, or without WebGL) */}
       <div
-        aria-hidden={webglReady && !webglUnavailable}
+        aria-hidden={webglReady && !webglUnavailable && !awaitingMobileTap}
         className={cn(
           "absolute inset-0 transition-opacity duration-300",
-          webglReady && !webglUnavailable
+          webglReady && !webglUnavailable && !awaitingMobileTap
             ? "pointer-events-none opacity-0"
             : "opacity-100"
         )}
@@ -375,8 +427,25 @@ export function ThreeStageCanvas({
         {fallback}
       </div>
 
+      {/* Tap-to-load 3D button shown only on low-RAM / Data-Saver mobile phones */}
+      {awaitingMobileTap && !webglUnavailable && (
+        <div className="absolute inset-x-3 bottom-3 z-20 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setUserOptedIn3d(true);
+              setAwaitingMobileTap(false);
+            }}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/25 bg-charcoal-950/90 px-3.5 text-xs font-medium text-white shadow-lg backdrop-blur-sm transition-colors hover:border-forge-500 hover:bg-charcoal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+          >
+            <Box className="h-3.5 w-3.5 text-forge-400" strokeWidth={1.7} aria-hidden="true" />
+            <span>Load interactive 3D view</span>
+          </button>
+        </div>
+      )}
+
       {/* Live WebGL Canvas Mount */}
-      {!webglUnavailable && (
+      {!webglUnavailable && !awaitingMobileTap && (
         <div
           ref={canvasMountRef}
           className={cn(
@@ -387,7 +456,7 @@ export function ThreeStageCanvas({
       )}
 
       {/* Optional studio overlay UI (hidden cleanly when showing static WebGL-unavailable fallback) */}
-      {webglReady && !webglUnavailable && children}
+      {webglReady && !webglUnavailable && !awaitingMobileTap && children}
     </div>
   );
 }

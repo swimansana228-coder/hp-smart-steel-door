@@ -7,6 +7,8 @@ import { categoryLabel, EmptyState, PageHeader, Panel, StatusBadge } from "@/com
 import { CATEGORY_LABELS, CMS_CATEGORIES } from "@/lib/cms/constants";
 import { requireStaffPage } from "@/lib/cms/dal";
 import { getDashboardStats, listActivity, listAwaitingReview, listRecentImages } from "@/lib/cms/queries";
+import { ENQUIRY_CATEGORY_LABELS } from "@/lib/enquiries/types";
+import { listAdminEnquiries } from "@/lib/enquiries/store";
 import { getPortfolioSource } from "@/lib/supabase/env";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -37,11 +39,12 @@ export default async function AdminDashboardPage({
 }) {
   const session = await requireStaffPage("media.view");
   const params = await searchParams;
-  const [stats, recent, review, activity] = await Promise.all([
+  const [stats, recent, review, activity, enquiries] = await Promise.all([
     getDashboardStats(),
     listRecentImages(8),
     listAwaitingReview(8),
     listActivity(1, 8),
+    listAdminEnquiries(5),
   ]);
   const cmsLive = getPortfolioSource() === "cms";
 
@@ -75,12 +78,49 @@ export default async function AdminDashboardPage({
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        <Stat label="New enquiries" value={enquiries.counts.newCount} tone="accent" />
         <Stat label="Total photographs" value={stats.total} />
-        <Stat label="Published" value={stats.published} tone="accent" />
+        <Stat label="Published" value={stats.published} />
         <Stat label="Drafts" value={stats.drafts} />
         <Stat label="Awaiting review" value={stats.needsClassification + stats.privacyHolds} tone="warn" />
       </div>
+
+      {enquiries.rows.length > 0 && (
+        <Panel
+          title="Latest customer enquiries"
+          action={
+            <Link
+              href="/admin/enquiries"
+              className="font-mono text-[11px] uppercase tracking-wider text-forge-400 hover:text-forge-300"
+            >
+              Open inbox ({enquiries.counts.total})
+            </Link>
+          }
+        >
+          <ul className="divide-y divide-white/[0.06]">
+            {enquiries.rows.slice(0, 4).map((enq) => (
+              <li
+                key={enq.referenceCode}
+                className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+              >
+                <div className="min-w-0">
+                  <span className="font-mono text-xs text-forge-400">
+                    {enq.referenceCode}
+                  </span>{" "}
+                  <span className="text-sm font-medium text-white">
+                    {enq.customerName}
+                  </span>{" "}
+                  <span className="text-xs text-steel-400">({enq.phone})</span>
+                </div>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-steel-300">
+                  {ENQUIRY_CATEGORY_LABELS[enq.category]} · {enq.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Panel title="Photographs per category" className="xl:col-span-1">

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { handleSectionAnchorClick } from "@/lib/navigation";
+import { SERVICE_PAGE_PATHS } from "@/lib/seo/structuredData";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { cn } from "@/lib/utils";
 
@@ -29,10 +31,20 @@ const SECTION_IDS = [
  * - Always provides direct 1-tap Call, WhatsApp, and Menu access on mobile
  */
 export function Navbar() {
+  const pathname = usePathname();
+  const isServiceSubpage = Object.values(SERVICE_PAGE_PATHS).includes(
+    pathname || ""
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("home");
+  const [activeSection, setActiveSection] = useState<string>(
+    isServiceSubpage ? "services" : "home"
+  );
   const [isOverHero, setIsOverHero] = useState(true);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    setActiveSection(isServiceSubpage ? "services" : "home");
+  }, [isServiceSubpage]);
 
   useScrollLock(mobileMenuOpen);
 
@@ -54,9 +66,14 @@ export function Navbar() {
       window.removeEventListener("scroll", updateHeaderTheme);
       window.removeEventListener("resize", updateHeaderTheme);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
+    if (isServiceSubpage) {
+      setActiveSection("services");
+      return;
+    }
+
     const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
@@ -80,7 +97,7 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname, isServiceSubpage]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -325,6 +342,35 @@ export function Navbar() {
                     );
                   })}
                 </ul>
+
+                {/* Direct Service Division Pages inside Mobile Drawer */}
+                <div className="mt-4 border-t border-workshop-rule pt-4">
+                  <p className="text-xs font-medium text-ink-muted">
+                    Dedicated division pages
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {siteConfig.divisions.map((division) => {
+                      const path = SERVICE_PAGE_PATHS[division.categoryKey];
+                      const active = pathname === path;
+                      return (
+                        <Link
+                          key={division.id}
+                          href={path}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={cn(
+                            "inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors",
+                            active
+                              ? "border-charcoal-950 bg-charcoal-950 text-white"
+                              : "border-workshop-rule bg-workshop-concrete text-ink-primary hover:border-charcoal-950"
+                          )}
+                        >
+                          <span>{division.title}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <div className="mt-5 space-y-3 border-t border-workshop-rule pt-5">
                   <div className="mx-auto flex max-w-sm flex-col gap-2.5 xs:max-w-none xs:grid xs:grid-cols-2">

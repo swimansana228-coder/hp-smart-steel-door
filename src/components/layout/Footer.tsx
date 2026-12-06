@@ -23,6 +23,7 @@ import {
   MEDIA_QUERIES,
 } from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
+import { SERVICE_PAGE_PATHS } from "@/lib/seo/structuredData";
 
 /**
  * Refined corporate near-black footer featuring consultation bar, structured
@@ -165,15 +166,14 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Official Categories */}
+          {/* Column 3: Official Categories (Dedicated SEO Service Pages) */}
           <div className="col-span-1 lg:col-span-3">
             <h3 className="text-sm font-medium text-white">Services</h3>
             <ul className="mt-4 space-y-1">
               {siteConfig.divisions.map((division) => (
                 <li key={division.id}>
                   <Link
-                    href={division.href}
-                    onClick={(e) => handleSectionAnchorClick(e, division.href)}
+                    href={SERVICE_PAGE_PATHS[division.categoryKey]}
                     className="inline-flex min-h-10 items-center text-sm text-ink-dark-secondary transition-colors duration-150 hover:text-white"
                   >
                     {division.title}
