@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { officialCategories } from "@/config/categories";
 import { projectCategories, projectGallerySlots } from "@/config/projects";
+import { steelLorryStageLabels } from "@/config/steelLorryPhotos";
 import type {
   LightboxImageItem,
   OfficialCategoryKey,
@@ -16,29 +17,138 @@ import type {
 } from "@/types";
 import { Container } from "@/components/layout/Container";
 import { GsapSection } from "@/components/motion/GsapMotion";
+import {
+  FeaturedProjectViewer,
+  type FeaturedProjectViewerItem,
+} from "@/components/sections/FeaturedProjectViewer";
 import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { SteelLorryGallery } from "@/components/sections/SteelLorryGallery";
+import {
+  SteelLorryGallery,
+  type SteelLorryStageFilter,
+} from "@/components/sections/SteelLorryGallery";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import {
   dispatchEnquiryServiceSelect,
   SELECT_PROJECT_CATEGORY_EVENT,
 } from "@/lib/events";
-import { gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
+import {
+  ensureGsapRegistered,
+  gsap,
+  MEDIA_QUERIES,
+  MOTION,
+} from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const INITIAL_MASONRY_PREVIEW_COUNT = 6;
 const STEEL_LORRY_KEY: OfficialCategoryKey = "steel-lorry-bodies";
+const BATHROOM_DOORS_KEY: OfficialCategoryKey = "bathroom-doors";
+const FEATURED_VIEWER_LIMIT = 8;
 
 type ConfirmedGallerySlot = ProjectGallerySlot & {
   readonly category: OfficialCategoryKey;
+  readonly isFeatured?: boolean;
 };
 
+type ValidPhotoSlot = ConfirmedGallerySlot & { readonly imageSrc: string };
+
+function isPlateRedactedSlot(slot: ValidPhotoSlot): boolean {
+  return (
+    slot.imageSrc.includes("plate-redacted") ||
+    /crane lorry|tailgate view|tailgate & hinge|slatted headboard|rear view/i.test(
+      slot.title
+    )
+  );
+}
+
+function toViewerItem(slot: ValidPhotoSlot): FeaturedProjectViewerItem {
+  const isBathroomDoor = slot.category === BATHROOM_DOORS_KEY;
+  const w = slot.width ?? (isBathroomDoor ? 1200 : 1600);
+  const h = slot.height ?? (isBathroomDoor ? 1600 : 1200);
+  return {
+    id: slot.id,
+    src: slot.imageSrc,
+    alt: slot.imageAlt,
+    width: w,
+    height: h,
+    title: slot.title,
+    summary: slot.summary,
+    category: slot.category,
+    categoryLabel: slot.categoryLabel,
+    stageLabel:
+      slot.category === STEEL_LORRY_KEY && slot.stage
+        ? steelLorryStageLabels[slot.stage]
+        : undefined,
+    slotCode: slot.slotCode,
+    preserveFullFrame: isBathroomDoor || h > w * 1.05,
+  };
+}
+
 /**
- * Premium editorial portfolio driven directly by Supabase CMS slots across the
- * three official categories, with smooth GSAP filter transition feedback,
- * aspect-faithful galleries, and consistent full-screen lightbox behavior.
+ * Prioritizes strong, clean completed Steel Lorry Body photographs first
+ * (preferring landscape, non-plate-redacted featured completed builds) so
+ * the featured viewer opens on authentic finished manufacturing craftsmanship.
+ */
+function prioritizeSteelSlots(
+  steelSlots: readonly ValidPhotoSlot[],
+  stage: SteelLorryStageFilter
+): ValidPhotoSlot[] {
+  if (stage === "fabrication") {
+    const fab = steelSlots.filter((s) => s.stage === "fabrication");
+    const landscapeHighlights = fab.filter(
+      (s) =>
+        (s.width ?? 0) > (s.height ?? 0) &&
+        /welding|press-brake|forming|fabricated drop-side|primed body floors/i.test(
+          s.title
+        )
+    );
+    const landscapeOther = fab.filter((s) => (s.width ?? 0) > (s.height ?? 0));
+    const seen = new Set<string>();
+    return [...landscapeHighlights, ...landscapeOther, ...fab].filter((s) => {
+      if (seen.has(s.id)) return false;
+      seen.add(s.id);
+      return true;
+    });
+  }
+
+  const completed = steelSlots.filter((s) => s.stage === "completed");
+  const cleanLandscapeFeatured = completed.filter(
+    (s) =>
+      s.isFeatured &&
+      (s.width ?? 0) > (s.height ?? 0) &&
+      !isPlateRedactedSlot(s)
+  );
+  const orderedCleanFeatured = [
+    ...cleanLandscapeFeatured.filter((s) =>
+      /checker|deck|headboard/i.test(s.title)
+    ),
+    ...cleanLandscapeFeatured.filter(
+      (s) => !/checker|deck|headboard/i.test(s.title)
+    ),
+  ];
+  const cleanLandscapeCompleted = completed.filter(
+    (s) => (s.width ?? 0) > (s.height ?? 0) && !isPlateRedactedSlot(s)
+  );
+  const otherCompleted = completed;
+
+  const seen = new Set<string>();
+  return [
+    ...orderedCleanFeatured,
+    ...cleanLandscapeCompleted,
+    ...otherCompleted,
+    ...(stage === "all" ? steelSlots : []),
+  ].filter((s) => {
+    if (seen.has(s.id)) return false;
+    seen.add(s.id);
+    return true;
+  });
+}
+
+/**
+ * Editorial portfolio driven directly by Supabase CMS slots across the three
+ * official categories, headed by our 2.5D real-photography FeaturedProjectViewer
+ * and backed by the complete aspect-faithful gallery, filters, and lightbox.
  */
 export function ProjectsSection({
   slots,
@@ -47,6 +157,7 @@ export function ProjectsSection({
 } = {}) {
   const gallerySlots = slots ?? projectGallerySlots;
   const [activeCategory, setActiveCategory] = useState<ProjectFilterKey>("all");
+  const [steelStage, setSteelStage] = useState<SteelLorryStageFilter>("all");
   const [expandedCategories, setExpandedCategories] = useState<
     Record<string, boolean>
   >({});
@@ -65,6 +176,7 @@ export function ProjectsSection({
       const customEvent = event as CustomEvent<ProjectFilterKey>;
       if (customEvent.detail) {
         setActiveCategory(customEvent.detail);
+        setSteelStage("all");
       }
     };
 
@@ -80,14 +192,40 @@ export function ProjectsSection({
     };
   }, []);
 
-  // Smooth GSAP category switch transition (skipped on initial SSR paint & reduced motion)
+  // Smooth GSAP category switch transition + staggered card entrance
   useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
     const stage = galleryStageRef.current;
     if (!stage) return;
+
+    ensureGsapRegistered();
+
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      const mm = gsap.matchMedia();
+      mm.add(MEDIA_QUERIES.motionSafe, () => {
+        const ctx = gsap.context(() => {
+          const cards = stage.querySelectorAll<HTMLElement>(
+            '[data-gallery-card="true"]'
+          );
+          if (cards.length === 0) return;
+          gsap.from(cards, {
+            y: 16,
+            opacity: 0,
+            duration: MOTION.duration.base,
+            stagger: MOTION.stagger.tight,
+            ease: MOTION.ease,
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: cards[0],
+              start: "top 88%",
+              once: true,
+            },
+          });
+        }, stage);
+        return () => ctx.revert();
+      });
+      return () => mm.revert();
+    }
 
     if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
 
@@ -103,6 +241,24 @@ export function ProjectsSection({
           clearProps: "transform,opacity",
         }
       );
+
+      const cards = stage.querySelectorAll<HTMLElement>(
+        '[data-gallery-card="true"]'
+      );
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0.35, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: MOTION.duration.fast,
+            stagger: 0.04,
+            ease: MOTION.ease,
+            clearProps: "transform,opacity",
+          }
+        );
+      }
     }, stage);
 
     return () => ctx.revert();
@@ -113,7 +269,7 @@ export function ProjectsSection({
   ): LightboxImageItem[] =>
     groupSlots
       .filter(
-        (s): s is ConfirmedGallerySlot & { imageSrc: string } =>
+        (s): s is ValidPhotoSlot =>
           Boolean(s.imageSrc) && !s.isPlaceholder && !failedImages[s.id]
       )
       .map((s) => ({
@@ -122,7 +278,10 @@ export function ProjectsSection({
         alt: s.imageAlt,
         width: s.width ?? 1200,
         height: s.height ?? 1600,
-        categoryLabel: s.categoryLabel,
+        categoryLabel:
+          s.category === STEEL_LORRY_KEY && s.stage
+            ? `${s.categoryLabel} · ${steelLorryStageLabels[s.stage]}`
+            : s.categoryLabel,
         title: s.title,
         summary: s.summary,
       }));
@@ -139,11 +298,77 @@ export function ProjectsSection({
     }
   };
 
+  // Curated authentic photographs for the FeaturedProjectViewer synced to active category & stage
+  const featuredViewer = useMemo<{
+    readonly contextKey: string;
+    readonly items: readonly FeaturedProjectViewerItem[];
+    readonly lightboxSlots: readonly ValidPhotoSlot[];
+  }>(() => {
+    const validSlots = gallerySlots.filter(
+      (s): s is ValidPhotoSlot =>
+        Boolean(s.imageSrc) && !s.isPlaceholder && !failedImages[s.id]
+    );
+
+    if (activeCategory === "all") {
+      const steel = prioritizeSteelSlots(
+        validSlots.filter((s) => s.category === STEEL_LORRY_KEY),
+        steelStage
+      );
+      const doors = validSlots.filter((s) => s.category === BATHROOM_DOORS_KEY);
+      const otherConfirmed = validSlots.filter(
+        (s) =>
+          s.category !== STEEL_LORRY_KEY && s.category !== BATHROOM_DOORS_KEY
+      );
+
+      // Lead with clean non-plate-redacted completed steel lorry bodies alongside real decorative doors
+      const curatedSlots = [
+        ...steel.slice(0, 4),
+        ...otherConfirmed.slice(0, 2),
+        ...doors.slice(0, 4),
+      ].slice(0, FEATURED_VIEWER_LIMIT);
+
+      const seen = new Set(curatedSlots.map((s) => s.id));
+      const remainingValid = validSlots.filter((s) => !seen.has(s.id));
+
+      return {
+        contextKey: `all:${steelStage}`,
+        items: curatedSlots.map(toViewerItem),
+        lightboxSlots: [...curatedSlots, ...remainingValid],
+      };
+    }
+
+    if (activeCategory === STEEL_LORRY_KEY) {
+      const steel = prioritizeSteelSlots(
+        validSlots.filter((s) => s.category === STEEL_LORRY_KEY),
+        steelStage
+      );
+      return {
+        contextKey: `steel:${steelStage}`,
+        items: steel.slice(0, FEATURED_VIEWER_LIMIT).map(toViewerItem),
+        lightboxSlots: steel,
+      };
+    }
+
+    // Aluminium Lorry Bodies (empty until confirmed CMS photos exist — never steel!) or Bathroom Doors
+    const catValid = validSlots.filter((s) => s.category === activeCategory);
+    return {
+      contextKey: activeCategory,
+      items: catValid.slice(0, FEATURED_VIEWER_LIMIT).map(toViewerItem),
+      lightboxSlots: catValid,
+    };
+  }, [gallerySlots, activeCategory, steelStage, failedImages]);
+
+  const handleOpenFromViewer = (item: FeaturedProjectViewerItem) => {
+    openSlotInLightbox(featuredViewer.lightboxSlots, item.id, item.category);
+  };
+
   const renderSteelLorryGallery = (
     groupSlots: readonly ConfirmedGallerySlot[]
   ) => (
     <SteelLorryGallery
       slots={groupSlots}
+      stage={steelStage}
+      onStageChange={setSteelStage}
       onOpen={(items, index) =>
         setLightboxState({ items, index, enquiryService: STEEL_LORRY_KEY })
       }
@@ -165,6 +390,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
+            data-gallery-card="true"
             className="group flex flex-col overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-workshop-rule-strong hover:shadow-[0_14px_30px_-18px_rgba(10,12,15,0.35)]"
           >
             {hasValidPhoto && slot.imageSrc ? (
@@ -228,6 +454,7 @@ export function ProjectsSection({
         return (
           <article
             key={slot.id}
+            data-gallery-card="true"
             className="group mb-5 break-inside-avoid overflow-hidden rounded-xl border border-workshop-rule bg-workshop-white p-2 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-workshop-rule-strong hover:shadow-[0_14px_30px_-18px_rgba(10,12,15,0.35)]"
           >
             {hasValidPhoto && slot.imageSrc ? (
@@ -289,7 +516,7 @@ export function ProjectsSection({
       key={slot.id}
       className="flex flex-col overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-white p-2"
     >
-      <div className="min-h-[220px] w-full overflow-hidden rounded-xl sm:aspect-[16/9]">
+      <div className="w-full overflow-hidden rounded-xl">
         <ProjectPlaceholderVisual
           schematicType={slot.schematicType ?? categoryMeta.schematicType}
           slotCode={slot.slotCode}
@@ -379,7 +606,7 @@ export function ProjectsSection({
         <SectionHeader
           eyebrow="Project portfolio"
           title="Completed work and workshop builds"
-          description="Browse real steel lorry bodies, active fabrication inside our workshop, and framed bathroom doors. Select any photograph to view it full screen."
+          description="Browse real steel lorry bodies, active fabrication inside our workshop, and framed bathroom doors. Select any photograph to inspect it in detail or open it full screen."
           theme="light"
           align="editorial"
         />
@@ -409,7 +636,12 @@ export function ProjectsSection({
                 key={category.key}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category.key)}
+                onClick={() => {
+                  setActiveCategory(category.key);
+                  if (category.key !== activeCategory) {
+                    setSteelStage("all");
+                  }
+                }}
                 className={cn(
                   "relative inline-flex min-h-12 shrink-0 items-center gap-2 px-4 py-3 text-sm font-medium transition-colors duration-150",
                   isActive
@@ -434,7 +666,18 @@ export function ProjectsSection({
           })}
         </div>
 
-        {/* Gallery Stage */}
+        {/* Cinematic 2.5D Real-Photography Featured Project Viewer (only when confirmed photos exist) */}
+        {featuredViewer.items.length > 0 && (
+          <div className="mt-8 sm:mt-10">
+            <FeaturedProjectViewer
+              items={featuredViewer.items}
+              contextKey={featuredViewer.contextKey}
+              onOpenLightbox={handleOpenFromViewer}
+            />
+          </div>
+        )}
+
+        {/* Complete Aspect-Faithful Gallery Stage */}
         <div ref={galleryStageRef}>
           {activeCategory === "all" ? (
             <div className="mt-12 space-y-16 sm:space-y-20">

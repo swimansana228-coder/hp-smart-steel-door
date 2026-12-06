@@ -15,14 +15,17 @@ import { cn } from "@/lib/utils";
 const INITIAL_COUNT = 12;
 const LOAD_STEP = 12;
 
-type StageFilter = "all" | SteelLorryPhotoStage;
+export type SteelLorryStageFilter = "all" | SteelLorryPhotoStage;
 
 interface SteelLorryGalleryProps {
   readonly slots: readonly ProjectGallerySlot[];
   readonly onOpen: (items: readonly LightboxImageItem[], index: number) => void;
+  /** Optional controlled stage filter (used by ProjectsSection to sync FeaturedProjectViewer) */
+  readonly stage?: SteelLorryStageFilter;
+  readonly onStageChange?: (nextStage: SteelLorryStageFilter) => void;
 }
 
-const stageFilters: readonly { key: StageFilter; label: string }[] = [
+const stageFilters: readonly { key: SteelLorryStageFilter; label: string }[] = [
   { key: "all", label: "All photographs" },
   { key: "completed", label: "Completed bodies" },
   { key: "fabrication", label: "Workshop & fabrication" },
@@ -33,8 +36,21 @@ const stageFilters: readonly { key: StageFilter; label: string }[] = [
  * Justified-row layout matching every photograph's native aspect ratio so
  * zero photographs are distorted or cropped, with subtle GSAP stage transitions.
  */
-export function SteelLorryGallery({ slots, onOpen }: SteelLorryGalleryProps) {
-  const [stage, setStage] = useState<StageFilter>("all");
+export function SteelLorryGallery({
+  slots,
+  onOpen,
+  stage: controlledStage,
+  onStageChange,
+}: SteelLorryGalleryProps) {
+  const [uncontrolledStage, setUncontrolledStage] =
+    useState<SteelLorryStageFilter>("all");
+  const stage = controlledStage ?? uncontrolledStage;
+  const setStage = (nextStage: SteelLorryStageFilter) => {
+    if (controlledStage === undefined) {
+      setUncontrolledStage(nextStage);
+    }
+    onStageChange?.(nextStage);
+  };
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const listRef = useRef<HTMLUListElement>(null);

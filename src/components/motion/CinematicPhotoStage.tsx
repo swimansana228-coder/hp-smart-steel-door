@@ -35,6 +35,13 @@ interface CinematicPhotoStageProps {
   readonly fit?: "auto" | "cover" | "contain";
   /** Motion profile controlling entrance reveal, drift, scroll parallax, and 2.5D tilt */
   readonly variant?: CinematicPhotoVariant;
+  /**
+   * Enables subtle slow camera push-in drift on desktop (auto-paused when scrolled off-screen).
+   * Defaults to true on "hero" variant; can be opted into on featured portfolio cinema viewers.
+   */
+  readonly enableCameraPush?: boolean;
+  /** Directional mask wipe hint when stepping forward (1) or backward (-1) between photos */
+  readonly transitionDirection?: 1 | -1;
   /** Only set true on above-the-fold LCP hero images */
   readonly priority?: boolean;
   /** Responsive Next.js Image sizes attribute */
@@ -68,6 +75,8 @@ export function CinematicPhotoStage({
   fallbackPhoto,
   fit = "auto",
   variant = "cinema",
+  enableCameraPush,
+  transitionDirection = 1,
   priority = false,
   sizes,
   aspectClassName = "aspect-[4/3] sm:aspect-[16/10]",
@@ -83,6 +92,9 @@ export function CinematicPhotoStage({
   const driftLayerRef = useRef<HTMLDivElement>(null);
   const activePlateRef = useRef<HTMLDivElement>(null);
   const sheenLayerRef = useRef<HTMLDivElement>(null);
+  const hasRevealedRef = useRef(false);
+  const directionRef = useRef<1 | -1>(transitionDirection);
+  directionRef.current = transitionDirection;
 
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
 
@@ -142,12 +154,16 @@ export function CinematicPhotoStage({
       return;
     }
 
-    const startScale = resolvedFit === "contain" ? 1.025 : 1.055;
+    const startScale = resolvedFit === "contain" ? 1.022 : 1.055;
+    const fromClip =
+      directionRef.current >= 0
+        ? "inset(0% 0% 0% 8%)"
+        : "inset(0% 8% 0% 0%)";
     const ctx = gsap.context(() => {
       gsap.fromTo(
         plate,
         {
-          clipPath: "inset(0% 0% 0% 8%)",
+          clipPath: fromClip,
           opacity: 0.45,
           scale: startScale,
         },
@@ -168,7 +184,9 @@ export function CinematicPhotoStage({
     return () => ctx.revert();
   }, [displayPhoto.id, displayPhoto.src, resolvedFit]);
 
-  // Primary entrance reveal, scroll-linked 2.5D camera travel, ambient hero drift, and pointer depth
+  const shouldRunCameraPush = enableCameraPush ?? variant === "hero";
+
+  // Primary entrance reveal, scroll-linked 2.5D camera travel, ambient push-in, and pointer depth
   useEffect(() => {
     const stage = stageRef.current;
     const tiltFrame = tiltFrameRef.current;
@@ -181,44 +199,52 @@ export function CinematicPhotoStage({
 
     const mm = gsap.matchMedia();
 
-    // 1. Cinematic entrance reveal (hero immediate, lower sections ScrollTrigger once)
-    mm.add(MEDIA_QUERIES.motionSafe, () => {
-      const ctx = gsap.context(() => {
-        const isHero = variant === "hero";
-        const initialScale =
-          resolvedFit === "contain"
-            ? isHero
-              ? 1.03
-              : 1.02
-            : isHero
-              ? 1.07
-              : 1.05;
+    // 1. Cinematic entrance reveal (runs once so switching between landscape & portrait never flickers)
+    if (!hasRevealedRef.current) {
+      mm.add(MEDIA_QUERIES.motionSafe, () => {
+        const ctx = gsap.context(() => {
+          const isHero = variant === "hero";
+          const initialScale =
+            resolvedFit === "contain"
+              ? isHero
+                ? 1.03
+                : 1.02
+              : isHero
+                ? 1.07
+                : 1.05;
 
-        const revealVars: gsap.TweenVars = {
-          scale: 1,
-          opacity: 1,
-          duration: isHero ? MOTION.duration.cinemaPush : MOTION.duration.mask,
-          ease: MOTION.ease,
-          clearProps: "transform,opacity",
-        };
-
-        if (!isHero) {
-          revealVars.scrollTrigger = {
-            trigger: stage,
-            start: "top 88%",
-            once: true,
+          const revealVars: gsap.TweenVars = {
+            scale: 1,
+            opacity: 1,
+            duration: isHero ? MOTION.duration.cinemaPush : MOTION.duration.mask,
+            ease: MOTION.ease,
+            clearProps: "transform,opacity",
+            onComplete: () => {
+              hasRevealedRef.current = true;
+            },
           };
-        }
 
-        gsap.fromTo(
-          driftLayer,
-          { scale: initialScale, opacity: isHero ? 0.88 : 0.78 },
-          revealVars
-        );
-      }, stage);
+          if (!isHero) {
+            revealVars.scrollTrigger = {
+              trigger: stage,
+              start: "top 88%",
+              once: true,
+              onEnter: () => {
+                hasRevealedRef.current = true;
+              },
+            };
+          }
 
-      return () => ctx.revert();
-    });
+          gsap.fromTo(
+            driftLayer,
+            { scale: initialScale, opacity: isHero ? 0.88 : 0.78 },
+            revealVars
+          );
+        }, stage);
+
+        return () => ctx.revert();
+      });
+    }
 
     // 2. Scroll-linked 2.5D camera counter-travel on tablet & desktop
     mm.add(MEDIA_QUERIES.tabletUpMotion, () => {
@@ -264,19 +290,20 @@ export function CinematicPhotoStage({
       return () => ctx.revert();
     });
 
-    // 3. Restrained cinematic breathing push-in on Hero (desktop only, auto-pauses off-screen)
-    if (variant === "hero" && resolvedFit === "cover") {
+    // 3. Restrained cinematic breathing push-in on desktop (auto-paused when scrolled off-screen)
+    if (shouldRunCameraPush) {
       mm.add(MEDIA_QUERIES.desktopMotion, () => {
         const ctx = gsap.context(() => {
           const driftTween = gsap.to(driftLayer, {
-            scale: 1.042,
-            xPercent: 0.6,
-            yPercent: -0.4,
+            scale: resolvedFit === "contain" ? 1.022 : 1.04,
+            xPercent: resolvedFit === "contain" ? 0 : 0.55,
+            yPercent: resolvedFit === "contain" ? 0 : -0.35,
             duration: 11,
-            delay: 1.25,
+            delay: 1.15,
             ease: "sine.inOut",
             yoyo: true,
             repeat: -1,
+            paused: variant !== "hero",
           });
 
           ScrollTrigger.create({
@@ -370,7 +397,7 @@ export function CinematicPhotoStage({
     });
 
     return () => mm.revert();
-  }, [variant, resolvedFit]);
+  }, [variant, resolvedFit, shouldRunCameraPush]);
 
   const coverBleedClass =
     resolvedFit === "cover"

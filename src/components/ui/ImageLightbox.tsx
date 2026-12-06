@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -32,6 +32,7 @@ export function ImageLightbox({
 }: ImageLightboxProps) {
   const prefersReducedMotion = useReducedMotion();
   const touchStartX = useRef<number | null>(null);
+  const [navDirection, setNavDirection] = useState<1 | -1>(1);
 
   const isOpen =
     currentIndex !== null && currentIndex >= 0 && currentIndex < items.length;
@@ -39,11 +40,13 @@ export function ImageLightbox({
 
   const goPrevious = useCallback(() => {
     if (currentIndex === null || items.length <= 1) return;
+    setNavDirection(-1);
     onChangeIndex((currentIndex - 1 + items.length) % items.length);
   }, [currentIndex, items.length, onChangeIndex]);
 
   const goNext = useCallback(() => {
     if (currentIndex === null || items.length <= 1) return;
+    setNavDirection(1);
     onChangeIndex((currentIndex + 1) % items.length);
   }, [currentIndex, items.length, onChangeIndex]);
 
@@ -145,9 +148,9 @@ export function ImageLightbox({
               initial={
                 prefersReducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, scale: 0.975, y: 8 }
+                  : { opacity: 0, scale: 0.982, x: navDirection * 22 }
               }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.28,
                 ease: [0.22, 1, 0.36, 1],
