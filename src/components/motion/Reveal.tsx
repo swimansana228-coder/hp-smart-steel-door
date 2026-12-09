@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useMotionOff as useReducedMotion } from "@/components/motion/MotionPreferences";
 import { cn } from "@/lib/utils";
 
 interface RevealProps {

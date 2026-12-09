@@ -1,4 +1,5 @@
 "use client";
+import { useMotionOff } from "@/components/motion/MotionPreferences";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -62,6 +63,7 @@ export function FeaturedProjectViewer({
   onOpenLightbox,
   className,
 }: FeaturedProjectViewerProps) {
+  const off = useMotionOff();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>(
@@ -93,7 +95,7 @@ export function FeaturedProjectViewer({
     }
     const metaEl = metaRef.current;
     if (!metaEl) return;
-    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+    if (off) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -110,7 +112,7 @@ export function FeaturedProjectViewer({
     }, metaEl);
 
     return () => ctx.revert();
-  }, [activeItem?.id, contextKey]);
+  }, [activeItem?.id, contextKey, off]);
 
   if (!activeItem) return null;
 
@@ -134,7 +136,7 @@ export function FeaturedProjectViewer({
       typeof window !== "undefined" &&
       window.matchMedia(MEDIA_QUERIES.reducedMotion).matches;
     btn.scrollIntoView({
-      behavior: prefersReduced ? "auto" : "smooth",
+      behavior: off || prefersReduced ? "auto" : "smooth",
       inline: "nearest",
       block: "nearest",
     });
@@ -172,9 +174,8 @@ export function FeaturedProjectViewer({
         <div className="order-1 min-w-0 lg:col-span-8 lg:order-1">
           <CinematicPhotoStage
             photo={stagePhoto}
-            fit={isPortraitFrame ? "contain" : "cover"}
+            fit="contain"
             variant={isPortraitFrame ? "portrait" : "cinema"}
-            enableCameraPush
             transitionDirection={direction}
             sizes="(max-width: 1024px) 100vw, 62vw"
             aspectClassName="aspect-[4/3] sm:aspect-[16/10]"
@@ -207,7 +208,7 @@ export function FeaturedProjectViewer({
             </div>
 
             {/* Animated Selected Project Copy */}
-            <div ref={metaRef} className="mt-4">
+            <div aria-live="polite" ref={metaRef} className="mt-4">
               <h3
                 data-viewer-title
                 className="font-display text-xl font-medium leading-snug tracking-tight text-white sm:text-2xl"
@@ -222,11 +223,6 @@ export function FeaturedProjectViewer({
                 {activeItem.summary}
               </p>
 
-              <p className="mt-3 font-mono text-[11px] tabular-nums text-ink-dark-muted">
-                {activeItem.slotCode
-                  ? `${activeItem.slotCode} · Authentic workshop photograph`
-                  : "Authentic H.P. Smart Steel Door photograph"}
-              </p>
             </div>
           </div>
 
@@ -304,10 +300,10 @@ export function FeaturedProjectViewer({
         <div className="order-2 min-w-0 lg:order-3 lg:col-span-12 lg:border-t lg:border-white/10 lg:pt-3">
           <div className="mb-2 flex items-center justify-between gap-2 px-0.5">
             <p className="text-xs font-medium text-ink-dark-muted">
-              Select a photograph to inspect
+              Featured photographs
             </p>
             <span className="hidden text-[11px] text-ink-dark-muted sm:inline">
-              Click the main stage to open full-screen lightbox
+              Select a photo to see the details
             </span>
           </div>
 

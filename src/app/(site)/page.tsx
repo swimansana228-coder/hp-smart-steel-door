@@ -17,7 +17,7 @@ export const revalidate = 300;
  * Selects up to 4 real published landscape Steel Lorry Body photographs from
  * live Supabase CMS (strictly prioritizing featured completed builds with zero
  * customer registration plates) for the flagship Hero 2.5D stage.
- * Orders cargo-body / checker-plate craftsmanship ahead of cab-heavy angles so
+ * Leads with published welding activity ahead of finished deck details so
  * the Hero and Services Chapter 01 open with distinct visual compositions.
  */
 function selectHeroFeaturedPhotos(
@@ -57,6 +57,7 @@ function selectHeroFeaturedPhotos(
   );
 
   const prioritized = [
+    ...cleanFabricationHighlight.filter((s) => /welding/i.test(s.title)),
     ...orderedFeatured,
     ...cleanFabricationHighlight,
     ...landscapeSteel.filter((s) => s.isFeatured && s.stage !== "completed"),

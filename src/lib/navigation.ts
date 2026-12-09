@@ -28,7 +28,7 @@ export function handleSectionAnchorClick(
 
   event.preventDefault();
 
-  const prefersReducedMotion = window.matchMedia(
+  const prefersReducedMotion = document.documentElement.hasAttribute("data-motion-off") || window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 

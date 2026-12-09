@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMotionOff as useReducedMotion } from "@/components/motion/MotionPreferences";
 import {
   ArrowUpRight,
   Boxes,
@@ -89,8 +90,8 @@ export function WhyChooseUsSection() {
       <Container>
         <SectionHeader
           eyebrow="Why choose us"
-          title="Direct workshop fabrication built around real use"
-          description="Straightforward Sri Lankan metalworking focused on structural fitment, neat finishing, and clear communication directly with the team building your order."
+          title="Plan your build"
+          description="Choose your product below to see which measurements and details to bring to the workshop."
           theme="light"
           align="editorial"
         />
@@ -109,8 +110,7 @@ export function WhyChooseUsSection() {
               </div>
 
               <h3 className="mt-4 font-display text-2xl font-medium leading-snug tracking-tight text-white sm:text-[1.75rem]">
-                Built directly on our floor, never resold from a generic stock
-                sheet
+                Talk to the people who build your order
               </h3>
 
               <p className="mt-4 text-sm leading-relaxed text-ink-dark-secondary sm:text-base">

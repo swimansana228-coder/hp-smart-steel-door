@@ -1,10 +1,11 @@
 "use client";
+import { useMotionOff } from "@/components/motion/MotionPreferences";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Expand } from "lucide-react";
 import { steelLorryStageLabels } from "@/config/steelLorryPhotos";
-import { ensureGsapRegistered, gsap, MEDIA_QUERIES, MOTION } from "@/lib/motion/gsapConfig";
+import { gsap, MOTION } from "@/lib/motion/gsapConfig";
 import type {
   LightboxImageItem,
   ProjectGallerySlot,
@@ -53,8 +54,9 @@ export function SteelLorryGallery({
   };
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const off = useMotionOff();
   const listRef = useRef<HTMLUListElement>(null);
-  const didMountRef = useRef(false);
+  const previousStage = useRef(stage);
   const prevVisibleCountRef = useRef(INITIAL_COUNT);
 
   const photos = useMemo(() => {
@@ -99,47 +101,14 @@ export function SteelLorryGallery({
     [filtered]
   );
 
-  // Subtle scroll-triggered entrance for the initial visible gallery batch (runs once)
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    ensureGsapRegistered();
-
-    const mm = gsap.matchMedia();
-    mm.add(MEDIA_QUERIES.motionSafe, () => {
-      const ctx = gsap.context(() => {
-        const tiles = list.querySelectorAll<HTMLElement>('[data-tile="lorry"]');
-        if (tiles.length === 0) return;
-        gsap.from(tiles, {
-          y: 16,
-          opacity: 0,
-          duration: MOTION.duration.base,
-          stagger: 0.035,
-          ease: MOTION.ease,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: list,
-            start: "top 88%",
-            once: true,
-          },
-        });
-      }, list);
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
   // Smooth GSAP filter entrance when stage filter changes
   useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
+    if (previousStage.current === stage) return;
+    previousStage.current = stage;
     prevVisibleCountRef.current = INITIAL_COUNT;
     const list = listRef.current;
     if (!list) return;
-    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+    if (off) return;
 
     const ctx = gsap.context(() => {
       const tiles = list.querySelectorAll<HTMLElement>('[data-tile="lorry"]');
@@ -159,7 +128,7 @@ export function SteelLorryGallery({
     }, list);
 
     return () => ctx.revert();
-  }, [stage]);
+  }, [stage, off]);
 
   // Smooth GSAP reveal for newly appended tiles when clicking "Load more"
   useEffect(() => {
@@ -172,7 +141,7 @@ export function SteelLorryGallery({
 
     const list = listRef.current;
     if (!list) return;
-    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+    if (off) return;
 
     const ctx = gsap.context(() => {
       const allTiles = Array.from(
@@ -182,7 +151,7 @@ export function SteelLorryGallery({
       if (newlyAdded.length === 0) return;
       gsap.fromTo(
         newlyAdded,
-        { opacity: 0, y: 14 },
+        { opacity: 0.6, y: 10 },
         {
           opacity: 1,
           y: 0,
@@ -195,7 +164,7 @@ export function SteelLorryGallery({
     }, list);
 
     return () => ctx.revert();
-  }, [visibleCount]);
+  }, [visibleCount, off]);
 
   const visible = filtered.slice(0, visibleCount);
   const remaining = filtered.length - visible.length;
@@ -243,7 +212,7 @@ export function SteelLorryGallery({
       {/* Justified aspect-faithful photo rows */}
       <ul
         ref={listRef}
-        className="flex flex-wrap gap-2 [--row-h:calc((100vw_-_2.5rem)_*_0.375_-_1px)] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:240px]"
+        className="flex flex-wrap gap-2 [--row-h:calc((100vw_-_2.5rem)_*_0.375_-_1px)] sm:gap-3 sm:[--row-h:200px] lg:[--row-h:215px]"
       >
         {visible.map((slot, idx) => {
           const w = slot.width ?? 1600;
@@ -265,7 +234,7 @@ export function SteelLorryGallery({
                 onClick={() => onOpen(lightboxItems, idx)}
                 aria-label={`View larger photograph: ${slot.title}`}
                 style={{ aspectRatio: `${w} / ${h}` }}
-                className="group relative block w-full overflow-hidden rounded-lg bg-charcoal-950 ring-1 ring-workshop-rule transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(10,12,15,0.45)] hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
+                className="group relative block w-full overflow-hidden rounded-lg bg-charcoal-950 ring-1 ring-workshop-rule transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:ring-charcoal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500"
               >
                 <Image
                   src={slot.imageSrc as string}

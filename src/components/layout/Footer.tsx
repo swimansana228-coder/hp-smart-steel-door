@@ -1,6 +1,4 @@
 "use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowUp,
@@ -17,23 +15,15 @@ import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import {
-  ensureGsapRegistered,
-  gsap,
-  MEDIA_QUERIES,
-} from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
 import { SERVICE_PAGE_PATHS } from "@/lib/seo/structuredData";
 
 /**
  * Refined corporate near-black footer featuring consultation bar, structured
- * navigation, official Facebook link, verified contact ledger, and a subtle
- * monumental architectural wordmark anchored cleanly along the bottom edge.
+ * navigation, official Facebook link, verified contact details.
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const footerRef = useRef<HTMLElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
 
   const {
     telephone,
@@ -47,42 +37,8 @@ export function Footer() {
     operatingHours,
   } = siteConfig.contact;
 
-  useEffect(() => {
-    const footer = footerRef.current;
-    const wordmark = wordmarkRef.current;
-    if (!footer || !wordmark) return;
-
-    ensureGsapRegistered();
-
-    const mm = gsap.matchMedia();
-    mm.add(MEDIA_QUERIES.desktopMotion, () => {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          wordmark,
-          { y: 24, opacity: 0.45 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wordmark,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.4,
-            },
-          }
-        );
-      }, footer);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
   return (
     <footer
-      ref={footerRef}
       className="overflow-hidden border-t border-white/10 bg-charcoal-950 text-ink-dark-secondary"
     >
       {/* Pre-Footer Consultation Band */}
@@ -94,7 +50,7 @@ export function Footer() {
               <span>Workshop enquiries</span>
             </div>
             <h2 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
-              Discuss your lorry body or bathroom door build directly with our team
+              Send us your measurements
             </h2>
           </div>
 
@@ -281,18 +237,6 @@ export function Footer() {
         </Container>
       </div>
 
-      {/* Monumental Architectural Wordmark Band (GetLayers-inspired footer anchor) */}
-      <div
-        ref={wordmarkRef}
-        aria-hidden="true"
-        className="pointer-events-none select-none border-t border-white/[0.06] bg-[#060709] pt-4 pb-2"
-      >
-        <Container className="overflow-hidden">
-          <p className="whitespace-nowrap text-center font-display text-[clamp(2.2rem,9.2vw,8.5rem)] font-semibold leading-[0.86] tracking-[-0.04em] text-white/[0.07]">
-            SMART STEEL DOOR
-          </p>
-        </Container>
-      </div>
     </footer>
   );
 }

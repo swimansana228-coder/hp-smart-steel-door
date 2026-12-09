@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMotionOff as useReducedMotion } from "@/components/motion/MotionPreferences";
 import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { MotionToggle } from "@/components/motion/MotionPreferences";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { handleSectionAnchorClick } from "@/lib/navigation";
@@ -104,6 +106,7 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
+        document.querySelector<HTMLElement>('[aria-controls="mobile-navigation-drawer"]')?.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -183,6 +186,7 @@ export function Navbar() {
 
           {/* Desktop Direct Contact Actions */}
           <div className="hidden items-center gap-3 lg:flex">
+            <MotionToggle />
             <a
               href={telephoneHref}
               className={cn(
@@ -221,6 +225,7 @@ export function Navbar() {
 
           {/* Mobile & Tablet Direct Call + WhatsApp + Menu */}
           <div className="flex shrink-0 items-center gap-1.5 xs:gap-2 lg:hidden">
+            <MotionToggle />
             <a
               href={telephoneHref}
               aria-label={`Call ${telephone}`}

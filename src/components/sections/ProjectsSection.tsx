@@ -1,4 +1,5 @@
 "use client";
+import { useMotionOff } from "@/components/motion/MotionPreferences";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -35,7 +36,6 @@ import {
 import {
   ensureGsapRegistered,
   gsap,
-  MEDIA_QUERIES,
   MOTION,
 } from "@/lib/motion/gsapConfig";
 import { handleSectionAnchorClick } from "@/lib/navigation";
@@ -168,8 +168,9 @@ export function ProjectsSection({
     enquiryService?: ServiceCategoryKey;
   } | null>(null);
 
+  const off = useMotionOff();
   const galleryStageRef = useRef<HTMLDivElement>(null);
-  const didMountRef = useRef(false);
+  const previousCategory = useRef(activeCategory);
 
   useEffect(() => {
     const handleCategorySelect = (event: Event) => {
@@ -192,42 +193,17 @@ export function ProjectsSection({
     };
   }, []);
 
-  // Smooth GSAP category switch transition + staggered card entrance
+  // One transition for the gallery, regardless of the number of tiles
   useEffect(() => {
     const stage = galleryStageRef.current;
     if (!stage) return;
 
     ensureGsapRegistered();
 
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      const mm = gsap.matchMedia();
-      mm.add(MEDIA_QUERIES.motionSafe, () => {
-        const ctx = gsap.context(() => {
-          const cards = stage.querySelectorAll<HTMLElement>(
-            '[data-gallery-card="true"]'
-          );
-          if (cards.length === 0) return;
-          gsap.from(cards, {
-            y: 16,
-            opacity: 0,
-            duration: MOTION.duration.base,
-            stagger: MOTION.stagger.tight,
-            ease: MOTION.ease,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: cards[0],
-              start: "top 88%",
-              once: true,
-            },
-          });
-        }, stage);
-        return () => ctx.revert();
-      });
-      return () => mm.revert();
-    }
+    if (previousCategory.current === activeCategory) return;
+    previousCategory.current = activeCategory;
 
-    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+    if (off) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -241,28 +217,10 @@ export function ProjectsSection({
           clearProps: "transform,opacity",
         }
       );
-
-      const cards = stage.querySelectorAll<HTMLElement>(
-        '[data-gallery-card="true"]'
-      );
-      if (cards.length > 0) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0.35, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: MOTION.duration.fast,
-            stagger: 0.04,
-            ease: MOTION.ease,
-            clearProps: "transform,opacity",
-          }
-        );
-      }
     }, stage);
 
     return () => ctx.revert();
-  }, [activeCategory]);
+  }, [activeCategory, off]);
 
   const toLightboxItems = (
     groupSlots: readonly ConfirmedGallerySlot[]
@@ -428,7 +386,7 @@ export function ProjectsSection({
               <h4 className="font-display text-sm font-medium leading-snug text-ink-primary sm:text-base">
                 {slot.title}
               </h4>
-              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+              <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                 {slot.summary}
               </p>
             </div>
@@ -514,42 +472,24 @@ export function ProjectsSection({
   ) => (
     <article
       key={slot.id}
-      className="flex flex-col overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-white p-2"
+      className="border-l-2 border-forge-500 bg-workshop-concrete p-6"
     >
-      <div className="w-full overflow-hidden rounded-xl">
-        <ProjectPlaceholderVisual
-          schematicType={slot.schematicType ?? categoryMeta.schematicType}
-          slotCode={slot.slotCode}
-          categoryLabel={categoryMeta.title}
-          theme="dark"
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col justify-between px-3 pt-4 pb-3">
-        <div>
-          <h4 className="font-display text-lg font-medium text-ink-primary">
-            {categoryMeta.title}
-          </h4>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-            {slot.summary}
-          </p>
-        </div>
-
-        <div className="mt-4 border-t border-workshop-rule pt-3">
-          <Link
-            href="/#contact"
-            onClick={(e) =>
-              handleSectionAnchorClick(e, "/#contact", () =>
-                dispatchEnquiryServiceSelect(categoryMeta.categoryKey)
-              )
-            }
-            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
-          >
-            <span>Enquire about {categoryMeta.title}</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+      <p className="text-sm leading-relaxed text-ink-secondary">
+        No {categoryMeta.title.toLowerCase()} photographs are published yet.
+        Contact the workshop to discuss your order.
+      </p>
+      <Link
+        href="/#contact"
+        onClick={(e) =>
+          handleSectionAnchorClick(e, "/#contact", () =>
+            dispatchEnquiryServiceSelect(categoryMeta.categoryKey)
+          )
+        }
+        className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-forge-600 transition-colors duration-150 hover:text-ink-primary"
+      >
+        <span>Enquire about {categoryMeta.title}</span>
+        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+      </Link>
     </article>
   );
 
@@ -605,10 +545,10 @@ export function ProjectsSection({
       <Container>
         <SectionHeader
           eyebrow="Project portfolio"
-          title="Completed work and workshop builds"
-          description="Browse real steel lorry bodies, active fabrication inside our workshop, and framed bathroom doors. Select any photograph to inspect it in detail or open it full screen."
+          title="From the workshop"
+          description="Browse finished builds or follow the steelwork from the first weld to the fitted body."
           theme="light"
-          align="editorial"
+          align="split"
         />
 
         {/* Hairline Category Filter Tabs */}
@@ -786,7 +726,8 @@ export function ProjectsSection({
 
                   <div
                     className={cn(
-                      "grid grid-cols-1 gap-6 md:grid-cols-2",
+                      "grid grid-cols-1 gap-6",
+                      categoriesAwaitingConfirmation.length > 1 && "md:grid-cols-2",
                       categoriesAwaitingConfirmation.length >= 3 && "lg:grid-cols-3"
                     )}
                   >

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMotionOff as useReducedMotion } from "@/components/motion/MotionPreferences";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { LightboxImageItem, ServiceCategoryKey } from "@/types";
 import { dispatchEnquiryServiceSelect } from "@/lib/events";
@@ -31,6 +32,7 @@ export function ImageLightbox({
   enquiryService,
 }: ImageLightboxProps) {
   const prefersReducedMotion = useReducedMotion();
+  const dialog = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const [navDirection, setNavDirection] = useState<1 | -1>(1);
 
@@ -51,6 +53,27 @@ export function ImageLightbox({
   }, [currentIndex, items.length, onChangeIndex]);
 
   useScrollLock(isOpen);
+
+  useEffect(() => {
+    const root = dialog.current;
+    if (!isOpen || !root) return;
+    const trigger = document.activeElement;
+    root.querySelector("button")?.focus({ preventScroll: true });
+    function trap(event: KeyboardEvent) {
+      if (event.key !== "Tab" || !root) return;
+      const stops = root.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]");
+      const first = stops[0], last = stops[stops.length - 1];
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.removeEventListener("keydown", trap);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -74,14 +97,15 @@ export function ImageLightbox({
       {isOpen && currentItem && currentIndex !== null && (
         <motion.div
           key="image-lightbox-overlay"
+          ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={currentItem.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: prefersReducedMotion ? 0 : 0.16 } }}
           transition={{
-            duration: prefersReducedMotion ? 0 : 0.22,
+            duration: prefersReducedMotion ? 0 : 0.24,
             ease: [0.22, 1, 0.36, 1],
           }}
           onClick={onClose}

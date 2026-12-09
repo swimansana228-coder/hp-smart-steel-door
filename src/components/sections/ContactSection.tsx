@@ -131,6 +131,11 @@ export function ContactSection({
     readonly snapshot: EnquiryFormState;
   } | null>(null);
 
+  const receiptRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submittedReceipt) receiptRef.current?.focus();
+  }, [submittedReceipt]);
+
   const formStartedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
@@ -203,6 +208,7 @@ export function ContactSection({
     }
     if (Object.keys(localErrors).length > 0) {
       setFieldErrors(localErrors);
+      document.getElementById(`enquiry-${Object.keys(localErrors)[0]}`)?.focus();
       setSubmitError("Please check the highlighted fields and try again.");
       return;
     }
@@ -448,6 +454,8 @@ export function ContactSection({
               {/* Confirmed Submission Receipt */}
               {submittedReceipt && (
                 <div
+                  ref={receiptRef}
+                  tabIndex={-1}
                   role="status"
                   aria-live="polite"
                   className="mt-6 rounded-xl border border-emerald-600/35 bg-emerald-50/70 p-5 text-ink-primary"

@@ -31,9 +31,9 @@ export const officialCategories: readonly ServiceShowcase[] = [
     eyebrow: "Commercial steel bodies",
     heading: "Heavy-duty steel lorry bodies built for daily cargo work",
     shortDescription:
-      "Custom-fabricated commercial steel lorry bodies built for rugged cargo transport and daily working durability.",
+      "Open, drop-side and enclosed bodies fitted to commercial lorry chassis.",
     description:
-      "We fabricate custom steel lorry bodies around practical commercial transport requirements. Using in-house steel bending, forming, and welding, each body is built for solid chassis fitment, practical loading access, and steady road service.",
+      "Tell us what you carry and how you load it. We bend and weld the steel panels, fit the tailgate hardware and mount the body on your chassis.",
     applications: [
       "Custom open, drop-side & enclosed steel cargo bodies",
       "Built to fit commercial lorry chassis configurations",
@@ -76,9 +76,9 @@ export const officialCategories: readonly ServiceShowcase[] = [
     eyebrow: "Commercial aluminium bodies",
     heading: "Custom aluminium lorry bodies for clean commercial transport",
     shortDescription:
-      "Custom-built commercial aluminium lorry bodies designed for practical cargo protection and clean presentation.",
+      "Enclosed aluminium bodies with rear or side access.",
     description:
-      "We manufacture custom aluminium lorry bodies tailored to commercial delivery, distribution, and transport vehicles. Built with neat panelling, clean joinery, and practical rear or side access, each build fits your vehicle and operational needs.",
+      "We fit enclosed aluminium bodies to light and medium commercial vehicles. Choose rear or side access to suit the way you make deliveries.",
     applications: [
       "Custom enclosed & commercial aluminium cargo bodies",
       "Tailored to light and medium commercial vehicle chassis",
@@ -114,9 +114,9 @@ export const officialCategories: readonly ServiceShowcase[] = [
     eyebrow: "In-house door fabrication",
     heading: "Framed bathroom doors with decorative panels for everyday use",
     shortDescription:
-      "Custom-manufactured bathroom doors featuring decorative upper panels and neat, durable framing.",
+      "Made-to-measure frames with decorative upper panels.",
     description:
-      "We manufacture neatly finished bathroom doors combining framed construction, decorative upper artwork panels, and dark wood-tone lower panels for residential and commercial washrooms.",
+      "Choose a scenic upper panel from the door collection. We make the frame to your opening and pair the design with a dark wood-tone lower panel.",
     applications: [
       "Custom-framed bathroom doors with decorative upper panels",
       "Choice of scenic upper panel motifs from our portfolio",

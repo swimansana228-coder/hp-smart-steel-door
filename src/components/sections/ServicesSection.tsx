@@ -52,7 +52,7 @@ const AUTHENTIC_WORKSHOP_LIGHTBOX_ITEM: LightboxImageItem = {
   categoryLabel: "Aluminium Lorry Bodies · Yakkatuwa Workshop",
   title: "Custom aluminium lorry bodies — fabricated in-house",
   summary:
-    "Inside our Kurundugahahetekma, Yakkatuwa workshop. Confirmed aluminium build photographs appear here automatically as projects are published in our CMS.",
+    "Inside the workshop where we form and fit aluminium panels.",
 };
 
 /**
@@ -85,11 +85,11 @@ export function ServicesSection({
       <div className="border-b border-workshop-rule pt-20 pb-10 sm:pt-24 sm:pb-12">
         <Container>
           <SectionHeader
-            eyebrow="Manufacturing categories"
-            title="Three dedicated product divisions"
-            description="Custom commercial steel lorry bodies, aluminium lorry bodies, and framed bathroom doors built directly in our Yakkatuwa workshop."
+            eyebrow="Services"
+            title="What we make"
+            description="Choose a product to see the materials, fittings and options for your order."
             theme="light"
-            align="editorial"
+            align="split"
           />
 
           {/* Quick-Jump Category Index */}
@@ -170,7 +170,7 @@ export function ServicesSection({
                     {hasConfirmedRealImage && activeStagePhoto ? (
                       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
                         {/* Main 2.5D Flagship Real Build Stage */}
-                        <div className="min-w-0 lg:col-span-9">
+                        <div className="min-w-0 lg:col-span-9 lg:flex lg:flex-col">
                           <CinematicPhotoStage
                             photo={{
                               id: activeStagePhoto.id,
@@ -187,7 +187,7 @@ export function ServicesSection({
                             }
                             variant="cinema"
                             sizes="(max-width: 1024px) 100vw, 72vw"
-                            aspectClassName="aspect-[4/3] sm:aspect-[16/10]"
+                            aspectClassName="aspect-[4/3] sm:aspect-[16/10] lg:flex-auto"
                             onInspect={() =>
                               setLightboxState({
                                 items: lightboxItems,
@@ -200,11 +200,11 @@ export function ServicesSection({
 
                           <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-white">
+                              <p className="break-words text-sm font-medium text-white">
                                 {activeStagePhoto.title}
                               </p>
-                              <p className="mt-0.5 truncate text-xs text-ink-dark-muted">
-                                {`Build ${selectedIdx + 1} of ${lightboxItems.length} · Authentic completed workshop build`}
+                              <p className="mt-0.5 text-xs text-ink-dark-muted">
+                                {`Build ${selectedIdx + 1} of ${lightboxItems.length}`}
                               </p>
                             </div>
                             <button
@@ -255,7 +255,7 @@ export function ServicesSection({
                                   aria-pressed={isCurrent}
                                   aria-label={`Preview build ${subIdx + 1}: ${photo.title}`}
                                   className={cn(
-                                    "group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-charcoal-900 transition-[opacity,box-shadow] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 lg:flex-1",
+                                    "group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-charcoal-900 transition-[opacity,box-shadow] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-500 lg:flex-1 lg:min-h-0 lg:aspect-auto",
                                     isCurrent
                                       ? "opacity-100 ring-2 ring-forge-500"
                                       : "opacity-65 ring-1 ring-white/12 hover:opacity-100"
@@ -294,11 +294,11 @@ export function ServicesSection({
                           aria-hidden="true"
                           className="h-[2px] w-6 shrink-0 bg-forge-500"
                         />
-                        <span>{service.title}</span>
+                        <span className="font-mono">{service.index} / {service.eyebrow}</span>
                       </div>
 
                       <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-ink-primary sm:text-3xl lg:text-[2.1rem]">
-                        {service.heading}
+                        {service.title}
                       </h3>
 
                       <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
@@ -348,7 +348,7 @@ export function ServicesSection({
                           href={SERVICE_PAGE_PATHS[service.categoryKey]}
                           className="inline-flex min-h-11 items-center justify-center gap-1.5 px-2 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
                         >
-                          <span>Full division page</span>
+                          <span>Product details</span>
                           <ArrowUpRight
                             className="h-4 w-4 shrink-0"
                             strokeWidth={1.5}
@@ -411,11 +411,11 @@ export function ServicesSection({
                           aria-hidden="true"
                           className="h-[2px] w-6 shrink-0 bg-forge-500"
                         />
-                        <span>{service.title}</span>
+                        <span className="font-mono">{service.index} / {service.eyebrow}</span>
                       </div>
 
                       <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-ink-primary sm:text-3xl">
-                        {service.heading}
+                        {service.title}
                       </h3>
 
                       <p className="mt-4 text-base leading-relaxed text-ink-secondary">
@@ -480,7 +480,7 @@ export function ServicesSection({
                           href={SERVICE_PAGE_PATHS[service.categoryKey]}
                           className="inline-flex min-h-10 items-center justify-center gap-1.5 px-1 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
                         >
-                          <span>Full division page</span>
+                          <span>Product details</span>
                           <ArrowUpRight
                             className="h-4 w-4 shrink-0"
                             strokeWidth={1.5}
@@ -560,11 +560,11 @@ export function ServicesSection({
 
                             <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-ink-primary">
+                                <p className="break-words text-sm font-medium text-ink-primary">
                                   {activeDoor?.title ?? service.title}
                                 </p>
                                 <p className="text-xs tabular-nums text-ink-muted">
-                                  {`${visibleDoors.length} real decorative door photographs · Uncropped full-frame view`}
+                                  {`${visibleDoors.length} door designs`}
                                 </p>
                               </div>
                               <button
@@ -602,7 +602,7 @@ export function ServicesSection({
                             fit="contain"
                             variant="portrait"
                             sizes="(max-width: 1024px) 100vw, 60vw"
-                            aspectClassName="aspect-[4/3] sm:aspect-[16/10]"
+                            aspectClassName="aspect-[4/3] sm:aspect-[16/9]"
                             onInspect={() =>
                               setLightboxState({
                                 items: lightboxItems,
@@ -612,7 +612,7 @@ export function ServicesSection({
                             }
                           />
                         ) : (
-                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-charcoal-950 sm:aspect-[16/10]">
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-charcoal-950 sm:aspect-[16/9]">
                             <ProjectPlaceholderVisual
                               schematicType={service.schematicType}
                               slotCode={service.placeholderCodePrefix}
@@ -648,11 +648,11 @@ export function ServicesSection({
                         aria-hidden="true"
                         className="h-[2px] w-6 shrink-0 bg-forge-500"
                       />
-                      <span>{service.title}</span>
+                      <span className="font-mono">{service.index} / {service.eyebrow}</span>
                     </div>
 
                     <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight text-ink-primary sm:text-3xl">
-                      {service.heading}
+                      {service.title}
                     </h3>
 
                     <p className="mt-4 text-base leading-relaxed text-ink-secondary">
@@ -714,7 +714,7 @@ export function ServicesSection({
                         href={SERVICE_PAGE_PATHS[service.categoryKey]}
                         className="inline-flex min-h-10 items-center justify-center gap-1.5 px-1 text-sm font-medium text-ink-secondary underline decoration-workshop-rule-strong underline-offset-4 transition-colors duration-150 hover:text-forge-600"
                       >
-                        <span>Full division page</span>
+                        <span>Product details</span>
                         <ArrowUpRight
                           className="h-4 w-4 shrink-0"
                           strokeWidth={1.5}
@@ -748,7 +748,7 @@ export function ServicesSection({
                             }
                             variant="cinema"
                             sizes="(max-width: 1024px) 100vw, 56vw"
-                            aspectClassName="aspect-[4/3] sm:aspect-[16/10]"
+                            aspectClassName="aspect-[4/3] sm:aspect-[16/9]"
                             onInspect={() =>
                               setLightboxState({
                                 items: lightboxItems,
@@ -796,7 +796,7 @@ export function ServicesSection({
                           )}
 
                           <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1 text-white">
-                            <p className="min-w-0 truncate text-sm font-medium">
+                            <p className="min-w-0 break-words text-sm font-medium">
                               {activeStagePhoto.title}
                             </p>
                             <button
@@ -843,7 +843,7 @@ export function ServicesSection({
                                 Built in our Yakkatuwa metalworking workshop
                               </p>
                               <p className="mt-0.5 text-xs text-ink-dark-muted">
-                                Authentic workshop floor · Dedicated aluminium build photos appear here automatically once published in CMS.
+                                Workshop view · Contact us to discuss aluminium body options.
                               </p>
                             </div>
                             <button

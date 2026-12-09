@@ -122,7 +122,7 @@ export async function ServiceDivisionPageView({
                   size="lg"
                   className="w-full sm:w-auto"
                 >
-                  <span>Request an enquiry</span>
+                  <span>Get a quote</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 </Button>
 
@@ -245,7 +245,7 @@ export async function ServiceDivisionPageView({
             <div>
               <div className="inline-flex items-center gap-3 text-sm font-medium text-ink-secondary">
                 <span aria-hidden="true" className="h-[2px] w-6 bg-forge-500" />
-                <span>Real workshop photography</span>
+                <span>Projects</span>
               </div>
               <h2 className="mt-3 font-display text-2xl font-medium tracking-tight text-ink-primary sm:text-3xl">
                 {division.title} portfolio
@@ -256,9 +256,7 @@ export async function ServiceDivisionPageView({
                 )}
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Authentic workshop photographs published directly from our
-                Kurundugahahetekma, Yakkatuwa fabrication bay. Select any image
-                to inspect full screen.
+                {confirmedPhotoCount > 0 && "Select a photograph to view it full screen."}
               </p>
             </div>
           </div>

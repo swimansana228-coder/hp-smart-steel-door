@@ -12,7 +12,6 @@ import {
   CinematicPhotoStage,
   type CinematicPhotoItem,
 } from "@/components/motion/CinematicPhotoStage";
-import { ProjectPlaceholderVisual } from "@/components/sections/ProjectPlaceholderVisual";
 import { SteelLorryGallery } from "@/components/sections/SteelLorryGallery";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/utils";
@@ -27,7 +26,7 @@ const WORKSHOP_HERO_FALLBACK: CinematicPhotoItem & {
   height: 941,
   title: "H.P. Smart Steel Door — Yakkatuwa workshop floor",
   subtitle:
-    "Authentic in-house metalworking bay · Dedicated aluminium build photographs appear automatically once published in CMS.",
+    "Workshop view · Kurundugahahetekma, Sri Lanka",
 };
 
 /**
@@ -61,7 +60,7 @@ export function ServiceHeroPhotoStage({
         title: item.title,
         subtitle:
           item.summary ??
-          `${division.title} · Authentic photograph from our Yakkatuwa workshop`,
+          `${division.title} · Yakkatuwa workshop`,
       }));
     }
 
@@ -167,10 +166,10 @@ export function ServiceHeroPhotoStage({
 
       <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-white">
+          <p className="break-words text-sm font-medium text-white">
             {activeSlide.title ?? division.title}
           </p>
-          <p className="mt-0.5 line-clamp-2 text-xs text-ink-dark-muted">
+          <p className="mt-0.5 text-xs text-ink-dark-muted">
             {activeSlide.subtitle}
           </p>
         </div>
@@ -230,21 +229,9 @@ export function ServiceCategoryGalleryClient({
 
   if (realSlots.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-workshop-rule bg-workshop-white p-3">
-        <div className="overflow-hidden rounded-xl">
-          <ProjectPlaceholderVisual
-            schematicType={division.schematicType}
-            slotCode={division.placeholderCodePrefix}
-            categoryLabel={division.title}
-            statusLabel="Custom built to vehicle chassis — verified build photographs added as projects complete"
-            theme="dark"
-          />
-        </div>
+      <div className="border-l-2 border-forge-500 bg-workshop-concrete p-5">
         <p className="px-2 pt-3 pb-1 text-sm text-ink-secondary">
-          Verified photographs of completed {division.title.toLowerCase()} are
-          published here automatically through our workshop CMS as builds are
-          cleared for publication. Contact us directly to discuss your chassis
-          or custom specification.
+          We have no published {division.title.toLowerCase()} photographs yet. Contact the workshop to discuss your requirements.
         </p>
       </div>
     );
@@ -287,7 +274,7 @@ export function ServiceCategoryGalleryClient({
                 <h3 className="font-display text-sm font-medium text-ink-primary sm:text-base">
                   {slot.title}
                 </h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+                <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                   {slot.summary}
                 </p>
               </div>

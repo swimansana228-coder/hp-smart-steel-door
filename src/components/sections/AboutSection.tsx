@@ -101,9 +101,9 @@ export function AboutSection({
       <Container>
         {/* Asymmetric Editorial Split Header */}
         <SectionHeader
-          eyebrow="About our workshop"
-          title="An authentic Sri Lankan metalworking and fabrication workshop"
-          description="Operating from Kurundugahahetekma, Batapola Road, Yakkatuwa, H.P. Smart Steel Door (Pvt) Ltd. fabricates custom Steel Lorry Bodies, Aluminium Lorry Bodies, and framed Bathroom Doors using dedicated in-house forming, cutting, and welding equipment."
+          eyebrow="About us"
+          title="Inside the Yakkatuwa workshop"
+          description="At our workshop on Batapola Road, we cut and bend sheet metal, weld frames and fit the finished panels."
           theme="light"
           align="editorial"
         />
@@ -117,7 +117,7 @@ export function AboutSection({
               fit="cover"
               variant="feature"
               sizes="(max-width: 1024px) 100vw, 66vw"
-              aspectClassName="aspect-[16/9]"
+              aspectClassName="aspect-[16/9] lg:flex-1"
               onInspect={() => setLightboxIndex(0)}
               inspectLabel="View full screen: H.P. Smart Steel Door main workshop floor"
             />
@@ -125,7 +125,7 @@ export function AboutSection({
             <figcaption className="flex flex-wrap items-center justify-between gap-3 px-3 pt-3 pb-1.5 sm:px-4">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink-primary">
-                  Inside our main workshop floor
+                  Main workshop
                 </p>
                 <p className="mt-0.5 text-xs text-ink-muted">
                   Kurundugahahetekma, Batapola Road, Yakkatuwa, Sri Lanka
@@ -162,9 +162,7 @@ export function AboutSection({
               />
 
               <p className="mt-5 text-sm leading-relaxed text-ink-dark-secondary">
-                Every commercial body and washroom door frame is fabricated around
-                real chassis or doorway dimensions on our own floor—never forced
-                into generic off-the-shelf sizing.
+                We start with the dimensions of your chassis or doorway. The same team forms the sections and assembles the frame.
               </p>
 
               <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
@@ -211,7 +209,7 @@ export function AboutSection({
           <div className="mt-10 border-t border-workshop-rule pt-8">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-display text-lg font-medium text-ink-primary">
-                Work in progress inside our fabrication bay
+                On the fabrication floor
               </h3>
               <p className="text-xs text-ink-muted">
                 Select any photograph to view full screen

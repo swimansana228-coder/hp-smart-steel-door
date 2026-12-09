@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "./public.css";
+import { MotionPreferences } from "@/components/motion/MotionPreferences";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/structuredData";
@@ -11,16 +14,18 @@ export default function SiteLayout({ children }: Readonly<{ children: ReactNode 
   const localBusinessJsonLd = buildLocalBusinessJsonLd();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-workshop-white text-ink-primary">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
-      />
-      <Navbar />
-      <main id="main-content" className="flex-1">
-        {children}
-      </main>
-      <Footer />
-    </div>
+    <MotionPreferences>
+      <div className="public-site flex min-h-dvh flex-col bg-workshop-white text-ink-primary">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </div>
+    </MotionPreferences>
   );
 }

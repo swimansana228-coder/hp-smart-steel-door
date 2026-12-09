@@ -1,4 +1,5 @@
 "use client";
+import { useMotionOff } from "@/components/motion/MotionPreferences";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
@@ -8,7 +9,6 @@ import {
   gsap,
   MEDIA_QUERIES,
   MOTION,
-  ScrollTrigger,
 } from "@/lib/motion/gsapConfig";
 import { cn } from "@/lib/utils";
 
@@ -33,13 +33,8 @@ interface CinematicPhotoStageProps {
    * frames without cropping) and `cover` for landscape builds/workshop photography.
    */
   readonly fit?: "auto" | "cover" | "contain";
-  /** Motion profile controlling entrance reveal, drift, scroll parallax, and 2.5D tilt */
+  /** Motion profile controlling entrance reveal, scroll parallax, and 2.5D tilt */
   readonly variant?: CinematicPhotoVariant;
-  /**
-   * Enables subtle slow camera push-in drift on desktop (auto-paused when scrolled off-screen).
-   * Defaults to true on "hero" variant; can be opted into on featured portfolio cinema viewers.
-   */
-  readonly enableCameraPush?: boolean;
   /** Directional mask wipe hint when stepping forward (1) or backward (-1) between photos */
   readonly transitionDirection?: 1 | -1;
   /** Only set true on above-the-fold LCP hero images */
@@ -75,7 +70,6 @@ export function CinematicPhotoStage({
   fallbackPhoto,
   fit = "auto",
   variant = "cinema",
-  enableCameraPush,
   transitionDirection = 1,
   priority = false,
   sizes,
@@ -86,6 +80,7 @@ export function CinematicPhotoStage({
   children,
   className,
 }: CinematicPhotoStageProps) {
+  const off = useMotionOff();
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltFrameRef = useRef<HTMLDivElement>(null);
   const scrollLayerRef = useRef<HTMLDivElement>(null);
@@ -105,7 +100,7 @@ export function CinematicPhotoStage({
     useState<CinematicPhotoItem>(resolvedPhoto);
   const [previousPhoto, setPreviousPhoto] =
     useState<CinematicPhotoItem | null>(null);
-  const swapTokenRef = useRef(0);
+
 
   const isPortraitPhoto =
     resolvedPhoto.height > resolvedPhoto.width * 1.05;
@@ -129,27 +124,26 @@ export function CinematicPhotoStage({
       typeof window !== "undefined" &&
       window.matchMedia(MEDIA_QUERIES.reducedMotion).matches;
 
-    if (prefersReduced) {
+    if (off || prefersReduced) {
       setPreviousPhoto(null);
       setDisplayPhoto(resolvedPhoto);
       return;
     }
 
-    swapTokenRef.current += 1;
     setPreviousPhoto(displayPhoto);
     setDisplayPhoto(resolvedPhoto);
-  }, [resolvedPhoto, displayPhoto]);
+  }, [resolvedPhoto, displayPhoto, off]);
 
   // Layered masked wipe + subtle depth settle when transitioning between photographs
   useEffect(() => {
-    if (swapTokenRef.current === 0) return;
+    if (!previousPhoto) return;
     const plate = activePlateRef.current;
     if (!plate) return;
 
     const prefersReduced = window.matchMedia(
       MEDIA_QUERIES.reducedMotion
     ).matches;
-    if (prefersReduced) {
+    if (off || prefersReduced) {
       setPreviousPhoto(null);
       return;
     }
@@ -159,35 +153,50 @@ export function CinematicPhotoStage({
       directionRef.current >= 0
         ? "inset(0% 0% 0% 8%)"
         : "inset(0% 8% 0% 0%)";
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        plate,
-        {
-          clipPath: fromClip,
-          opacity: 0.45,
-          scale: startScale,
-        },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          opacity: 1,
-          scale: 1,
-          duration: MOTION.duration.photoSwap,
-          ease: MOTION.ease,
-          clearProps: "clipPath,opacity,transform",
-          onComplete: () => {
-            setPreviousPhoto(null);
+    const image = plate.querySelector("img");
+    let ctx: gsap.Context | undefined;
+    const reveal = () => {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          plate,
+          {
+            clipPath: fromClip,
+            opacity: 0.45,
+            scale: startScale,
           },
-        }
-      );
-    }, plate);
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            scale: 1,
+            duration: MOTION.duration.photoSwap,
+            ease: MOTION.ease,
+            clearProps: "clipPath,opacity,transform",
+            onComplete: () => {
+              setPreviousPhoto(null);
+            },
+          }
+        );
+      }, plate);
+    };
+    if (!image || image.complete) reveal();
+    else {
+      plate.style.opacity = "0";
+      image.addEventListener("load", reveal, { once: true });
+      image.addEventListener("error", reveal, { once: true });
+    }
+    return () => {
+      image?.removeEventListener("load", reveal);
+      image?.removeEventListener("error", reveal);
+      ctx?.revert();
+      plate.style.removeProperty("opacity");
+    };
+  }, [displayPhoto.id, displayPhoto.src, resolvedFit, off, previousPhoto]);
 
-    return () => ctx.revert();
-  }, [displayPhoto.id, displayPhoto.src, resolvedFit]);
 
-  const shouldRunCameraPush = enableCameraPush ?? variant === "hero";
 
-  // Primary entrance reveal, scroll-linked 2.5D camera travel, ambient push-in, and pointer depth
+  // Primary entrance reveal, scroll-linked 2.5D camera travel, and pointer depth
   useEffect(() => {
+    if (off) return;
     const stage = stageRef.current;
     const tiltFrame = tiltFrameRef.current;
     const scrollLayer = scrollLayerRef.current;
@@ -290,38 +299,7 @@ export function CinematicPhotoStage({
       return () => ctx.revert();
     });
 
-    // 3. Restrained cinematic breathing push-in on desktop (auto-paused when scrolled off-screen)
-    if (shouldRunCameraPush) {
-      mm.add(MEDIA_QUERIES.desktopMotion, () => {
-        const ctx = gsap.context(() => {
-          const driftTween = gsap.to(driftLayer, {
-            scale: resolvedFit === "contain" ? 1.022 : 1.04,
-            xPercent: resolvedFit === "contain" ? 0 : 0.55,
-            yPercent: resolvedFit === "contain" ? 0 : -0.35,
-            duration: 11,
-            delay: 1.15,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-            paused: variant !== "hero",
-          });
-
-          ScrollTrigger.create({
-            trigger: stage,
-            start: "top bottom",
-            end: "bottom top",
-            onEnter: () => driftTween.resume(),
-            onEnterBack: () => driftTween.resume(),
-            onLeave: () => driftTween.pause(),
-            onLeaveBack: () => driftTween.pause(),
-          });
-        }, stage);
-
-        return () => ctx.revert();
-      });
-    }
-
-    // 4. Tactile 2.5D desktop pointer perspective tilt + opposite-axis specular light glide
+    // 3. Tactile 2.5D desktop pointer perspective tilt + opposite-axis specular light glide
     mm.add(MEDIA_QUERIES.desktopFinePointer, () => {
       const maxRotateY = variant === "portrait" ? 1.5 : 2.1;
       const maxRotateX = variant === "portrait" ? 1.2 : 1.7;
@@ -397,7 +375,7 @@ export function CinematicPhotoStage({
     });
 
     return () => mm.revert();
-  }, [variant, resolvedFit, shouldRunCameraPush]);
+  }, [variant, resolvedFit, off]);
 
   const coverBleedClass =
     resolvedFit === "cover"
@@ -433,20 +411,20 @@ export function CinematicPhotoStage({
       {/* 2.5D Perspective Frame */}
       <div
         ref={tiltFrameRef}
-        className="relative h-full w-full will-change-transform"
+        className="relative h-full w-full"
       >
         {/* Scroll-linked vertical camera depth plane */}
         <div
           ref={scrollLayerRef}
           className={cn(
-            "absolute will-change-transform",
+            "absolute",
             coverBleedClass
           )}
         >
           {/* Ambient drift + desktop pointer counter-parallax plane */}
           <div
             ref={driftLayerRef}
-            className="relative h-full w-full will-change-transform"
+            className="relative h-full w-full"
           >
             {/* Outgoing image layer during layered photo transition (zero black flash) */}
             {previousPhoto && (
@@ -473,7 +451,7 @@ export function CinematicPhotoStage({
             {/* Incoming / Active real photograph plate */}
             <div
               ref={activePlateRef}
-              className="relative z-10 h-full w-full will-change-transform"
+              className="relative z-10 h-full w-full"
             >
               <Image
                 key={`curr-${displayPhoto.id}-${displayPhoto.src}`}
@@ -505,7 +483,7 @@ export function CinematicPhotoStage({
         <div
           ref={sheenLayerRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-10 inset-y-0 z-10 bg-[linear-gradient(112deg,transparent_32%,rgba(255,255,255,0.085)_48%,rgba(234,88,12,0.03)_53%,transparent_68%)] opacity-45 will-change-transform"
+          className="pointer-events-none absolute -inset-x-10 inset-y-0 z-10 bg-[linear-gradient(112deg,transparent_32%,rgba(255,255,255,0.085)_48%,rgba(234,88,12,0.03)_53%,transparent_68%)] opacity-45"
         />
         <div
           aria-hidden="true"
