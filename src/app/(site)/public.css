@@ -201,3 +201,24 @@ html[data-motion-off] .public-site [data-tile] button:hover { transform: none; }
 }
 .public-site header nav a:hover::after { transform: scaleX(1); }
 html[data-motion-off] .public-site *::before, html[data-motion-off] .public-site *::after { transition: none; }
+
+/* Native reading progress, with no scroll handler or additional layout space. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion-on] .public-site > header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      pointer-events: none;
+      background: var(--hot);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

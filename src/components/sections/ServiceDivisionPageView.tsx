@@ -115,7 +115,7 @@ export async function ServiceDivisionPageView({
               </p>
 
               {/* Centered mobile / inline desktop CTAs */}
-              <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
+              <div data-scroll-actions className="mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
                 <Button
                   href="#contact"
                   variant="primary"

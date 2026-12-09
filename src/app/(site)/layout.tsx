@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "./public.css";
 import { MotionPreferences } from "@/components/motion/MotionPreferences";
+import { ScrollEntrances } from "@/components/motion/GsapMotion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/structuredData";
@@ -21,6 +22,7 @@ export default function SiteLayout({ children }: Readonly<{ children: ReactNode 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
         <Navbar />
+        <ScrollEntrances />
         <main id="main-content" className="flex-1">
           {children}
         </main>

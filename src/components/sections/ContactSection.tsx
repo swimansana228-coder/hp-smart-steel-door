@@ -298,7 +298,7 @@ export function ContactSection({
             />
 
             {/* Centered Mobile Stacked / Inline Desktop Direct Actions */}
-            <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:mx-0 sm:max-w-none sm:flex-row lg:flex-col xl:flex-row">
+            <div data-scroll-actions className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:mx-0 sm:max-w-none sm:flex-row lg:flex-col xl:flex-row">
               <a
                 href={whatsappHref}
                 target="_blank"
